@@ -16,6 +16,9 @@
 
 Maintained by **Shinn** ([@drnx64](https://github.com/drnx64)).
 
+> [!IMPORTANT]
+> **Personal use only.** I build this fork for my own devices and upload releases only in case someone else needs them. There is **no guarantee** of maintenance, support, fixes, or updates. Use it at your own risk.
+
 <p>
   <a href="https://morphe.software/add-source?github=drnx64/SamBoard"><img src="https://img.shields.io/badge/Add%20to%20Morphe-1--Tap%20Install-1a73e8?style=for-the-badge&logo=android&logoColor=white" alt="Add to Morphe: 1-Tap Install" /></a>
   <a href="https://github.com/drnx64/SamBoard"><img src="https://img.shields.io/badge/GitHub-drnx64%2FSamBoard-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub: drnx64/SamBoard" /></a>
@@ -38,6 +41,18 @@ Maintained by **Shinn** ([@drnx64](https://github.com/drnx64)).
 [✨ Exclusives](#-exclusive-to-samboard) · [📸 Preview](#-preview) · [⚖️ Comparison](#%EF%B8%8F-samboard-vs-stock-gboard) · [⚡ Quick Install](#-quick-install-morphe-manager) · [🧩 Patch Catalog](#-active-patch-catalog) · [📜 Provenance](#-provenance--license)
 
 </div>
+
+---
+
+## 🆕 What's new in this fork
+
+These are the changes SamBoard adds on top of [vortexnode/GboardSamsung](https://github.com/vortexnode/GboardSamsung). Each entry follows **Action → Role/Scope → Result**:
+
+- **Rebuilt the calculator suggestion engine with scientific functions** — Added roots, powers, factorials, percentages, constants, trigonometry, logarithms, and DEG/RAD modes to the suggestion-row parser; expanded support from four basic operators to the full scientific set.
+- **Normalized equation rendering in calculator results** — Added a token-aware display pass that spaces binary operators and `=` while keeping unary and exponent signs attached; results now read `16 + 12 = 28` and `sqrt(2) = 1.414` instead of dense unspaced strings.
+- **Extended Text Shortcuts with bulk import and regex triggers** — Added a plain-text `=== trigger ===` format plus `regex:` and `!immediate` rules to the shortcut store; readers can now paste, export, and expand whole shortcut sets instead of adding entries one by one.
+- **Unified feature dialogs behind one bottom-sheet builder** — Introduced `GboardPatchesSheet` and reused it across feature dialogs; dialog surfaces, drag handles, switches, and filled actions now match the main settings screen.
+- **Fixed Text Shortcuts backup merging and settings search data** — Corrected the restore merge to preserve case-sensitive shortcut keys and regenerated the packaged search index; restored shortcut sets no longer collapse into one entry and search results match the current feature tree.
 
 ---
 

@@ -52,6 +52,52 @@ public final class GboardCalculatorEngineTest {
         assertResult("-".repeat(120) + "1+1", "2");
     }
 
+    @Test
+    public void evaluatesScientificOperatorsFunctionsAndConstants() {
+        assertResult("\u221a(3/2)", "1.2247448713916");
+        assertResult("\u221a9+2^3", "11");
+        assertResult("2\u03c0", "6.283185307179586");
+        assertResult("5!/10", "12");
+        assertResult("3\u00b2+4\u00b2", "25");
+        assertResult("50%", "0.5");
+        assertResult("cbrt(27)", "3");
+        assertResult("log(1000)+ln(e)", "4");
+        assertResult("tan(45)", "1");
+        assertResult("asin(1)", "90");
+        assertResult("exp(0)", "1");
+        assertResult("abs(-7)", "7");
+        assertResult("\u03c4/2", "3.141592653589793");
+    }
+
+    @Test
+    public void appliesAngleModeToTrigonometry() {
+        assertResult("sin(30)", "0.5");
+        Assert.assertEquals("0.5", GboardCalculatorEngine.evaluate(
+                "sin(30)", GboardCalculatorEngine.AngleMode.DEGREES).getResult());
+        Assert.assertEquals("-0.98803162409286", GboardCalculatorEngine.evaluate(
+                "sin(30)", GboardCalculatorEngine.AngleMode.RADIANS).getResult());
+        Assert.assertEquals("1", GboardCalculatorEngine.evaluate(
+                "cos(0)", GboardCalculatorEngine.AngleMode.RADIANS).getResult());
+        Assert.assertEquals("90", GboardCalculatorEngine.evaluate(
+                "asin(1)", GboardCalculatorEngine.AngleMode.DEGREES).getResult());
+        Assert.assertEquals("1.5707963267949", GboardCalculatorEngine.evaluate(
+                "asin(1)", GboardCalculatorEngine.AngleMode.RADIANS).getResult());
+    }
+
+    @Test
+    public void snapsFloatingNoiseToZeroAndRejectsUndefinedFunctions() {
+        assertResult("sin(180)", "0");
+        assertResult("cos(90)", "0");
+        Assert.assertEquals(GboardCalculatorEngine.Status.ERROR,
+                GboardCalculatorEngine.evaluate("tan(90)").getStatus());
+        Assert.assertEquals(GboardCalculatorEngine.Status.ERROR,
+                GboardCalculatorEngine.evaluate("\u221a(-1)").getStatus());
+        Assert.assertEquals(GboardCalculatorEngine.Status.ERROR,
+                GboardCalculatorEngine.evaluate("ln(0)").getStatus());
+        Assert.assertEquals(GboardCalculatorEngine.Status.ERROR,
+                GboardCalculatorEngine.evaluate("asin(2)").getStatus());
+    }
+
     private static void assertResult(String expression, String expected) {
         GboardCalculatorEngine.Evaluation evaluation =
                 GboardCalculatorEngine.evaluate(expression);

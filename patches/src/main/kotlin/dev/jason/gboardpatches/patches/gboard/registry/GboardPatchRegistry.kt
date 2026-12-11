@@ -69,6 +69,7 @@ import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpa
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureResourcePatch
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardWhatsAppEnterFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.textshortcuts.gboardTextShortcutsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.textshortcuts.gboardTextShortcutsSelectionPatch
 import dev.jason.gboardpatches.patches.gboard.features.keyeffects.gboardCustomSoundsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.keyeffects.gboardKeyEffectsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.typingstats.gboardTypingStatsFeatureMarkerPatch
@@ -212,8 +213,10 @@ val gboardFloatingWebSearchPatch = gboardPublicResourcePatch(
 val gboardSimpleCalculatorPatch = gboardPublicResourcePatch(
     featureId = "simple_calculator",
     name = "Simple Calculator",
-    description = "Type an expression and show a scrollable equation plus its answer in Gboard's suggestion row.\n" +
-        "Показывает введённое математическое выражение и результат вычисления в строке подсказок Gboard.",
+    description = "Type a scientific expression and show a readable equation plus its answer in Gboard's suggestion row. " +
+        "Supports operators, roots, powers, factorials, percentages, constants, trigonometry, logarithms, DEG/RAD, and quick-insert symbols.\n" +
+        "Показывает введённое научное выражение и результат вычисления в строке подсказок Gboard. " +
+        "Поддерживаются операторы, корни, степени, факториалы, проценты, константы, тригонометрия, логарифмы, режимы DEG/RAD и быстрая вставка символов.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -305,7 +308,10 @@ val gboardTextShortcutsPatch = gboardPublicResourcePatch(
     dependsOn(
         gboardPatchesSettingsPatch,
         gboardTextShortcutsFeatureMarkerPatch,
+        gboardTextShortcutsSelectionPatch,
         gboardToolbarRoundChipsSoftKeyPatch,
+        // Text Shortcuts uses the long-press input-event hook for expansion and auto-pair.
+        gboardLongPressQuickActionsPatch,
     )
 }
 

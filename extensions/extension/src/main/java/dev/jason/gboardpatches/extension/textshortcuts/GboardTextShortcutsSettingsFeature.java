@@ -1,15 +1,16 @@
 package dev.jason.gboardpatches.extension.textshortcuts;
 
-import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.graphics.Typeface;
+import android.os.Build;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.Button;
 import android.content.Context;
-import android.text.InputType;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -23,6 +24,7 @@ import dev.jason.gboardpatches.extension.settings.GboardNewSettingsHighlight;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesFeatureAvailability;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesIcons;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract;
+import dev.jason.gboardpatches.extension.settings.GboardPatchesSheet;
 import dev.jason.gboardpatches.extension.settings.GboardSettingsText;
 
 /**
@@ -100,11 +102,47 @@ public final class GboardTextShortcutsSettingsFeature
                 modeLabel(ctx, mode),
                 enabled,
                 () -> showModeDialog(host, mode)));
+        controlRows.add(new GboardPatchesSettingsContract.SwitchRow(
+                text(ctx, R.string.gboard_text_shortcuts_auto_pair_title),
+                text(ctx, R.string.gboard_text_shortcuts_auto_pair_summary),
+                true,
+                GboardTextShortcutsSettings.isAutoPairEnabled(ctx),
+                checked -> {
+                    GboardTextShortcutsSettings.setAutoPairEnabled(ctx, checked);
+                    GboardPatchesSettingsContract.refresh(host);
+                }));
+        controlRows.add(new GboardPatchesSettingsContract.SwitchRow(
+                text(ctx, R.string.gboard_text_shortcuts_auto_space_immediate_title),
+                text(ctx, R.string.gboard_text_shortcuts_auto_space_immediate_summary),
+                true,
+                GboardTextShortcutsSettings.isAutoSpaceImmediateEnabled(ctx),
+                checked -> {
+                    GboardTextShortcutsSettings.setAutoSpaceImmediateEnabled(ctx, checked);
+                    GboardPatchesSettingsContract.refresh(host);
+                }));
         controlRows.add(new GboardPatchesSettingsContract.CommandRow(
                 text(ctx, R.string.gboard_text_shortcuts_add_title),
                 text(ctx, R.string.gboard_text_shortcuts_add_summary),
                 true,
                 () -> showEditorDialog(host, null)));
+        controlRows.add(new GboardPatchesSettingsContract.CommandRow(
+                text(ctx, R.string.gboard_text_shortcuts_bulk_title),
+                text(ctx, R.string.gboard_text_shortcuts_bulk_summary),
+                true,
+                () -> showBulkEditorDialog(host)));
+        if (GboardTextShortcutsSettings.hasBulkSnapshot(ctx)) {
+            controlRows.add(new GboardPatchesSettingsContract.CommandRow(
+                    text(ctx, R.string.gboard_text_shortcuts_bulk_undo),
+                    text(ctx, R.string.gboard_text_shortcuts_bulk_undo_summary),
+                    true,
+                    () -> {
+                        if (GboardTextShortcutsSettings.restoreBulkSnapshot(ctx)) {
+                            GboardPatchesSettingsContract.showMessage(host,
+                                    text(ctx, R.string.gboard_text_shortcuts_bulk_restored));
+                            GboardPatchesSettingsContract.refresh(host);
+                        }
+                    }));
+        }
 
         List<GboardPatchesSettingsContract.Row> entryRows = new ArrayList<>();
         if (entries.isEmpty()) {
@@ -116,7 +154,7 @@ public final class GboardTextShortcutsSettingsFeature
             for (GboardTextShortcutsSettings.Entry entry : entries) {
                 String preview = formatPhrasePreview(entry.phrase);
                 entryRows.add(new GboardPatchesSettingsContract.CommandRow(
-                        entry.shortcut,
+                        entryLabel(entry),
                         preview,
                         true,
                         () -> showEditorDialog(host, entry)));
@@ -186,112 +224,334 @@ public final class GboardTextShortcutsSettingsFeature
             GboardTextShortcutsSettings.Entry existing) {
         Context ctx = host.getContext();
         GboardPatchesSettingsContract.showManagedDialog(host, onDismiss -> {
-            LinearLayout container = new LinearLayout(ctx);
-            container.setOrientation(LinearLayout.VERTICAL);
-            int pad = dp(ctx, 20);
-            container.setPadding(pad, dp(ctx, 12), pad, dp(ctx, 4));
+            GboardPatchesSheet.Palette palette = GboardPatchesSheet.Palette.forContext(ctx);
+            Dialog dialog = GboardPatchesSheet.createDialog(ctx);
+            LinearLayout sheet = GboardPatchesSheet.createContainer(ctx, palette);
+            sheet.addView(GboardPatchesSheet.createHandle(ctx, palette, 8));
+            sheet.addView(GboardPatchesSheet.createTitle(ctx, palette, existing == null
+                    ? text(ctx, R.string.gboard_text_shortcuts_add_title)
+                    : text(ctx, R.string.gboard_text_shortcuts_edit_title)));
 
-            TextView shortcutLabel = new TextView(ctx);
-            shortcutLabel.setText(text(ctx, R.string.gboard_text_shortcuts_field_shortcut));
-            shortcutLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-            container.addView(shortcutLabel);
+            LinearLayout content = new LinearLayout(ctx);
+            content.setOrientation(LinearLayout.VERTICAL);
+            content.setPadding(dp(ctx, 24), 0, dp(ctx, 24), dp(ctx, 8));
 
-            EditText shortcutInput = new EditText(ctx);
-            shortcutInput.setSingleLine(true);
-            shortcutInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-            shortcutInput.setHint(text(ctx, R.string.gboard_text_shortcuts_field_shortcut_hint));
+            content.addView(GboardPatchesSheet.createLabel(
+                    ctx, palette, text(ctx, R.string.gboard_text_shortcuts_field_shortcut)));
+            EditText shortcutInput = GboardPatchesSheet.createInput(ctx, palette,
+                    text(ctx, R.string.gboard_text_shortcuts_field_shortcut_hint), false);
             if (existing != null) {
                 shortcutInput.setText(existing.shortcut);
                 shortcutInput.setSelection(existing.shortcut.length());
             }
-            container.addView(shortcutInput);
+            content.addView(shortcutInput, matchWidth());
 
-            TextView phraseLabel = new TextView(ctx);
-            phraseLabel.setText(text(ctx, R.string.gboard_text_shortcuts_field_phrase));
-            phraseLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-            LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT);
-            labelLp.topMargin = dp(ctx, 12);
-            container.addView(phraseLabel, labelLp);
-
-            EditText phraseInput = new EditText(ctx);
-            phraseInput.setInputType(InputType.TYPE_CLASS_TEXT
-                    | InputType.TYPE_TEXT_FLAG_MULTI_LINE
-                    | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-            phraseInput.setMinLines(2);
-            phraseInput.setMaxLines(6);
-            phraseInput.setGravity(Gravity.TOP | Gravity.START);
-            phraseInput.setHint(text(ctx, R.string.gboard_text_shortcuts_field_phrase_hint));
+            TextView phraseLabel = GboardPatchesSheet.createLabel(
+                    ctx, palette, text(ctx, R.string.gboard_text_shortcuts_field_phrase));
+            LinearLayout.LayoutParams phraseLabelLp = matchWidth();
+            phraseLabelLp.topMargin = dp(ctx, 14);
+            content.addView(phraseLabel, phraseLabelLp);
+            EditText phraseInput = GboardPatchesSheet.createInput(ctx, palette,
+                    text(ctx, R.string.gboard_text_shortcuts_field_phrase_hint), true);
             if (existing != null) {
                 phraseInput.setText(existing.phrase);
             }
-            container.addView(phraseInput);
+            content.addView(phraseInput, matchWidth());
 
-            Button pasteBtn = new Button(ctx);
-            pasteBtn.setText(text(ctx, R.string.gboard_text_shortcuts_from_clipboard));
-            pasteBtn.setOnClickListener(v -> {
-                try {
-                    ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
-                    if (cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip() != null
-                            && cm.getPrimaryClip().getItemCount() > 0) {
-                        CharSequence clip = cm.getPrimaryClip().getItemAt(0).coerceToText(ctx);
-                        if (clip != null && clip.length() > 0) {
-                            phraseInput.setText(clip);
-                            phraseInput.setSelection(clip.length());
+            LinearLayout switchList = new LinearLayout(ctx);
+            switchList.setOrientation(LinearLayout.VERTICAL);
+            switchList.setPadding(0, dp(ctx, 8), 0, 0);
+            final boolean[] regexState = new boolean[] {existing != null && existing.isRegex};
+            final boolean[] immediateState =
+                    new boolean[] {existing != null && existing.expandImmediately};
+            final boolean[] enabledState = new boolean[] {existing == null || existing.enabled};
+            switchList.addView(GboardPatchesSheet.createSwitchRow(ctx, palette,
+                    text(ctx, R.string.gboard_text_shortcuts_field_regex),
+                    null,
+                    regexState[0],
+                    (button, checked) -> regexState[0] = checked), matchWidth());
+            switchList.addView(GboardPatchesSheet.createSwitchRow(ctx, palette,
+                    text(ctx, R.string.gboard_text_shortcuts_field_immediate),
+                    null,
+                    immediateState[0],
+                    (button, checked) -> immediateState[0] = checked), matchWidth());
+            switchList.addView(GboardPatchesSheet.createSwitchRow(ctx, palette,
+                    text(ctx, R.string.gboard_text_shortcuts_field_enabled),
+                    null,
+                    enabledState[0],
+                    (button, checked) -> enabledState[0] = checked), matchWidth());
+            content.addView(switchList, matchWidth());
+
+            LinearLayout pasteRow = GboardPatchesSheet.createButtonRow(ctx);
+            pasteRow.setGravity(Gravity.END);
+            pasteRow.addView(GboardPatchesSheet.createTextButton(ctx, palette,
+                    text(ctx, R.string.gboard_text_shortcuts_from_clipboard),
+                    palette.accent,
+                    () -> {
+                        try {
+                            ClipboardManager cm = (ClipboardManager) ctx.getSystemService(
+                                    Context.CLIPBOARD_SERVICE);
+                            if (cm != null && cm.hasPrimaryClip()
+                                    && cm.getPrimaryClip() != null
+                                    && cm.getPrimaryClip().getItemCount() > 0) {
+                                CharSequence clip = cm.getPrimaryClip()
+                                        .getItemAt(0).coerceToText(ctx);
+                                if (clip != null && clip.length() > 0) {
+                                    phraseInput.setText(clip);
+                                    phraseInput.setSelection(clip.length());
+                                }
+                            }
+                        } catch (Throwable ignored) {
                         }
-                    }
-                } catch (Throwable ignored) {
+                    }));
+            content.addView(pasteRow, matchWidth());
+
+            TextView status = new TextView(ctx);
+            status.setTextColor(palette.danger);
+            status.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+            status.setVisibility(TextView.GONE);
+            status.setPadding(dp(ctx, 2), dp(ctx, 8), dp(ctx, 2), 0);
+            content.addView(status, matchWidth());
+
+            sheet.addView(GboardPatchesSheet.createCappedScrollView(ctx, content, 0.62f));
+
+            LinearLayout foot = new LinearLayout(ctx);
+            foot.setOrientation(LinearLayout.VERTICAL);
+            foot.setPadding(dp(ctx, 24), dp(ctx, 10), dp(ctx, 24), 0);
+
+            TextView saveButton = GboardPatchesSheet.createPrimaryButton(ctx, palette,
+                    text(ctx, R.string.gboard_text_shortcuts_save), null);
+            saveButton.setOnClickListener(view -> {
+                String shortcut = shortcutInput.getText() == null
+                        ? ""
+                        : shortcutInput.getText().toString().trim();
+                String phrase = phraseInput.getText() == null
+                        ? ""
+                        : phraseInput.getText().toString();
+                GboardTextShortcutsSettings.Entry updated = new GboardTextShortcutsSettings.Entry(
+                        shortcut, phrase,
+                        regexState[0],
+                        enabledState[0],
+                        immediateState[0]);
+                if (!GboardTextShortcutsSettings.isValidEntry(updated)) {
+                    status.setText(text(ctx, R.string.gboard_text_shortcuts_invalid));
+                    status.setVisibility(TextView.VISIBLE);
+                    return;
                 }
+                GboardTextShortcutsSettings.saveEntry(ctx, existing, updated);
+                dialog.dismiss();
+                GboardPatchesSettingsContract.refresh(host);
             });
-            LinearLayout.LayoutParams pasteLp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT);
-            pasteLp.gravity = Gravity.END;
-            pasteLp.topMargin = dp(ctx, 6);
-            container.addView(pasteBtn, pasteLp);
+            foot.addView(saveButton, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, dp(ctx, 48)));
 
-            AlertDialog.Builder builder = new AlertDialog.Builder(ctx)
-                    .setTitle(existing == null
-                            ? text(ctx, R.string.gboard_text_shortcuts_add_title)
-                            : text(ctx, R.string.gboard_text_shortcuts_edit_title))
-                    .setView(container)
-                    .setPositiveButton(text(ctx, R.string.gboard_text_shortcuts_save), (d, which) -> {
-                        String s = shortcutInput.getText() == null ? "" : shortcutInput.getText().toString().trim();
-                        String p = phraseInput.getText() == null ? "" : phraseInput.getText().toString();
-                        if (!GboardTextShortcutsSettings.isValidShortcut(s)
-                                || !GboardTextShortcutsSettings.isValidPhrase(p)) {
-                            GboardPatchesSettingsContract.showMessage(
-                                    host, text(ctx, R.string.gboard_text_shortcuts_invalid));
-                            return;
-                        }
-                        GboardTextShortcutsSettings.upsertEntry(
-                                ctx, existing == null ? null : existing.shortcut, s, p);
-                        GboardPatchesSettingsContract.refresh(host);
-                    })
-                    .setNegativeButton(android.R.string.cancel, null);
-
+            LinearLayout actions = GboardPatchesSheet.createButtonRow(ctx);
+            actions.setPadding(0, dp(ctx, 6), 0, 0);
+            actions.addView(GboardPatchesSheet.createTextButton(ctx, palette,
+                    text(ctx, R.string.gboard_patches_dialog_cancel),
+                    palette.textSecondary,
+                    dialog::dismiss), new LinearLayout.LayoutParams(
+                            0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
             if (existing != null) {
-                builder.setNeutralButton(text(ctx, R.string.gboard_text_shortcuts_delete), (d, which) -> {
-                    GboardTextShortcutsSettings.deleteEntry(ctx, existing.shortcut);
-                    GboardPatchesSettingsContract.refresh(host);
-                });
+                actions.addView(GboardPatchesSheet.createTextButton(ctx, palette,
+                        text(ctx, R.string.gboard_text_shortcuts_delete),
+                        palette.danger,
+                        () -> {
+                            GboardTextShortcutsSettings.deleteEntry(ctx, existing);
+                            dialog.dismiss();
+                            GboardPatchesSettingsContract.refresh(host);
+                        }), new LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.WRAP_CONTENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT));
             }
+            foot.addView(actions);
 
-            Dialog dialog = builder.create();
+            sheet.addView(foot);
+
+            dialog.setContentView(sheet, new ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             dialog.setOnDismissListener(d -> {
                 if (onDismiss != null) {
                     onDismiss.run();
                 }
             });
-            Window win = dialog.getWindow();
-            if (win != null) {
-                win.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+            Window window = dialog.getWindow();
+            if (window != null) {
+                window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
+                        | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
             }
             dialog.show();
             shortcutInput.requestFocus();
             return true;
         });
+    }
+
+    private static LinearLayout.LayoutParams matchWidth() {
+        return new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+    }
+
+    private static void showBulkEditorDialog(GboardPatchesSettingsContract.FeatureHost host) {
+        Context ctx = host.getContext();
+        List<GboardTextShortcutsSettings.Entry> existing = GboardTextShortcutsSettings.readEntries(ctx);
+        GboardPatchesSettingsContract.showManagedDialog(host, onDismiss -> {
+            GboardPatchesSheet.Palette palette = GboardPatchesSheet.Palette.forContext(ctx);
+            Dialog dialog = GboardPatchesSheet.createDialog(ctx);
+            LinearLayout sheet = GboardPatchesSheet.createContainer(ctx, palette);
+            sheet.addView(GboardPatchesSheet.createHandle(ctx, palette, 8));
+            sheet.addView(GboardPatchesSheet.createTitle(ctx, palette,
+                    text(ctx, R.string.gboard_text_shortcuts_bulk_title)));
+
+            LinearLayout content = new LinearLayout(ctx);
+            content.setOrientation(LinearLayout.VERTICAL);
+            content.setPadding(dp(ctx, 24), 0, dp(ctx, 24), dp(ctx, 4));
+            content.addView(GboardPatchesSheet.createBodyText(ctx, palette,
+                    text(ctx, R.string.gboard_text_shortcuts_bulk_hint)), matchWidth());
+
+            EditText editor = GboardPatchesSheet.createInput(ctx, palette,
+                    text(ctx, R.string.gboard_text_shortcuts_bulk_hint), true);
+            editor.setTypeface(Typeface.MONOSPACE);
+            editor.setText(GboardTextShortcutsBulk.format(existing));
+            LinearLayout.LayoutParams editorLp = matchWidth();
+            editorLp.topMargin = dp(ctx, 12);
+            editorLp.height = dp(ctx, 220);
+            content.addView(editor, editorLp);
+
+            TextView status = new TextView(ctx);
+            status.setTextColor(palette.danger);
+            status.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+            status.setVisibility(TextView.GONE);
+            status.setPadding(dp(ctx, 2), dp(ctx, 8), dp(ctx, 2), 0);
+            content.addView(status, matchWidth());
+
+            sheet.addView(GboardPatchesSheet.createCappedScrollView(ctx, content, 0.6f));
+
+            LinearLayout foot = new LinearLayout(ctx);
+            foot.setOrientation(LinearLayout.VERTICAL);
+            foot.setPadding(dp(ctx, 24), dp(ctx, 10), dp(ctx, 24), 0);
+
+            LinearLayout utilities = GboardPatchesSheet.createButtonRow(ctx);
+            utilities.addView(GboardPatchesSheet.createTextButton(ctx, palette,
+                    text(ctx, R.string.gboard_text_shortcuts_bulk_import),
+                    palette.accent,
+                    () -> GboardPatchesSettingsContract.openTextDocument(
+                            host, new String[] {"text/plain"},
+                            value -> {
+                                if (value != null) {
+                                    editor.setText(value);
+                                    editor.setSelection(value.length());
+                                }
+                            })), new LinearLayout.LayoutParams(
+                                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            utilities.addView(GboardPatchesSheet.createTextButton(ctx, palette,
+                    text(ctx, R.string.gboard_text_shortcuts_bulk_export),
+                    palette.accent,
+                    () -> GboardPatchesSettingsContract.createTextDocument(
+                            host, "text-shortcuts.txt", "text/plain",
+                            editor.getText() == null ? "" : editor.getText().toString(),
+                            () -> GboardPatchesSettingsContract.showMessage(
+                                    host, text(ctx, R.string.gboard_text_shortcuts_bulk_exported)))),
+                    new LinearLayout.LayoutParams(
+                            0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            utilities.addView(GboardPatchesSheet.createTextButton(ctx, palette,
+                    text(ctx, R.string.gboard_text_shortcuts_bulk_copy_all),
+                    palette.accent,
+                    () -> {
+                        copyBulkText(ctx,
+                                editor.getText() == null ? "" : editor.getText().toString());
+                        GboardPatchesSettingsContract.showMessage(
+                                host, text(ctx, R.string.gboard_text_shortcuts_bulk_copied));
+                    }), new LinearLayout.LayoutParams(
+                            0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            foot.addView(utilities, matchWidth());
+
+            TextView saveButton = GboardPatchesSheet.createPrimaryButton(ctx, palette,
+                    text(ctx, R.string.gboard_text_shortcuts_save), null);
+            saveButton.setOnClickListener(view -> {
+                GboardTextShortcutsBulk.ParseResult result =
+                        GboardTextShortcutsBulk.parse(
+                                editor.getText() == null ? "" : editor.getText().toString());
+                if (result.hasProblems()) {
+                    StringBuilder message = new StringBuilder();
+                    for (GboardTextShortcutsBulk.Problem problem : result.problems) {
+                        if (message.length() > 0) {
+                            message.append('\n');
+                        }
+                        message.append(GboardSettingsText.format(ctx,
+                                R.string.gboard_text_shortcuts_bulk_problem,
+                                problem.line, problem.message));
+                    }
+                    status.setText(message);
+                    status.setVisibility(TextView.VISIBLE);
+                    return;
+                }
+                GboardTextShortcutsBulk.Diff diff =
+                        GboardTextShortcutsBulk.diff(existing, result.entries);
+                if (!GboardTextShortcutsSettings.saveAllEntries(ctx, result.entries)) {
+                    status.setText(text(ctx, R.string.gboard_text_shortcuts_invalid));
+                    status.setVisibility(TextView.VISIBLE);
+                    return;
+                }
+                dialog.dismiss();
+                GboardPatchesSettingsContract.showMessage(host, GboardSettingsText.format(ctx,
+                        R.string.gboard_text_shortcuts_bulk_saved,
+                        diff.added.size(), diff.updated.size(), diff.deleted.size()));
+                GboardPatchesSettingsContract.refresh(host);
+            });
+            LinearLayout.LayoutParams saveLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, dp(ctx, 48));
+            saveLp.topMargin = dp(ctx, 6);
+            foot.addView(saveButton, saveLp);
+
+            LinearLayout cancelRow = GboardPatchesSheet.createButtonRow(ctx);
+            cancelRow.setGravity(Gravity.CENTER);
+            cancelRow.addView(GboardPatchesSheet.createTextButton(ctx, palette,
+                    text(ctx, R.string.gboard_patches_dialog_cancel),
+                    palette.textSecondary,
+                    dialog::dismiss), new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT));
+            foot.addView(cancelRow, matchWidth());
+
+            sheet.addView(foot);
+
+            dialog.setContentView(sheet, new ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            dialog.setOnDismissListener(d -> {
+                if (onDismiss != null) {
+                    onDismiss.run();
+                }
+            });
+            Window window = dialog.getWindow();
+            if (window != null) {
+                window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+            }
+            dialog.show();
+            return true;
+        });
+    }
+
+    private static void copyBulkText(Context ctx, String text) {
+        try {
+            ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm == null) {
+                return;
+            }
+            ClipData clip = ClipData.newPlainText("Text shortcuts", text);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                android.os.PersistableBundle extras = new android.os.PersistableBundle();
+                extras.putBoolean(android.content.ClipDescription.EXTRA_IS_SENSITIVE, true);
+                clip.getDescription().setExtras(extras);
+            }
+            cm.setPrimaryClip(clip);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static String entryLabel(GboardTextShortcutsSettings.Entry entry) {
+        String trigger = entry.isRegex ? "regex: " + entry.shortcut : entry.shortcut;
+        return entry.enabled ? trigger : trigger + " (off)";
     }
 
     private static String formatPhrasePreview(String phrase) {

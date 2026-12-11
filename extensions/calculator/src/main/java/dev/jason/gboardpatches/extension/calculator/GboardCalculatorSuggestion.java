@@ -2,16 +2,28 @@ package dev.jason.gboardpatches.extension.calculator;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
 
-/** Finds a complete arithmetic expression immediately before the editor cursor. */
+/** Finds a complete mathematical expression immediately before the editor cursor. */
 public final class GboardCalculatorSuggestion {
     private static final int MAX_FRACTION_DIGITS = 3;
     private static final int SCIENTIFIC_EXPONENT_THRESHOLD = 12;
+    private static final Set<String> KNOWN_IDENTIFIERS = new HashSet<>(Arrays.asList(
+            "sqrt", "cbrt", "sin", "cos", "tan", "asin", "acos", "atan",
+            "ln", "log", "exp", "abs", "pi", "tau", "phi", "e"));
 
     private GboardCalculatorSuggestion() {
     }
 
     public static Candidate fromTextBeforeCursor(CharSequence textBeforeCursor) {
+        return fromTextBeforeCursor(textBeforeCursor, GboardCalculatorEngine.AngleMode.DEGREES);
+    }
+
+    public static Candidate fromTextBeforeCursor(CharSequence textBeforeCursor,
+            GboardCalculatorEngine.AngleMode angleMode) {
         if (textBeforeCursor == null || textBeforeCursor.length() == 0) {
             return null;
         }
@@ -44,17 +56,18 @@ public final class GboardCalculatorSuggestion {
         while (start < end && Character.isWhitespace(textBeforeCursor.charAt(start))) {
             start++;
         }
+        start = trimProsePrefix(textBeforeCursor, start, end);
         if (start >= end
                 || originalEnd - start > GboardCalculatorEngine.MAX_EXPRESSION_LENGTH
                 || hasInvalidWhitespace(textBeforeCursor, start, originalEnd)) {
             return null;
         }
         String expression = textBeforeCursor.subSequence(start, end).toString();
-        if (!hasAtLeastTwoNumbers(expression)) {
+        if (!hasMathContent(expression)) {
             return null;
         }
         GboardCalculatorEngine.Evaluation evaluation =
-                GboardCalculatorEngine.evaluate(expression);
+                GboardCalculatorEngine.evaluate(expression, angleMode);
         if (!evaluation.isValid()) {
             return null;
         }
@@ -62,6 +75,36 @@ public final class GboardCalculatorSuggestion {
         return result.isEmpty()
                 ? null
                 : new Candidate(expression, result, originalEnd - start);
+    }
+
+    /**
+     * Strips leading prose words from the scanned slice while keeping math identifiers such as
+     * {@code sqrt}, {@code sin}, and {@code pi}. "result is √(3/2)" becomes "√(3/2)".
+     */
+    private static int trimProsePrefix(CharSequence value, int start, int end) {
+        int cursor = start;
+        while (cursor < end) {
+            while (cursor < end && value.charAt(cursor) == ' ') {
+                cursor++;
+            }
+            if (cursor >= end) {
+                return end;
+            }
+            char current = value.charAt(cursor);
+            if (!Character.isLetter(current) || isUnicodeConstant(current)) {
+                return cursor;
+            }
+            int wordEnd = cursor;
+            while (wordEnd < end && Character.isLetter(value.charAt(wordEnd))) {
+                wordEnd++;
+            }
+            String token = value.subSequence(cursor, wordEnd).toString().toLowerCase(Locale.ROOT);
+            if (KNOWN_IDENTIFIERS.contains(token)) {
+                return cursor;
+            }
+            cursor = wordEnd;
+        }
+        return cursor;
     }
 
     private static boolean hasInvalidWhitespace(CharSequence value, int start, int end) {
@@ -94,6 +137,7 @@ public final class GboardCalculatorSuggestion {
 
     private static boolean isExpressionCharacter(char value) {
         return Character.isDigit(value)
+                || Character.isLetter(value)
                 || (Character.isWhitespace(value) && !isLineBreak(value))
                 || value == '.'
                 || value == '+'
@@ -103,30 +147,170 @@ public final class GboardCalculatorSuggestion {
                 || value == '\u2212'
                 || value == '\u00d7'
                 || value == '\u00f7'
+                || value == '^'
+                || value == '%'
+                || value == '!'
+                || value == '\u221a'
+                || value == '\u221b'
+                || value == '\u03c0'
+                || value == '\u03c4'
+                || value == '\u03c6'
+                || isSuperscript(value)
                 || value == '('
                 || value == ')'
                 || value == '\uff08'
                 || value == '\uff09';
     }
 
-    private static boolean hasAtLeastTwoNumbers(String expression) {
-        int numberCount = 0;
-        boolean inNumber = false;
+    private static boolean isSuperscript(char value) {
+        return value == '\u207b'
+                || value == '\u2070'
+                || value == '\u00b9'
+                || value == '\u00b2'
+                || value == '\u00b3'
+                || (value >= '\u2074' && value <= '\u2079');
+    }
+
+    /**
+     * Accepts expressions with at least one operand plus an operator, function, root, postfix
+     * marker, superscript, or math constant. Standalone numbers and plain prose stay ignored.
+     */
+    private static boolean hasMathContent(String expression) {
+        boolean operand = false;
+        boolean marker = false;
+        boolean sawValue = false;
         for (int index = 0; index < expression.length(); index++) {
             char value = expression.charAt(index);
             if (Character.isDigit(value)) {
-                if (!inNumber) {
-                    numberCount++;
-                    if (numberCount >= 2) {
-                        return true;
-                    }
+                operand = true;
+                sawValue = true;
+            } else if (value == '.') {
+                // Part of a number; parseNumber validates it.
+            } else if (isUnicodeConstant(value)) {
+                // A constant multiplies a preceding operand (2π) and counts as its own operand.
+                if (sawValue) {
+                    marker = true;
                 }
-                inNumber = true;
-            } else if (value != '.') {
-                inNumber = false;
+                operand = true;
+                sawValue = true;
+            } else if (Character.isLetter(value)) {
+                int wordEnd = index + 1;
+                while (wordEnd < expression.length()
+                        && Character.isLetter(expression.charAt(wordEnd))) {
+                    wordEnd++;
+                }
+                String token = expression.substring(index, wordEnd)
+                        .toLowerCase(Locale.ROOT);
+                if (isFunctionIdentifier(token)) {
+                    operand = true;
+                    marker = true;
+                    sawValue = true;
+                } else if (KNOWN_IDENTIFIERS.contains(token)) {
+                    // A constant after an operand means implicit multiplication (2pi, 2e).
+                    if (sawValue) {
+                        marker = true;
+                    }
+                    operand = true;
+                    sawValue = true;
+                } else {
+                    return false;
+                }
+                index = wordEnd - 1;
+            } else if (value == '\u221a' || value == '\u221b') {
+                marker = true;
+            } else if (value == '^' || value == '!' || value == '%' || isSuperscript(value)) {
+                marker = true;
+            } else if (value == '*' || value == '/') {
+                marker = true;
+            } else if (value == '+' || value == '-') {
+                if (sawValue) {
+                    marker = true;
+                }
+            } else if (value == ')') {
+                sawValue = true;
             }
         }
-        return false;
+        return operand && marker;
+    }
+
+    private static boolean isUnicodeConstant(char value) {
+        return value == '\u03c0' || value == '\u03c4' || value == '\u03c6';
+    }
+
+    private static boolean isFunctionIdentifier(String token) {
+        switch (token) {
+            case "sqrt":
+            case "cbrt":
+            case "sin":
+            case "cos":
+            case "tan":
+            case "asin":
+            case "acos":
+            case "atan":
+            case "ln":
+            case "log":
+            case "exp":
+            case "abs":
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    /** Adds readable spacing around binary operators while leaving unary signs and names intact. */
+    private static String formatForDisplay(String expression) {
+        StringBuilder output = new StringBuilder(expression.length() + 8);
+        for (int index = 0; index < expression.length(); index++) {
+            char value = expression.charAt(index);
+            if (Character.isWhitespace(value)) {
+                continue;
+            }
+            char operator = value == '\u2212' ? '-' : value == '\u00d7' ? '*' :
+                    value == '\u00f7' ? '/' : value;
+            if (operator == '+' || operator == '-' || operator == '*'
+                    || operator == '/' || operator == '^') {
+                boolean unary = (operator == '+' || operator == '-')
+                        && isUnarySign(output);
+                if (unary) {
+                    output.append(value);
+                } else {
+                    appendSpace(output);
+                    output.append(value).append(' ');
+                }
+            } else {
+                output.append(value);
+            }
+        }
+        while (output.length() > 0 && output.charAt(output.length() - 1) == ' ') {
+            output.setLength(output.length() - 1);
+        }
+        return output.toString();
+    }
+
+    private static boolean isUnarySign(StringBuilder output) {
+        int length = output.length();
+        while (length > 0 && output.charAt(length - 1) == ' ') {
+            length--;
+        }
+        if (length == 0) {
+            return true;
+        }
+        char previous = output.charAt(length - 1);
+        if (previous == '(' || previous == '\uff08' || previous == '\u221a'
+                || previous == '\u221b' || previous == '+' || previous == '-'
+                || previous == '*' || previous == '/' || previous == '^') {
+            return true;
+        }
+        // Exponent signs such as 1e-3 stay attached to the number.
+        return (previous == 'e' || previous == 'E') && length >= 2
+                && (Character.isDigit(output.charAt(length - 2))
+                        || output.charAt(length - 2) == '.');
+    }
+
+    private static void appendSpace(StringBuilder output) {
+        if (output.length() > 0 && output.charAt(output.length() - 1) != ' ') {
+            output.append(' ');
+        }
     }
 
     private static String formatSuggestionResult(String rawResult) {
@@ -200,7 +384,7 @@ public final class GboardCalculatorSuggestion {
         }
 
         public String getEquation() {
-            return expression + "=" + result;
+            return formatForDisplay(expression) + " = " + result;
         }
 
         public String getResult() {

@@ -86,9 +86,13 @@ public final class GboardFeatureGroup implements GboardPatchesSettingsContract.F
                 GboardFeatureEntryState state = GboardFeatureEntryState.inspect(child, host);
                 boolean highlighted = GboardNewSettingsHighlight.isFeatureHighlighted(
                         host.getContext(), child);
-                if (state.getMasterToggle() != null || highlighted) {
+                if (state.getMasterToggle() != null || highlighted
+                        || child.getEntryIcon() != GboardPatchesIcons.NONE) {
                     GboardPatchesSettingsContract.RowDecoration decoration =
                             new GboardPatchesSettingsContract.RowDecoration();
+                    if (child.getEntryIcon() != GboardPatchesIcons.NONE) {
+                        decoration.leadingIcon(child.getEntryIcon(), child.getEntryTone());
+                    }
                     if (state.getMasterToggle() != null) {
                         decoration.entryToggle(state.getMasterToggle());
                     }
@@ -107,6 +111,8 @@ public final class GboardFeatureGroup implements GboardPatchesSettingsContract.F
                     Collections.emptyList(),
                     Collections.singletonList(new GboardPatchesSettingsContract.Section(
                             null,
+                            null,
+                            GboardPatchesSettingsContract.SectionStyle.GRID,
                             rows)));
         }
     }

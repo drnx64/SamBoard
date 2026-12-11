@@ -14,23 +14,32 @@ final class GboardCalculatorDisplaySnapshot {
     private final WeakReference<InputConnection> connection;
     private final long sessionGeneration;
     private final GboardCalculatorSuggestion.Candidate candidate;
+    private final GboardCalculatorEngine.AngleMode angleMode;
+    private final boolean selectionActive;
 
     GboardCalculatorDisplaySnapshot(InputMethodService service, FrameLayout host,
             InputConnection connection, long sessionGeneration,
-            GboardCalculatorSuggestion.Candidate candidate) {
+            GboardCalculatorSuggestion.Candidate candidate,
+            GboardCalculatorEngine.AngleMode angleMode, boolean selectionActive) {
         this.service = new WeakReference<>(service);
         this.host = new WeakReference<>(host);
         this.connection = new WeakReference<>(connection);
         this.sessionGeneration = sessionGeneration;
         this.candidate = candidate;
+        this.angleMode = angleMode;
+        this.selectionActive = selectionActive;
     }
 
     boolean matchesCurrent(InputMethodService currentService, View currentView,
             InputConnection currentConnection, long currentGeneration,
-            GboardCalculatorSuggestion.Candidate currentCandidate) {
+            GboardCalculatorSuggestion.Candidate currentCandidate,
+            GboardCalculatorEngine.AngleMode currentAngleMode,
+            boolean currentSelectionActive) {
         return matchesCurrent(
                 currentService, currentView, currentConnection, currentGeneration)
-                && matchesCandidate(currentCandidate);
+                && matchesCandidate(currentCandidate)
+                && matchesAngleMode(currentAngleMode)
+                && selectionActive == currentSelectionActive;
     }
 
     boolean matchesCurrent(InputMethodService currentService, View currentView,
@@ -44,11 +53,17 @@ final class GboardCalculatorDisplaySnapshot {
     }
 
     boolean matchesCandidate(GboardCalculatorSuggestion.Candidate currentCandidate) {
-        return candidate != null && currentCandidate != null
-                && candidate.getExpression().equals(currentCandidate.getExpression())
+        if (candidate == null || currentCandidate == null) {
+            return candidate == null && currentCandidate == null;
+        }
+        return candidate.getExpression().equals(currentCandidate.getExpression())
                 && candidate.getResult().equals(currentCandidate.getResult())
                 && candidate.getDeleteBeforeCursorCount()
                 == currentCandidate.getDeleteBeforeCursorCount();
+    }
+
+    boolean matchesAngleMode(GboardCalculatorEngine.AngleMode currentAngleMode) {
+        return angleMode == currentAngleMode;
     }
 
     InputMethodService service() {

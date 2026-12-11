@@ -403,7 +403,7 @@
     },
     {
       "name": "Simple Calculator",
-      "description": "Type an expression and show a scrollable equation plus its answer in Gboard's suggestion row.\nПоказывает введённое математическое выражение и результат вычисления в строке подсказок Gboard.",
+      "description": "Type a scientific expression and show a readable equation plus its answer in Gboard's suggestion row. Supports operators, roots, powers, factorials, percentages, constants, trigonometry, logarithms, DEG/RAD, and quick-insert symbols.\nПоказывает введённое научное выражение и результат вычисления в строке подсказок Gboard. Поддерживаются операторы, корни, степени, факториалы, проценты, константы, тригонометрия, логарифмы, режимы DEG/RAD и быстрая вставка символов.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
@@ -441,7 +441,9 @@
       "name": "Text Shortcuts",
       "description": "Add Samsung Keyboard-style case-sensitive Text Shortcuts with top-bar suggestion pill, optional Space auto-replace, and a quick-access tile in the toolbar grid.\nДобавляет текстовые ярлыки в стиле клавиатуры Samsung с учётом регистра, подсказкой в верхней полосе, опцией автозамены по пробелу и плиткой быстрого доступа в сетке значков.",
       "use": true,
-      "dependencies": [],
+      "dependencies": [
+        "Long-Press Editing Shortcuts"
+      ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.8.3.1022711984-release-arm64-v8a"

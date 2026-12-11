@@ -104,12 +104,16 @@ android {
         minSdk = 26
         buildConfigField("String", "PATCH_AUTHOR", "\"Jason Wu\"")
         buildConfigField("String", "PATCH_AUTHOR_URL", "\"\"")
-        buildConfigField("String", "PATCH_ADAPTER", "\"Vortex Node\"")
-        buildConfigField("String", "PATCH_ADAPTER_URL", "\"https://github.com/vortexnode\"")
+        buildConfigField(
+            "String",
+            "PATCH_ADAPTER",
+            "\"Vortex Node, Shinn (@drnx64) - Shinn's Menudo Patches\""
+        )
+        buildConfigField("String", "PATCH_ADAPTER_URL", "\"https://github.com/drnx64\"")
         buildConfigField(
             "String",
             "PATCH_REPOSITORY_URL",
-            "\"https://github.com/vortexnode/GboardSamsung\""
+            "\"https://github.com/drnx64/SamBoard\""
         )
         buildConfigField("String", "PATCH_VERSION", "\"${project.version}\"")
     }
@@ -124,6 +128,8 @@ android {
         abortOnError = true
         checkReleaseBuilds = false
         checkOnly += "NewApi"
+        // Lint refuses the generated settings-text catalog (2.5 MB source) as too large.
+        disable += "LintError"
     }
 }
 

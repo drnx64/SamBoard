@@ -3,59 +3,47 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/logo.png">
-  <img src="docs/assets/logo.png" alt="GboardSamsung logo" width="92"/>
+  <img src="docs/assets/logo.png" alt="SamBoard logo" width="92"/>
 </picture>
 
-# GboardSamsung
+# SamBoard
 
 **The best of Google. The ergonomics of Samsung One UI.**
 
-*A curated, no-root Morphe patch suite for Gboard — pairing Google's typing engine and predictions with Samsung Keys Cafe-style visual effects & custom sounds, Samsung-grade gestures, true AMOLED black, whole-block clipboard, Text Shortcuts, and quality-of-life upgrades you won't find in stock Gboard.*
+*Shinn's Menudo Patches — a curated, no-root Morphe patch suite for Gboard that pairs Google's typing engine with Samsung Keys Cafe-style visual effects and sounds, Samsung-grade gestures, true AMOLED black, whole-block clipboard, Text Shortcuts, a scientific calculator, and quality-of-life upgrades you won't find in stock Gboard.*
 
-**English** · [Русский](README.ru.md)
+*A downstream fork of [vortexnode/GboardSamsung](https://github.com/vortexnode/GboardSamsung), which is itself a fork of [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches).*
+
+Maintained by **Shinn** ([@drnx64](https://github.com/drnx64)).
 
 <p>
-  <a href="https://morphe.software/add-source?github=vortexnode/GboardSamsung"><img src="https://img.shields.io/badge/Add%20to%20Morphe-1--Tap%20Install-1a73e8?style=for-the-badge&logo=android&logoColor=white" alt="Add to Morphe: 1-Tap Install" /></a>
-  <a href="#-support-the-project"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Boosty%20%E2%80%A2%20USDT%20%E2%80%A2%20BTC-F15F2C?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Support the Author: Boosty, USDT, BTC" /></a>
-  <a href="https://t.me/vortex_node"><img src="https://img.shields.io/badge/Telegram-%40vortex__node-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram: @vortex_node" /></a>
+  <a href="https://morphe.software/add-source?github=drnx64/SamBoard"><img src="https://img.shields.io/badge/Add%20to%20Morphe-1--Tap%20Install-1a73e8?style=for-the-badge&logo=android&logoColor=white" alt="Add to Morphe: 1-Tap Install" /></a>
+  <a href="https://github.com/drnx64/SamBoard"><img src="https://img.shields.io/badge/GitHub-drnx64%2FSamBoard-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub: drnx64/SamBoard" /></a>
 </p>
 
-<details>
-<summary>☕ <b>Support the Author</b> · Boosty · USDT (TRC20 / TON) · Bitcoin (BTC)</summary>
-<br />
-
-| Method | Address / Link |
-| :--- | :--- |
-| **Boosty (Visa / Mastercard / PayPal / SBP)** | [boosty.to/vortexnode/donate](https://boosty.to/vortexnode/donate) |
-| **USDT (TRC20)** | `TL1dvN9DLJMgo1zoKQ682BoUNr2wVYB6rW` |
-| **USDT (TON)** | `UQBy-hdr5yjVBPV8W4cz-stesuYvvHRghALfqltCEyagM-8N` |
-| **Bitcoin (BTC)** | `17tzAY6JXuy6KzfZcDmb22DiHsxDKiNpx1` |
-
-</details>
-
 <br />
 
 <p>
-  <a href="https://github.com/vortexnode/GboardSamsung/releases/latest"><img src="https://img.shields.io/github/v/release/vortexnode/GboardSamsung?style=flat-square&label=release&color=00ACC1" alt="Latest Release" /></a>
-  <a href="https://github.com/vortexnode/GboardSamsung/releases"><img src="https://img.shields.io/github/downloads/vortexnode/GboardSamsung/total?style=flat-square&label=downloads&color=brightgreen" alt="Total Downloads" /></a>
-  <a href="https://github.com/vortexnode/GboardSamsung/actions/workflows/ci.yml"><img src="https://github.com/vortexnode/GboardSamsung/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/drnx64/SamBoard/releases/latest"><img src="https://img.shields.io/github/v/release/drnx64/SamBoard?style=flat-square&label=release&color=00ACC1" alt="Latest Release" /></a>
+  <a href="https://github.com/drnx64/SamBoard/releases"><img src="https://img.shields.io/github/downloads/drnx64/SamBoard/total?style=flat-square&label=downloads&color=brightgreen" alt="Total Downloads" /></a>
+  <a href="https://github.com/drnx64/SamBoard/actions/workflows/ci.yml"><img src="https://github.com/drnx64/SamBoard/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/patches-44-blue?style=flat-square" alt="44 Patches" />
   <img src="https://img.shields.io/badge/Gboard-18.8.3%20APKM-1428A0?style=flat-square" alt="Target Gboard 18.8.3 APKM" />
   <img src="https://img.shields.io/badge/languages-20-6f42c1?style=flat-square" alt="20 Languages" />
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/vortexnode/GboardSamsung?style=flat-square&color=green" alt="GPL-3.0 License" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/drnx64/SamBoard?style=flat-square&color=green" alt="GPL-3.0 License" /></a>
 </p>
 
 <br/>
 
-[✨ Exclusives](#-exclusive-to-gboardsamsung) · [📸 Preview](#-preview) · [⚖️ Comparison](#%EF%B8%8F-gboardsamsung-vs-stock-gboard) · [⚡ Quick Install](#-quick-install-morphe-manager) · [🧩 Patch Catalog](#-active-patch-catalog-42-patches)
+[✨ Exclusives](#-exclusive-to-samboard) · [📸 Preview](#-preview) · [⚖️ Comparison](#%EF%B8%8F-samboard-vs-stock-gboard) · [⚡ Quick Install](#-quick-install-morphe-manager) · [🧩 Patch Catalog](#-active-patch-catalog) · [📜 Provenance](#-provenance--license)
 
 </div>
 
 ---
 
-## ✨ Exclusive to GboardSamsung
+## ✨ Exclusive to SamBoard
 
-Built as a focused downstream fork of [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches), **GboardSamsung** strips out 13 unused/Taiwan-only patches and adds **16 exclusive upgrades** engineered for daily comfort on One UI and modern Android:
+Built as a focused downstream fork of [vortexnode/GboardSamsung](https://github.com/vortexnode/GboardSamsung) (itself a fork of [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches)), **SamBoard** keeps the One UI ergonomics work and adds maintenance by Shinn ([@drnx64](https://github.com/drnx64)) on top of 44 patches:
 
 <table>
   <tr>
@@ -271,9 +259,9 @@ Built as a focused downstream fork of [jasonwu1994/Gboard-patches](https://githu
 
 ---
 
-## ⚖️ GboardSamsung vs. Stock Gboard
+## ⚖️ SamBoard vs. Stock Gboard
 
-| Capability | **GboardSamsung** | Stock Gboard |
+| Capability | **SamBoard** | Stock Gboard |
 | :--- | :---: | :---: |
 | **Keys Cafe-Style Visual Effects (8 Underlay + 6 Key Color + HSV Picker)** | ✅ | ❌ |
 | **Custom Key Press Sounds (.zip Packs, Volume, Auto-Mute, Backup)** | ✅ | ❌ |
@@ -294,13 +282,13 @@ Built as a focused downstream fork of [jasonwu1994/Gboard-patches](https://githu
 
 ## ⚡ Quick Install (Morphe Manager)
 
-1. **[Tap here to add GboardSamsung to Morphe in 1 tap](https://morphe.software/add-source?github=vortexnode/GboardSamsung)** — or open [Morphe Manager](https://github.com/MorpheApp/morphe-manager) → **Sources** → **Add source** and paste:
+1. **[Tap here to add SamBoard to Morphe in 1 tap](https://morphe.software/add-source?github=drnx64/SamBoard)** — or open [Morphe Manager](https://github.com/MorpheApp/morphe-manager) → **Sources** → **Add source** and paste:
    ```text
-   https://github.com/vortexnode/GboardSamsung
+   https://github.com/drnx64/SamBoard
    ```
 2. Select the recommended stock **Gboard `18.8.3` APKM Bundle** (`18.8.3.1022711984-release-arm64-v8a`). **Important:** Morphe Helper's APKPure fallback downloads a stripped single `.apk` without `libdictation_jni.so`, so for **Advanced Voice Typing** download the `.apkm` bundle manually from APKMirror (standalone `.apk` still patches fine without Advanced Voice Typing).
 3. Pick your desired patches (keep **Package Rename** enabled to install alongside stock Gboard) and tap **Patch**.
-4. Install the patched APK and enable **GboardSamsung** in Android **Settings → System → Keyboard**.
+4. Install the patched APK and enable **SamBoard** in Android **Settings → System → Keyboard**.
 
 > [!TIP]
 > **Updating to a new release?** Install the newly patched APK **as an update over your existing app** instead of uninstalling first — your learned dictionary, slang, sound packs, and personal preferences stay completely intact.
@@ -310,9 +298,9 @@ Built as a focused downstream fork of [jasonwu1994/Gboard-patches](https://githu
 
 ---
 
-## 🧩 Active Patch Catalog (42 patches)
+## 🧩 Active Patch Catalog (44 patches)
 
-**9 GboardSamsung-exclusive patches** + **33 curated upstream patches** (enhanced with our exclusive options). Expand any category below:
+**44 patches** — SamBoard-exclusive upgrades plus curated upstream patches (enhanced with our exclusive options). Expand any category below:
 
 <details>
 <summary><b>✨ Samsung One UI &amp; Keys Cafe Experience (9 exclusive patches)</b></summary>
@@ -321,10 +309,11 @@ Built as a focused downstream fork of [jasonwu1994/Gboard-patches](https://githu
 - **Custom Key Press Sounds** *(NEW in v4.20.0)* — Inspired by Samsung Keys Cafe: `.zip` sound pack import (key, backspace, function roles), dedicated volume slider, automatic muting of stock Gboard keypress sound, and full Backup & Restore support.
 - **Smooth Suggestion Animations** *(Upgraded in v4.20.0)* — 6 selectable Keys Cafe-style animations (Soft wave, Bounce, Shrink pop, Zoom pop, Wobble, Slide wave) with a live visual studio for predicted words in the top bar.
 - **Samsung Spacebar Gestures** *(Upgraded in v4.20.0)* — Swipe spacebar to switch languages in 3 selectable modes, long-press for **2D cursor control** with the new **Samsung-style «Cursor control» dimmed veil** (auto-matching active keyboard layout across 20 locales), and optional `< Language >` chevrons.
+- **Simple Calculator** — Scrollable equation plus answer in the suggestion row, now with **scientific functions** (`sqrt`, `sin`, `log`, …) and readable spacing in results (`16 + 12 = 28`).
 - **Text Shortcuts** — Samsung Keyboard-style case-sensitive Text Shortcuts with top-bar suggestion pill, optional Space auto-replace, and quick-access toolbar tile.
 - **WhatsApp Enter Key** — Shows the newline Enter key instead of the Send button in WhatsApp chats without affecting Search in other apps.
 - **Toolbar Round Chips** — Adaptive circular backgrounds for 3–8 toolbar icons (Dynamic Material You & standard themes) + separate toggle for the `⊞` menu button (synced with Clipboard trash button).
-- **Custom App Icon** — Adaptive Light/Dark GboardSamsung launcher icon fitted inside One UI's squircle safe zone.
+- **Custom App Icon** — Adaptive Light/Dark SamBoard launcher icon fitted inside One UI's squircle safe zone.
 - **Disable Play Store updates** — Optional patch (`default: off`) setting max `versionCode` (`2147483647`) to block Play Store updates.
 
 </details>
@@ -409,14 +398,14 @@ To keep the project focused, clean, and free of unused dependencies or conflicti
 
 ---
 
-## ☕ Support the Project
+## 🤝 Credits
 
-If **GboardSamsung** makes typing better for you, you can support ongoing development (also accessible anytime at the bottom of **Patches → Buy me a coffee**):
+**SamBoard** is maintained by **Shinn** ([@drnx64](https://github.com/drnx64)) as *Shinn's Menudo Patches*. Bugs, patch requests, and build issues belong in [SamBoard issues](https://github.com/drnx64/SamBoard/issues).
 
-- **Boosty (Card / SBP):** [boosty.to/vortexnode/donate](https://boosty.to/vortexnode/donate)
-- **USDT (TRC20):** `TL1dvN9DLJMgo1zoKQ682BoUNr2wVYB6rW`
-- **USDT (TON):** `UQBy-hdr5yjVBPV8W4cz-stesuYvvHRghALfqltCEyagM-8N`
-- **Bitcoin (BTC):** `17tzAY6JXuy6KzfZcDmb22DiHsxDKiNpx1`
+This project would not exist without the people who built the layers below it:
+
+- [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches) — original Morphe patch suite by Jason Wu.
+- [vortexnode/GboardSamsung](https://github.com/vortexnode/GboardSamsung) — Samsung One UI adaptation, Keys Cafe-style effects, and most runtime features.
 
 ## 🛠️ Build & Verification
 
@@ -426,6 +415,8 @@ If **GboardSamsung** makes typing better for you, you can support ongoing develo
 
 ## 📜 Provenance & License
 
-- **Upstream:** Based on [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches) by Jason Wu (`jasonwu1994`).
-- **Downstream maintainer:** [vortexnode](https://github.com/vortexnode).
+- **Lineage:** [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches) → [vortexnode/GboardSamsung](https://github.com/vortexnode/GboardSamsung) → **SamBoard**.
+- **Original author:** Jason Wu (`jasonwu1994`).
+- **Upstream adapter:** [vortexnode](https://github.com/vortexnode).
+- **Fork maintainer:** Shinn (`@drnx64`).
 - **License:** [GNU General Public License v3.0](LICENSE) (see also [NOTICE](NOTICE)).

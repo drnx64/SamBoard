@@ -12,7 +12,7 @@ class GboardCalculatorPatchRegistryTest {
         assertTrue(gboardSimpleCalculatorPatch.default)
         assertTrue(
             gboardSimpleCalculatorPatch.description.orEmpty().contains(
-                "scrollable equation plus its answer",
+                "readable equation plus its answer",
             ),
         )
         assertEquals(

@@ -403,7 +403,8 @@ public final class GboardPatchesSettingsContract {
     public enum SectionStyle {
         DEFAULT,
         ADVANCED,
-        FULL_BLEED
+        FULL_BLEED,
+        GRID
     }
 
     public enum StatusTone {

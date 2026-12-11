@@ -70,6 +70,7 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.GridLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -160,6 +161,11 @@ public final class GboardPatchesSettingsActivity extends Activity
     private static final int SEGMENT_OUTER_RADIUS_DP = 24;
     private static final int SEGMENT_INNER_RADIUS_DP = 6;
     private static final int SEGMENT_GAP_DP = 2;
+    private static final int MAX_CONTENT_WIDTH_DP = 720;
+    private static final int SECTION_SPACING_DP = 24;
+    private static final int GRID_GAP_DP = 10;
+    private static final int GRID_CARD_RADIUS_DP = 20;
+    private static final int GRID_CARD_HEIGHT_DP = 158;
     private static final long SEGMENT_PRESS_ANIMATION_MS = 200L;
     private static final float DISABLED_CONTENT_ALPHA = 0.38f;
     private static final float PRESSED_ACCENT_FRACTION = 0.09f;
@@ -169,7 +175,7 @@ public final class GboardPatchesSettingsActivity extends Activity
     private static final float LARGE_TITLE_SP = 36f;
     private static final float LARGE_TITLE_LONG_SP = 28f;
     private static final float ROW_TITLE_SP = 16f;
-    private static final float ROW_SUMMARY_SP = 13.5f;
+    private static final float ROW_SUMMARY_SP = 14f;
     private static final int NO_SCROLL_POSITION_REQUESTED = -1;
     private static final String TOOLBAR_TITLE_PATCHES = "Patches";
     private static final String ABOUT_AUTHOR_URL = BuildConfig.PATCH_AUTHOR_URL;
@@ -2719,7 +2725,7 @@ public final class GboardPatchesSettingsActivity extends Activity
     private View buildLargeTitleBlock() {
         LinearLayout block = new LinearLayout(this);
         block.setOrientation(LinearLayout.VERTICAL);
-        block.setPadding(dp(8), dp(18), dp(8), dp(8));
+        block.setPadding(0, dp(20), 0, dp(4));
         block.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -3689,7 +3695,10 @@ public final class GboardPatchesSettingsActivity extends Activity
         if (isSearching()) {
             toolbarTitleView.setText(screen.getToolbarTitle());
             applyToolbarActions(screen.getToolbarActions());
-            contentColumn.setPadding(dp(16), 0, dp(16), dp(16));
+            contentColumn.setPadding(contentHorizontalPadding(), 0,
+                    contentHorizontalPadding(), dp(16));
+            screenActionContainer.setPadding(contentHorizontalPadding(), dp(8),
+                    contentHorizontalPadding(), dp(16));
             searchResults.apply(screen);
             toolbarTitleForced = false;
             finishScreenApply();
@@ -3703,10 +3712,15 @@ public final class GboardPatchesSettingsActivity extends Activity
         boolean fullBleed = screen.isFullBleed();
         headerCardView.setVisibility(fullBleed ? View.GONE : View.VISIBLE);
         contentColumn.setPadding(
-                fullBleed ? 0 : dp(16),
+                fullBleed ? 0 : contentHorizontalPadding(),
                 0,
-                fullBleed ? 0 : dp(16),
+                fullBleed ? 0 : contentHorizontalPadding(),
                 fullBleed ? 0 : dp(16));
+        screenActionContainer.setPadding(
+                fullBleed ? 0 : contentHorizontalPadding(),
+                dp(8),
+                fullBleed ? 0 : contentHorizontalPadding(),
+                dp(16));
         applyLargeTitleText(headerTitleView,
                 TextUtils.isEmpty(screen.getHeaderTitle())
                         ? screen.getToolbarTitle()
@@ -4188,10 +4202,11 @@ public final class GboardPatchesSettingsActivity extends Activity
             Runnable patchRepositoryAction) {
         List<GboardPatchesSettingsContract.Row> featureRows =
                 new ArrayList<GboardPatchesSettingsContract.Row>();
-        List<GboardPatchesSettingsContract.Row> supportRows =
-                new ArrayList<GboardPatchesSettingsContract.Row>();
         Context context = host == null ? null : host.getContext();
         for (GboardPatchesSettingsContract.Feature feature : rootFeatures) {
+            if (feature instanceof GboardSupportCoffeeFeature) {
+                continue;
+            }
             GboardPatchesSettingsContract.NavigationRow navigationRow =
                     new GboardPatchesSettingsContract.NavigationRow(
                             feature.getEntryTitle(),
@@ -4210,11 +4225,7 @@ public final class GboardPatchesSettingsActivity extends Activity
                 }
                 navigationRow.setDecoration(decoration);
             }
-            if (feature instanceof GboardSupportCoffeeFeature) {
-                supportRows.add(navigationRow);
-            } else {
-                featureRows.add(navigationRow);
-            }
+            featureRows.add(navigationRow);
         }
         List<GboardPatchesSettingsContract.Row> preferenceRows =
                 new ArrayList<GboardPatchesSettingsContract.Row>();
@@ -4266,7 +4277,7 @@ public final class GboardPatchesSettingsActivity extends Activity
                 rootTitle,
                 GboardSettingsText.get(context, R.string.gboard_patches_header_summary),
                 Collections.emptyList(),
-                buildRootSections(host, context, featureRows, preferenceRows, aboutRows, supportRows));
+                buildRootSections(host, context, featureRows, preferenceRows, aboutRows));
     }
 
     private static List<GboardPatchesSettingsContract.Section> buildRootSections(
@@ -4274,12 +4285,13 @@ public final class GboardPatchesSettingsActivity extends Activity
             Context context,
             List<GboardPatchesSettingsContract.Row> featureRows,
             List<GboardPatchesSettingsContract.Row> preferenceRows,
-            List<GboardPatchesSettingsContract.Row> aboutRows,
-            List<GboardPatchesSettingsContract.Row> supportRows) {
+            List<GboardPatchesSettingsContract.Row> aboutRows) {
         List<GboardPatchesSettingsContract.Section> sections =
                 new ArrayList<GboardPatchesSettingsContract.Section>();
         sections.add(new GboardPatchesSettingsContract.Section(
                 GboardSettingsText.get(context, R.string.gboard_patches_section_features),
+                null,
+                GboardPatchesSettingsContract.SectionStyle.GRID,
                 featureRows));
         sections.add(new GboardPatchesSettingsContract.Section(
                 GboardSettingsText.get(context, R.string.gboard_patches_section_preferences),
@@ -4287,160 +4299,9 @@ public final class GboardPatchesSettingsActivity extends Activity
         sections.add(new GboardPatchesSettingsContract.Section(
                 GboardSettingsText.get(context, R.string.gboard_patches_section_about),
                 aboutRows));
-        if (!supportRows.isEmpty()) {
-            sections.add(new GboardPatchesSettingsContract.Section(
-                    "",
-                    Collections.singletonList(
-                            new GboardPatchesSettingsContract.CustomViewRow(
-                                    h -> buildCommunityBadgesCard(h != null ? h : host)))));
-            sections.add(new GboardPatchesSettingsContract.Section("", supportRows));
-        }
         return sections;
     }
 
-    private static View buildCommunityBadgesCard(GboardPatchesSettingsContract.FeatureHost host) {
-        Context ctx = host.getContext();
-        float d = ctx.getResources().getDisplayMetrics().density;
-        boolean dark = (ctx.getResources().getConfiguration().uiMode
-                & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
-                == android.content.res.Configuration.UI_MODE_NIGHT_YES;
-
-        LinearLayout container = new LinearLayout(ctx);
-        container.setOrientation(LinearLayout.VERTICAL);
-        int pad = Math.round(14f * d);
-        container.setPadding(pad, pad, pad, pad);
-        android.graphics.drawable.GradientDrawable containerBg =
-                new android.graphics.drawable.GradientDrawable();
-        containerBg.setColor(dark ? 0xFF1C1F26 : 0xFFFFFFFF);
-        containerBg.setCornerRadius(20f * d);
-        container.setBackground(containerBg);
-
-        LinearLayout githubBadge = buildCommunityBadge(
-                ctx,
-                d,
-                dark,
-                GboardNewSettingsHighlight.ITEM_GITHUB_BADGE,
-                "GitHub (vortexnode/GboardSamsung)",
-                GboardSettingsText.get(ctx, R.string.gboard_patches_badge_github_subtitle),
-                dark ? 0xFF291F3D : 0xFFF3ECFF,
-                dark ? 0xFF7E57C2 : 0xFFC9A7F5,
-                dark ? 0xFFC084FC : 0xFF6B21A8,
-                dark ? 0xFF94A3B8 : 0xFF475569,
-                dark ? 0xFFA78BFA : 0xFF7C3AED,
-                () -> GboardPatchesSettingsContract.openExternalUrl(host, "https://github.com/vortexnode/GboardSamsung"));
-        container.addView(githubBadge);
-
-        View spacer = new View(ctx);
-        spacer.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, Math.round(10f * d)));
-        container.addView(spacer);
-
-        LinearLayout tgBadge = buildCommunityBadge(
-                ctx,
-                d,
-                dark,
-                GboardNewSettingsHighlight.ITEM_TELEGRAM_BADGE,
-                "Telegram (@vortex_node)",
-                GboardSettingsText.get(ctx, R.string.gboard_patches_badge_telegram_subtitle),
-                dark ? 0xFF132B38 : 0xFFE8F6FD,
-                dark ? 0xFF29799E : 0xFF8AD0EE,
-                dark ? 0xFF38BDF8 : 0xFF0284C7,
-                dark ? 0xFF94A3B8 : 0xFF475569,
-                dark ? 0xFF38BDF8 : 0xFF0284C7,
-                () -> GboardPatchesSettingsContract.openExternalUrl(host, "https://t.me/vortex_node"));
-        container.addView(tgBadge);
-
-        return container;
-    }
-
-    private static LinearLayout buildCommunityBadge(
-            Context ctx,
-            float d,
-            boolean dark,
-            String highlightItemId,
-            String title,
-            String subtitle,
-            int fillColor,
-            int strokeColor,
-            int titleColor,
-            int subtitleColor,
-            int arrowColor,
-            Runnable onClick) {
-        LinearLayout row = new LinearLayout(ctx);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        int padH = Math.round(16f * d);
-        int padV = Math.round(13f * d);
-        row.setPadding(padH, padV, padH, padV);
-
-        android.graphics.drawable.GradientDrawable bg =
-                new android.graphics.drawable.GradientDrawable();
-        bg.setColor(fillColor);
-        bg.setCornerRadius(16f * d);
-        bg.setStroke(Math.max(1, Math.round(1.5f * d)), strokeColor);
-        row.setBackground(bg);
-        row.setClickable(true);
-        row.setFocusable(true);
-
-        LinearLayout textCol = new LinearLayout(ctx);
-        textCol.setOrientation(LinearLayout.VERTICAL);
-        textCol.setLayoutParams(new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        TextView titleView = new TextView(ctx);
-        boolean showDot = highlightItemId != null
-                && GboardNewSettingsHighlight.isItemHighlighted(ctx, highlightItemId);
-        if (showDot) {
-            SpannableStringBuilder styled = new SpannableStringBuilder(title);
-            styled.append("\u00A0\u25CF");
-            int dotStart = styled.length() - 1;
-            int dotEnd = styled.length();
-            styled.setSpan(
-                    new ForegroundColorSpan(dark ? 0xFF26C6DA : 0xFF00ACC1),
-                    dotStart,
-                    dotEnd,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            styled.setSpan(
-                    new RelativeSizeSpan(1.08f),
-                    dotStart,
-                    dotEnd,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            titleView.setText(styled);
-        } else {
-            titleView.setText(title);
-        }
-        titleView.setTextColor(titleColor);
-        titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f);
-        titleView.setTypeface(Typeface.DEFAULT_BOLD);
-        textCol.addView(titleView);
-
-        row.setOnClickListener(v -> {
-            if (highlightItemId != null) {
-                GboardNewSettingsHighlight.markItemViewed(ctx, highlightItemId);
-                titleView.setText(title);
-            }
-            onClick.run();
-        });
-
-        TextView subView = new TextView(ctx);
-        subView.setText(subtitle);
-        subView.setTextColor(subtitleColor);
-        subView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        subView.setPadding(0, Math.round(2f * d), 0, 0);
-        textCol.addView(subView);
-
-        row.addView(textCol);
-
-        TextView arrowView = new TextView(ctx);
-        arrowView.setText("→");
-        arrowView.setTextColor(arrowColor);
-        arrowView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f);
-        arrowView.setTypeface(Typeface.DEFAULT_BOLD);
-        arrowView.setPadding(Math.round(12f * d), 0, 0, 0);
-        row.addView(arrowView);
-
-        return row;
-    }
 
     private static void showLanguageDialog(GboardPatchesSettingsContract.FeatureHost host) {
         if (host == null) {
@@ -4808,6 +4669,17 @@ public final class GboardPatchesSettingsActivity extends Activity
             }
             return container;
         }
+        if (section.getStyle() == GboardPatchesSettingsContract.SectionStyle.GRID) {
+            LinearLayout container = buildSectionColumn();
+            if (section.getTitle() != null && !section.getTitle().isEmpty()) {
+                container.addView(buildSectionTitle(section.getTitle()));
+            }
+            if (section.getDescription() != null && !section.getDescription().isEmpty()) {
+                container.addView(buildSectionSummary(section.getDescription(), false));
+            }
+            container.addView(buildFeatureGrid(section.getItems()));
+            return container;
+        }
         boolean advanced =
                 section.getStyle() == GboardPatchesSettingsContract.SectionStyle.ADVANCED;
         LinearLayout container = buildSectionColumn();
@@ -4837,6 +4709,137 @@ public final class GboardPatchesSettingsActivity extends Activity
         }
         container.addView(list);
         return container;
+    }
+
+    private View buildFeatureGrid(List<GboardPatchesSettingsContract.Row> items) {
+        GridLayout grid = new GridLayout(this);
+        grid.setColumnCount(gridColumnCount());
+        grid.setAlignmentMode(GridLayout.ALIGN_BOUNDS);
+        grid.setUseDefaultMargins(false);
+        grid.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+        int gap = dp(GRID_GAP_DP / 2);
+        for (GboardPatchesSettingsContract.Row item : items) {
+            View card = createFeatureGridCard(item);
+            noteRenderedRow(item, card);
+            GridLayout.LayoutParams params = new GridLayout.LayoutParams();
+            params.width = 0;
+            // Uniform tile height keeps every card in a row visually aligned.
+            params.height = dp(GRID_CARD_HEIGHT_DP);
+            params.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
+            params.rowSpec = GridLayout.spec(GridLayout.UNDEFINED);
+            params.setMargins(gap, gap, gap, gap);
+            grid.addView(card, params);
+        }
+        return grid;
+    }
+
+    private int gridColumnCount() {
+        int widthDp = getResources().getConfiguration().screenWidthDp;
+        int screenDp = widthDp > 0
+                ? widthDp
+                : Math.round(getResources().getDisplayMetrics().widthPixels
+                        / getResources().getDisplayMetrics().density);
+        int side = Math.max(16, (screenDp - MAX_CONTENT_WIDTH_DP) / 2);
+        int contentDp = Math.min(screenDp - side * 2, MAX_CONTENT_WIDTH_DP);
+        if (contentDp >= 600) {
+            return 3;
+        }
+        return contentDp >= 340 ? 2 : 1;
+    }
+
+    private int contentHorizontalPadding() {
+        int widthDp = getResources().getConfiguration().screenWidthDp;
+        int screenDp = widthDp > 0
+                ? widthDp
+                : Math.round(getResources().getDisplayMetrics().widthPixels
+                        / getResources().getDisplayMetrics().density);
+        return dp(Math.max(16, (screenDp - MAX_CONTENT_WIDTH_DP) / 2));
+    }
+
+    private View createFeatureGridCard(GboardPatchesSettingsContract.Row rowModel) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(16), dp(16), dp(16), dp(14));
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(palette.surface);
+        background.setCornerRadius(dp(GRID_CARD_RADIUS_DP));
+        background.setStroke(Math.max(1, dp(1)), palette.surfaceStroke);
+        card.setBackground(new RippleDrawable(
+                ColorStateList.valueOf(blendAlpha(palette.accent, RIPPLE_ACCENT_ALPHA)),
+                background, null));
+        card.setClickable(true);
+        card.setFocusable(true);
+
+        GboardPatchesSettingsContract.RowDecoration decoration = rowModel.getDecoration();
+        GboardPatchesSettingsContract.ToggleRow entryToggle =
+                decoration == null ? null : decoration.getEntryToggle();
+
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        if (decoration != null) {
+            View icon = buildLeadingIcon(decoration.getLeadingIcon(), decoration.getLeadingTone());
+            if (icon != null) {
+                header.addView(icon);
+            }
+        }
+        View spacer = new View(this);
+        header.addView(spacer, new LinearLayout.LayoutParams(0, 1, 1f));
+        if (entryToggle != null) {
+            Switch switchView = new Switch(this);
+            applyMaterialSwitchStyle(switchView);
+            switchView.setChecked(entryToggle.isChecked());
+            switchView.setEnabled(entryToggle.isEnabled());
+            switchView.setAlpha(entryToggle.isEnabled() ? 1f : DISABLED_CONTENT_ALPHA);
+            switchView.setOnCheckedChangeListener((buttonView, isChecked) ->
+                    runToggleInBackground(entryToggle, isChecked, "toggle feature tile"));
+            header.addView(switchView);
+        } else {
+            header.addView(buildChevronView());
+        }
+        card.addView(header);
+
+        TextView titleView = buildRowTitle(rowModel.getTitle(), decoration);
+        titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+        titleView.setMaxLines(2);
+        titleView.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        titleParams.topMargin = dp(12);
+        card.addView(titleView, titleParams);
+
+        TextView summaryView = buildRowSummary(rowModel.getSummary(), false);
+        summaryView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        summaryView.setMaxLines(2);
+        summaryView.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams summaryParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        summaryParams.topMargin = dp(4);
+        card.addView(summaryView, summaryParams);
+
+        boolean enabled = rowModel.isEnabled();
+        card.setEnabled(enabled);
+        card.setClickable(enabled);
+        titleView.setTextColor(primaryTextColor(enabled));
+        summaryView.setTextColor(secondaryTextColor(enabled));
+        card.setAlpha(enabled ? 1f : DISABLED_CONTENT_ALPHA);
+        card.setOnClickListener(view -> {
+            if (!rowModel.isEnabled()) {
+                return;
+            }
+            if (rowModel instanceof GboardPatchesSettingsContract.NavigationRow navigationRow) {
+                runSafely("navigate from feature tile", navigationRow.getAction());
+            } else if (rowModel instanceof GboardPatchesSettingsContract.CommandRow commandRow) {
+                runSafely("handle feature tile", commandRow.getAction());
+            } else if (rowModel instanceof GboardPatchesSettingsContract.ActionRow actionRow) {
+                runSafely("handle feature tile", actionRow.getAction());
+            }
+        });
+        return card;
     }
 
     private void runToggleInBackground(GboardPatchesSettingsContract.Row rowModel,
@@ -4963,7 +4966,7 @@ public final class GboardPatchesSettingsActivity extends Activity
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(dp(72));
-        row.setPadding(dp(16), dp(16), dp(16), dp(16));
+        row.setPadding(dp(16), dp(14), dp(16), dp(14));
         row.setBackground(buildSegmentBackground(0, 1, false));
         row.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -4976,7 +4979,7 @@ public final class GboardPatchesSettingsActivity extends Activity
         row.setOrientation(LinearLayout.VERTICAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(dp(72));
-        row.setPadding(dp(16), dp(16), dp(16), dp(16));
+        row.setPadding(dp(16), dp(14), dp(16), dp(14));
         row.setBackground(buildSegmentBackground(0, 1, false));
         row.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -4990,7 +4993,7 @@ public final class GboardPatchesSettingsActivity extends Activity
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.topMargin = dp(18);
+        params.topMargin = dp(SECTION_SPACING_DP);
         container.setLayoutParams(params);
         return container;
     }
@@ -5120,7 +5123,7 @@ public final class GboardPatchesSettingsActivity extends Activity
         TextView summaryView = new TextView(this);
         summaryView.setTextColor(summaryTextColor());
         summaryView.setTextSize(TypedValue.COMPLEX_UNIT_SP, ROW_SUMMARY_SP);
-        summaryView.setLineSpacing(0f, 1.1f);
+        summaryView.setLineSpacing(0f, 1.3f);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -5139,9 +5142,13 @@ public final class GboardPatchesSettingsActivity extends Activity
     private TextView buildSectionTitle(String text) {
         TextView titleView = new TextView(this);
         titleView.setText(text);
-        titleView.setTextColor(palette.accent);
-        titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        titleView.setTextColor(palette.textSecondary);
+        titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        titleView.setLetterSpacing(0.08f);
         titleView.setTypeface(mediumTypeface());
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            titleView.setAccessibilityHeading(true);
+        }
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -5157,11 +5164,13 @@ public final class GboardPatchesSettingsActivity extends Activity
         summaryView.setText(text);
         summaryView.setTextColor(palette.textSecondary);
         summaryView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        summaryView.setLineSpacing(0f, 1.3f);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         params.leftMargin = dp(16);
         params.rightMargin = dp(16);
+        params.topMargin = dp(2);
         params.bottomMargin = dp(10);
         summaryView.setLayoutParams(params);
         summaryView.setVisibility(TextUtils.isEmpty(text) ? View.GONE : View.VISIBLE);

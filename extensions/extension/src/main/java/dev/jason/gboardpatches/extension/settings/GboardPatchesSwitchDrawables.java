@@ -13,25 +13,25 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 
-final class GboardPatchesSwitchDrawables {
-    static final int TRACK_WIDTH_DP = 52;
-    static final int TRACK_HEIGHT_DP = 32;
-    static final int THUMB_BOX_DP = 32;
-    static final int HORIZONTAL_PADDING_DP = 6;
+public final class GboardPatchesSwitchDrawables {
+    public static final int TRACK_WIDTH_DP = 52;
+    public static final int TRACK_HEIGHT_DP = 32;
+    public static final int THUMB_BOX_DP = 32;
+    public static final int HORIZONTAL_PADDING_DP = 6;
     private static final long ANIMATION_DURATION_MS = 160L;
 
     private GboardPatchesSwitchDrawables() {
     }
 
-    static final class Colors {
-        final int checkedTrack;
-        final int uncheckedTrack;
-        final int uncheckedOutline;
-        final int checkedThumb;
-        final int uncheckedThumb;
-        final int checkMark;
+    public static final class Colors {
+        public final int checkedTrack;
+        public final int uncheckedTrack;
+        public final int uncheckedOutline;
+        public final int checkedThumb;
+        public final int uncheckedThumb;
+        public final int checkMark;
 
-        Colors(int checkedTrack, int uncheckedTrack, int uncheckedOutline,
+        public Colors(int checkedTrack, int uncheckedTrack, int uncheckedOutline,
                 int checkedThumb, int uncheckedThumb, int checkMark) {
             this.checkedTrack = checkedTrack;
             this.uncheckedTrack = uncheckedTrack;
@@ -158,10 +158,10 @@ final class GboardPatchesSwitchDrawables {
         }
     }
 
-    static final class TrackDrawable extends AnimatedStateDrawable {
+    public static final class TrackDrawable extends AnimatedStateDrawable {
         private final RectF rect = new RectF();
 
-        TrackDrawable(float density, Colors colors) {
+        public TrackDrawable(float density, Colors colors) {
             super(density, colors);
         }
 
@@ -198,10 +198,10 @@ final class GboardPatchesSwitchDrawables {
         }
     }
 
-    static final class ThumbDrawable extends AnimatedStateDrawable {
+    public static final class ThumbDrawable extends AnimatedStateDrawable {
         private final Path checkPath = new Path();
 
-        ThumbDrawable(float density, Colors colors) {
+        public ThumbDrawable(float density, Colors colors) {
             super(density, colors);
             paint.setStrokeCap(Paint.Cap.ROUND);
             paint.setStrokeJoin(Paint.Join.ROUND);
@@ -254,7 +254,7 @@ final class GboardPatchesSwitchDrawables {
         }
     }
 
-    static int blend(int from, int to, float fraction) {
+    public static int blend(int from, int to, float fraction) {
         float clamped = Math.max(0f, Math.min(1f, fraction));
         float inverse = 1f - clamped;
         return Color.argb(

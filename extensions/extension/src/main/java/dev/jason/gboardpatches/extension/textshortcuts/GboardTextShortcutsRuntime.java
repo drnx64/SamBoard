@@ -25,6 +25,8 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.ExtractedText;
+import android.view.inputmethod.ExtractedTextRequest;
 import android.view.inputmethod.InputConnection;
 import android.widget.Button;
 import android.widget.EditText;
@@ -111,6 +113,76 @@ public final class GboardTextShortcutsRuntime {
         return null;
     }
 
+    /**
+     * Post-commit auto-pair path. Gboard commits symbol keys directly instead of routing them
+     * through the soft-key input-event hook, so the selection update after that commit is the
+     * only reliable place to see the typed opener.
+     */
+    public static void onSelectionUpdated(
+            Object inputMethodService,
+            int oldSelStart,
+            int oldSelEnd,
+            int newSelStart,
+            int newSelEnd) {
+        if (!(inputMethodService instanceof InputMethodService service) || passwordFieldActive) {
+            return;
+        }
+        activeServiceRef = new WeakReference<>(service);
+        if (!GboardTextShortcutsSettings.isAutoPairEnabled(service)) {
+            return;
+        }
+        // Only a single collapsed caret that moved forward by exactly one character counts as
+        // "a character was just committed". Cursor taps and selections stay untouched.
+        if (oldSelStart != oldSelEnd || newSelStart != newSelEnd
+                || newSelStart != oldSelStart + 1) {
+            return;
+        }
+        InputConnection ic = service.getCurrentInputConnection();
+        if (ic == null) {
+            return;
+        }
+        try {
+            CharSequence before = ic.getTextBeforeCursor(2, 0);
+            if (before == null || before.length() == 0) {
+                return;
+            }
+            char typed = before.charAt(before.length() - 1);
+            char preceding = before.length() >= 2 ? before.charAt(before.length() - 2) : 0;
+            CharSequence after = ic.getTextAfterCursor(1, 0);
+            char next = after != null && after.length() == 1 ? after.charAt(0) : 0;
+            String action = planAutoPair(typed, preceding, next);
+            if (action == null) {
+                return;
+            }
+            int caret = newSelStart;
+            if (action.isEmpty()) {
+                // The closer was already committed on top of an existing one; remove it.
+                ic.beginBatchEdit();
+                try {
+                    ic.finishComposingText();
+                    ic.deleteSurroundingText(1, 0);
+                } finally {
+                    ic.endBatchEdit();
+                }
+                return;
+            }
+            ExtractedText extracted = ic.getExtractedText(new ExtractedTextRequest(), 0);
+            if (extracted != null) {
+                caret = extracted.startOffset + extracted.selectionStart;
+            }
+            char closer = closingCharFor(typed);
+            ic.beginBatchEdit();
+            try {
+                ic.finishComposingText();
+                ic.commitText(String.valueOf(closer), 1);
+                ic.setSelection(caret, caret);
+            } finally {
+                ic.endBatchEdit();
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     public static boolean maybeHandleInputEvent(
             InputMethodService service,
             String actionTypeName,
@@ -127,16 +199,25 @@ public final class GboardTextShortcutsRuntime {
         if (actionTypeName != null && !"PRESS".equals(actionTypeName)) {
             return false;
         }
+        boolean backspace = isBackspaceEvent(selectedCode, pressText);
+        if (backspace && maybeDeleteAutoPair(service)) {
+            hideSuggestionChip();
+            return true;
+        }
+        if (!backspace && maybeHandleAutoPair(service, pressText)) {
+            clearUndoState();
+            return true;
+        }
+
         GboardTextShortcutsSettings.Snapshot snapshot =
                 GboardTextShortcutsSettings.readSnapshot(service);
-        if (!snapshot.enabled || snapshot.shortcutToPhrase.isEmpty()) {
+        if (!snapshot.enabled || snapshot.isEmpty()) {
             hideSuggestionChip();
             return false;
         }
 
-        if (isBackspaceEvent(selectedCode, pressText)) {
-            if (snapshot.autoExpandsOnSpace()
-                    && maybeUndoLastExpansion(service.getCurrentInputConnection())) {
+        if (backspace) {
+            if (maybeUndoLastExpansion(service.getCurrentInputConnection())) {
                 hideSuggestionChip();
                 return true;
             }
@@ -144,15 +225,23 @@ public final class GboardTextShortcutsRuntime {
             return false;
         }
 
+        InputConnection ic = service.getCurrentInputConnection();
         if (snapshot.autoExpandsOnSpace()) {
             String trigger = resolveTriggerText(pressText, selectedCode);
-            if (trigger != null) {
-                InputConnection ic = service.getCurrentInputConnection();
-                if (ic != null && tryExpandBeforeCursor(ic, snapshot, trigger)) {
-                    hideSuggestionChip();
-                    return true;
-                }
+            if (trigger != null && ic != null
+                    && tryExpandBeforeCursor(ic, snapshot, trigger, false, "")) {
+                hideSuggestionChip();
+                return true;
             }
+        }
+        // Immediate regex rules expand on the keystroke that completes the pattern (e.g. "…;deg").
+        // The pending character is not in the editor yet, so prepend it before matching.
+        String pending = pressText != null && pressText.length() == 1
+                && !Character.isWhitespace(pressText.charAt(0)) ? pressText : null;
+        if (ic != null && pending != null && snapshot.hasImmediateRegex()
+                && tryExpandBeforeCursor(ic, snapshot, "", true, pending)) {
+            hideSuggestionChip();
+            return true;
         }
 
         clearUndoState();
@@ -167,23 +256,38 @@ public final class GboardTextShortcutsRuntime {
     private static boolean tryExpandBeforeCursor(
             InputConnection ic,
             GboardTextShortcutsSettings.Snapshot snapshot,
-            String trigger) {
+            String trigger,
+            boolean immediateOnly,
+            String pending) {
         try {
-            int lookback = Math.max(snapshot.maxShortcutLength + 2, 16);
-            CharSequence before = ic.getTextBeforeCursor(lookback, 0);
+            CharSequence before = ic.getTextBeforeCursor(snapshot.lookbackLength(), 0);
             String token = extractTrailingToken(before);
+            if (immediateOnly) {
+                token = (token == null ? "" : token) + pending;
+            }
             if (token == null || token.isEmpty()) {
                 return false;
             }
-            String phrase = snapshot.shortcutToPhrase.get(token);
+            String phrase = immediateOnly
+                    ? snapshot.immediateRegexReplacement(token)
+                    : snapshot.expand(token);
             if (phrase == null) {
                 return false;
             }
+            int deleteCount = token.length() - pending.length();
+            if (deleteCount < 0) {
+                return false;
+            }
             String replacement = phrase + trigger;
+            if (immediateOnly && snapshot.autoSpaceImmediate) {
+                CharSequence after = ic.getTextAfterCursor(1, 0);
+                char next = after != null && after.length() == 1 ? after.charAt(0) : 0;
+                replacement = withImmediateTrailingSpace(replacement, true, next);
+            }
             ic.beginBatchEdit();
             try {
                 ic.finishComposingText();
-                ic.deleteSurroundingText(token.length(), 0);
+                ic.deleteSurroundingText(deleteCount, 0);
                 ic.commitText(replacement, 1);
             } finally {
                 ic.endBatchEdit();
@@ -214,7 +318,7 @@ public final class GboardTextShortcutsRuntime {
         }
         GboardTextShortcutsSettings.Snapshot snapshot =
                 GboardTextShortcutsSettings.readSnapshot(service);
-        if (!snapshot.enabled || !snapshot.showsSuggestionChip() || snapshot.shortcutToPhrase.isEmpty()) {
+        if (!snapshot.enabled || !snapshot.showsSuggestionChip() || snapshot.isEmpty()) {
             hideSuggestionChip();
             return;
         }
@@ -225,7 +329,7 @@ public final class GboardTextShortcutsRuntime {
         }
         CharSequence before;
         try {
-            before = ic.getTextBeforeCursor(Math.max(snapshot.maxShortcutLength + 2, 16), 0);
+            before = ic.getTextBeforeCursor(snapshot.lookbackLength(), 0);
         } catch (Throwable ignored) {
             hideSuggestionChip();
             return;
@@ -517,7 +621,14 @@ public final class GboardTextShortcutsRuntime {
             listContainer.removeAllViews();
             List<GboardTextShortcutsSettings.Entry> entries =
                     GboardTextShortcutsSettings.readEntries(service);
-            if (entries.isEmpty()) {
+            boolean hasLiteral = false;
+            for (GboardTextShortcutsSettings.Entry entry : entries) {
+                if (!entry.isRegex) {
+                    hasLiteral = true;
+                    break;
+                }
+            }
+            if (!hasLiteral) {
                 TextView empty = new TextView(service);
                 empty.setText(text(service, R.string.gboard_text_shortcuts_empty_summary));
                 empty.setPadding(dp(service, 4), dp(service, 8), dp(service, 4), dp(service, 8));
@@ -526,6 +637,10 @@ public final class GboardTextShortcutsRuntime {
                 return;
             }
             for (GboardTextShortcutsSettings.Entry entry : entries) {
+                if (entry.isRegex) {
+                    // Regex rules need the bulk editor; the quick overlay only lists literal keys.
+                    continue;
+                }
                 LinearLayout row = new LinearLayout(service);
                 row.setOrientation(LinearLayout.HORIZONTAL);
                 row.setGravity(Gravity.CENTER_VERTICAL);
@@ -572,7 +687,7 @@ public final class GboardTextShortcutsRuntime {
                 delBtn.setMinimumWidth(0);
                 delBtn.setMinWidth(0);
                 delBtn.setOnClickListener(v -> {
-                    GboardTextShortcutsSettings.deleteEntry(service, entry.shortcut);
+                    GboardTextShortcutsSettings.deleteEntry(service, entry);
                     rebuildList[0].run();
                 });
                 row.addView(delBtn);
@@ -677,6 +792,147 @@ public final class GboardTextShortcutsRuntime {
         return GboardSettingsText.get(context, resId);
     }
 
+    private static boolean maybeHandleAutoPair(InputMethodService service, String pressText) {
+        if (pressText == null || pressText.length() != 1
+                || !GboardTextShortcutsSettings.isAutoPairEnabled(service)) {
+            return false;
+        }
+        char typed = pressText.charAt(0);
+        char closer = closingCharFor(typed);
+        if (closer == 0 && !isClosingChar(typed)) {
+            return false;
+        }
+        InputConnection ic = service.getCurrentInputConnection();
+        if (ic == null) {
+            return false;
+        }
+        try {
+            CharSequence selected = ic.getSelectedText(0);
+            if (selected != null && selected.length() > 0) {
+                return false;
+            }
+            ExtractedText extracted = ic.getExtractedText(new ExtractedTextRequest(), 0);
+            if (extracted == null || extracted.text == null) {
+                return false;
+            }
+            int start = extracted.selectionStart;
+            int end = extracted.selectionEnd;
+            if (start != end || start < 0 || start > extracted.text.length()) {
+                return false;
+            }
+            char before = start > 0 ? extracted.text.charAt(start - 1) : 0;
+            char after = start < extracted.text.length() ? extracted.text.charAt(start) : 0;
+            String action = planAutoPair(typed, before, after);
+            if (action == null) {
+                return false;
+            }
+            int caret = extracted.startOffset + start + 1;
+            if (action.isEmpty()) {
+                ic.setSelection(caret, caret);
+                return true;
+            }
+            ic.beginBatchEdit();
+            try {
+                ic.finishComposingText();
+                ic.commitText(action, 1);
+                ic.setSelection(caret, caret);
+            } finally {
+                ic.endBatchEdit();
+            }
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    /**
+     * Pure planning for auto-pair. Returns null for "leave the key alone", an empty string for
+     * "step over the existing closer", or the two characters to commit.
+     */
+    public static String planAutoPair(char typed, char before, char after) {
+        char closer = closingCharFor(typed);
+        if (closer == 0 && !isClosingChar(typed)) {
+            return null;
+        }
+        if (isClosingChar(typed) && after == typed) {
+            return "";
+        }
+        if (closer == 0) {
+            return null;
+        }
+        // Already paired by a previous commit or the selection hook: leave the key alone.
+        if (after == closer) {
+            return null;
+        }
+        // Do not pair a quote directly after a word: keeps don't / it's / 5' intact.
+        if ((typed == '"' || typed == '\'') && isWordChar(before)) {
+            return null;
+        }
+        return new String(new char[] {typed, closer});
+    }
+
+    private static boolean maybeDeleteAutoPair(InputMethodService service) {
+        if (!GboardTextShortcutsSettings.isAutoPairEnabled(service)) {
+            return false;
+        }
+        InputConnection ic = service.getCurrentInputConnection();
+        if (ic == null) {
+            return false;
+        }
+        try {
+            CharSequence selected = ic.getSelectedText(0);
+            if (selected != null && selected.length() > 0) {
+                return false;
+            }
+            CharSequence before = ic.getTextBeforeCursor(1, 0);
+            CharSequence after = ic.getTextAfterCursor(1, 0);
+            if (before == null || after == null
+                    || before.length() != 1 || after.length() != 1) {
+                return false;
+            }
+            char opener = before.charAt(0);
+            char expected = closingCharFor(opener);
+            if (expected == 0 || after.charAt(0) != expected) {
+                return false;
+            }
+            ic.beginBatchEdit();
+            try {
+                ic.finishComposingText();
+                ic.deleteSurroundingText(1, 1);
+            } finally {
+                ic.endBatchEdit();
+            }
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static char closingCharFor(char typed) {
+        switch (typed) {
+            case '(':
+                return ')';
+            case '[':
+                return ']';
+            case '{':
+                return '}';
+            case '"':
+                return '"';
+            case '\'':
+                return '\'';
+            default:
+                return 0;
+        }
+    }
+
+    private static boolean isClosingChar(char typed) {
+        return typed == ')' || typed == ']' || typed == '}' || typed == '"' || typed == '\'';
+    }
+
+    private static boolean isWordChar(char c) {
+        return Character.isLetterOrDigit(c) || c == '_' || c == '\'';
+    }
+
     private static boolean maybeUndoLastExpansion(InputConnection ic) {
         String expanded = lastExpandedText;
         String original = lastOriginalShortcut;
@@ -732,6 +988,22 @@ public final class GboardTextShortcutsRuntime {
             }
         }
         return null;
+    }
+
+    /**
+     * Pure planning for the "Auto-space after immediate expansion" toggle. Keeps an existing
+     * trailing or following space so Backspace undo matches the committed replacement exactly.
+     */
+    public static String withImmediateTrailingSpace(
+            String replacement, boolean enabled, char next) {
+        if (!enabled || replacement == null || replacement.isEmpty()
+                || replacement.endsWith(" ")) {
+            return replacement;
+        }
+        if (next != 0 && Character.isWhitespace(next)) {
+            return replacement;
+        }
+        return replacement + " ";
     }
 
     public static String extractTrailingToken(CharSequence textBeforeCursor) {

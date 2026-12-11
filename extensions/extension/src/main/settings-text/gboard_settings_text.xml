@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <settings-text locales="en ru uk es pt de fr it pl tr ar fa hi zh ja ko id vi nl sw">
     <string name="gboard_patches_frosted_glass_title">
         <translation locale="en">Frosted Glass</translation>
@@ -11089,7 +11089,7 @@ APKMirror indirme sayfasını görüntülemek için dokunun</translation>
         <translation locale="sw">Kikokotoo Rahisi</translation>
     </string>
     <string name="gboard_patches_calculator_summary">
-        <translation locale="en">Type an arithmetic expression in any text field. Its result appears in Gboard’s suggestion row and can replace the expression with one tap.</translation>
+        <translation locale="en">Type a scientific expression in any text field. A readable equation and its answer appear in Gboard’s suggestion row. Supports roots, powers, factorials, percentages, constants, trigonometry, logarithms, DEG/RAD, and quick-insert symbols.</translation>
         <translation locale="ru">Введите арифметическое выражение в любом текстовом поле. Результат появится в строке подсказок Gboard и заменит выражение одним нажатием.</translation>
         <translation locale="uk">Введіть арифметичний вираз у будь-якому текстовому полі. Результат з'явиться в рядку підказок Gboard і зможе замінити вираз одним дотиком.</translation>
         <translation locale="es">Escribe una expresión aritmética en cualquier campo de texto. Su resultado aparece en la barra de sugerencias de Gboard y reemplaza la expresión con un toque.</translation>
@@ -20259,5 +20259,445 @@ Tercihler &gt; Tuş basımında titreşim gücü.</translation>
         <translation locale="vi">Bố cục trước đây</translation>
         <translation locale="nl">Eerdere indelingen</translation>
         <translation locale="sw">Miundo ya awali</translation>
+    </string>
+    <string name="gboard_text_shortcuts_auto_pair_title">
+        <translation locale="en">Auto-pair symbols</translation>
+        <translation locale="ru">Auto-pair symbols</translation>
+        <translation locale="uk">Auto-pair symbols</translation>
+        <translation locale="es">Auto-pair symbols</translation>
+        <translation locale="pt">Auto-pair symbols</translation>
+        <translation locale="de">Auto-pair symbols</translation>
+        <translation locale="fr">Auto-pair symbols</translation>
+        <translation locale="it">Auto-pair symbols</translation>
+        <translation locale="pl">Auto-pair symbols</translation>
+        <translation locale="tr">Auto-pair symbols</translation>
+        <translation locale="ar">Auto-pair symbols</translation>
+        <translation locale="fa">Auto-pair symbols</translation>
+        <translation locale="hi">Auto-pair symbols</translation>
+        <translation locale="zh">Auto-pair symbols</translation>
+        <translation locale="ja">Auto-pair symbols</translation>
+        <translation locale="ko">Auto-pair symbols</translation>
+        <translation locale="id">Auto-pair symbols</translation>
+        <translation locale="vi">Auto-pair symbols</translation>
+        <translation locale="nl">Auto-pair symbols</translation>
+        <translation locale="sw">Auto-pair symbols</translation>
+    </string>
+    <string name="gboard_text_shortcuts_auto_pair_summary">
+        <translation locale="en">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="ru">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="uk">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="es">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="pt">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="de">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="fr">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="it">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="pl">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="tr">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="ar">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="fa">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="hi">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="zh">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="ja">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="ko">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="id">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="vi">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="nl">Insert matching brackets and quotes, then place the cursor between them.</translation>
+        <translation locale="sw">Insert matching brackets and quotes, then place the cursor between them.</translation>
+    </string>
+    <string name="gboard_text_shortcuts_auto_space_immediate_title">
+        <translation locale="en">Auto-space after immediate expansion</translation>
+        <translation locale="ru">Auto-space after immediate expansion</translation>
+        <translation locale="uk">Auto-space after immediate expansion</translation>
+        <translation locale="es">Auto-space after immediate expansion</translation>
+        <translation locale="pt">Auto-space after immediate expansion</translation>
+        <translation locale="de">Auto-space after immediate expansion</translation>
+        <translation locale="fr">Auto-space after immediate expansion</translation>
+        <translation locale="it">Auto-space after immediate expansion</translation>
+        <translation locale="pl">Auto-space after immediate expansion</translation>
+        <translation locale="tr">Auto-space after immediate expansion</translation>
+        <translation locale="ar">Auto-space after immediate expansion</translation>
+        <translation locale="fa">Auto-space after immediate expansion</translation>
+        <translation locale="hi">Auto-space after immediate expansion</translation>
+        <translation locale="zh">Auto-space after immediate expansion</translation>
+        <translation locale="ja">Auto-space after immediate expansion</translation>
+        <translation locale="ko">Auto-space after immediate expansion</translation>
+        <translation locale="id">Auto-space after immediate expansion</translation>
+        <translation locale="vi">Auto-space after immediate expansion</translation>
+        <translation locale="nl">Auto-space after immediate expansion</translation>
+        <translation locale="sw">Auto-space after immediate expansion</translation>
+    </string>
+    <string name="gboard_text_shortcuts_auto_space_immediate_summary">
+        <translation locale="en">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="ru">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="uk">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="es">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="pt">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="de">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="fr">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="it">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="pl">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="tr">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="ar">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="fa">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="hi">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="zh">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="ja">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="ko">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="id">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="vi">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="nl">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+        <translation locale="sw">Append a space after triggers like ;deg or ;php expand without pressing Space.</translation>
+    </string>
+    <string name="gboard_text_shortcuts_bulk_title">
+        <translation locale="en">Edit all as text</translation>
+        <translation locale="ru">Edit all as text</translation>
+        <translation locale="uk">Edit all as text</translation>
+        <translation locale="es">Edit all as text</translation>
+        <translation locale="pt">Edit all as text</translation>
+        <translation locale="de">Edit all as text</translation>
+        <translation locale="fr">Edit all as text</translation>
+        <translation locale="it">Edit all as text</translation>
+        <translation locale="pl">Edit all as text</translation>
+        <translation locale="tr">Edit all as text</translation>
+        <translation locale="ar">Edit all as text</translation>
+        <translation locale="fa">Edit all as text</translation>
+        <translation locale="hi">Edit all as text</translation>
+        <translation locale="zh">Edit all as text</translation>
+        <translation locale="ja">Edit all as text</translation>
+        <translation locale="ko">Edit all as text</translation>
+        <translation locale="id">Edit all as text</translation>
+        <translation locale="vi">Edit all as text</translation>
+        <translation locale="nl">Edit all as text</translation>
+        <translation locale="sw">Edit all as text</translation>
+    </string>
+    <string name="gboard_text_shortcuts_bulk_summary">
+        <translation locale="en">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="ru">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="uk">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="es">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="pt">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="de">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="fr">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="it">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="pl">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="tr">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="ar">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="fa">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="hi">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="zh">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="ja">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="ko">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="id">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="vi">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="nl">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+        <translation locale="sw">Bulk edit, import, export, or copy all shortcuts as plain text.</translation>
+    </string>
+    <string name="gboard_text_shortcuts_bulk_undo">
+        <translation locale="en">Undo last bulk edit</translation>
+        <translation locale="ru">Undo last bulk edit</translation>
+        <translation locale="uk">Undo last bulk edit</translation>
+        <translation locale="es">Undo last bulk edit</translation>
+        <translation locale="pt">Undo last bulk edit</translation>
+        <translation locale="de">Undo last bulk edit</translation>
+        <translation locale="fr">Undo last bulk edit</translation>
+        <translation locale="it">Undo last bulk edit</translation>
+        <translation locale="pl">Undo last bulk edit</translation>
+        <translation locale="tr">Undo last bulk edit</translation>
+        <translation locale="ar">Undo last bulk edit</translation>
+        <translation locale="fa">Undo last bulk edit</translation>
+        <translation locale="hi">Undo last bulk edit</translation>
+        <translation locale="zh">Undo last bulk edit</translation>
+        <translation locale="ja">Undo last bulk edit</translation>
+        <translation locale="ko">Undo last bulk edit</translation>
+        <translation locale="id">Undo last bulk edit</translation>
+        <translation locale="vi">Undo last bulk edit</translation>
+        <translation locale="nl">Undo last bulk edit</translation>
+        <translation locale="sw">Undo last bulk edit</translation>
+    </string>
+    <string name="gboard_text_shortcuts_bulk_undo_summary">
+        <translation locale="en">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="ru">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="uk">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="es">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="pt">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="de">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="fr">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="it">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="pl">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="tr">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="ar">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="fa">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="hi">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="zh">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="ja">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="ko">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="id">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="vi">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="nl">Restore the shortcut list from before the last bulk save.</translation>
+        <translation locale="sw">Restore the shortcut list from before the last bulk save.</translation>
+    </string>
+    <string name="gboard_text_shortcuts_bulk_restored">
+        <translation locale="en">Previous shortcuts restored.</translation>
+        <translation locale="ru">Previous shortcuts restored.</translation>
+        <translation locale="uk">Previous shortcuts restored.</translation>
+        <translation locale="es">Previous shortcuts restored.</translation>
+        <translation locale="pt">Previous shortcuts restored.</translation>
+        <translation locale="de">Previous shortcuts restored.</translation>
+        <translation locale="fr">Previous shortcuts restored.</translation>
+        <translation locale="it">Previous shortcuts restored.</translation>
+        <translation locale="pl">Previous shortcuts restored.</translation>
+        <translation locale="tr">Previous shortcuts restored.</translation>
+        <translation locale="ar">Previous shortcuts restored.</translation>
+        <translation locale="fa">Previous shortcuts restored.</translation>
+        <translation locale="hi">Previous shortcuts restored.</translation>
+        <translation locale="zh">Previous shortcuts restored.</translation>
+        <translation locale="ja">Previous shortcuts restored.</translation>
+        <translation locale="ko">Previous shortcuts restored.</translation>
+        <translation locale="id">Previous shortcuts restored.</translation>
+        <translation locale="vi">Previous shortcuts restored.</translation>
+        <translation locale="nl">Previous shortcuts restored.</translation>
+        <translation locale="sw">Previous shortcuts restored.</translation>
+    </string>
+    <string name="gboard_text_shortcuts_field_regex">
+        <translation locale="en">Regex pattern</translation>
+        <translation locale="ru">Regex pattern</translation>
+        <translation locale="uk">Regex pattern</translation>
+        <translation locale="es">Regex pattern</translation>
+        <translation locale="pt">Regex pattern</translation>
+        <translation locale="de">Regex pattern</translation>
+        <translation locale="fr">Regex pattern</translation>
+        <translation locale="it">Regex pattern</translation>
+        <translation locale="pl">Regex pattern</translation>
+        <translation locale="tr">Regex pattern</translation>
+        <translation locale="ar">Regex pattern</translation>
+        <translation locale="fa">Regex pattern</translation>
+        <translation locale="hi">Regex pattern</translation>
+        <translation locale="zh">Regex pattern</translation>
+        <translation locale="ja">Regex pattern</translation>
+        <translation locale="ko">Regex pattern</translation>
+        <translation locale="id">Regex pattern</translation>
+        <translation locale="vi">Regex pattern</translation>
+        <translation locale="nl">Regex pattern</translation>
+        <translation locale="sw">Regex pattern</translation>
+    </string>
+    <string name="gboard_text_shortcuts_field_immediate">
+        <translation locale="en">Expand immediately (no space needed)</translation>
+        <translation locale="ru">Expand immediately (no space needed)</translation>
+        <translation locale="uk">Expand immediately (no space needed)</translation>
+        <translation locale="es">Expand immediately (no space needed)</translation>
+        <translation locale="pt">Expand immediately (no space needed)</translation>
+        <translation locale="de">Expand immediately (no space needed)</translation>
+        <translation locale="fr">Expand immediately (no space needed)</translation>
+        <translation locale="it">Expand immediately (no space needed)</translation>
+        <translation locale="pl">Expand immediately (no space needed)</translation>
+        <translation locale="tr">Expand immediately (no space needed)</translation>
+        <translation locale="ar">Expand immediately (no space needed)</translation>
+        <translation locale="fa">Expand immediately (no space needed)</translation>
+        <translation locale="hi">Expand immediately (no space needed)</translation>
+        <translation locale="zh">Expand immediately (no space needed)</translation>
+        <translation locale="ja">Expand immediately (no space needed)</translation>
+        <translation locale="ko">Expand immediately (no space needed)</translation>
+        <translation locale="id">Expand immediately (no space needed)</translation>
+        <translation locale="vi">Expand immediately (no space needed)</translation>
+        <translation locale="nl">Expand immediately (no space needed)</translation>
+        <translation locale="sw">Expand immediately (no space needed)</translation>
+    </string>
+    <string name="gboard_text_shortcuts_field_enabled">
+        <translation locale="en">Enabled</translation>
+        <translation locale="ru">Enabled</translation>
+        <translation locale="uk">Enabled</translation>
+        <translation locale="es">Enabled</translation>
+        <translation locale="pt">Enabled</translation>
+        <translation locale="de">Enabled</translation>
+        <translation locale="fr">Enabled</translation>
+        <translation locale="it">Enabled</translation>
+        <translation locale="pl">Enabled</translation>
+        <translation locale="tr">Enabled</translation>
+        <translation locale="ar">Enabled</translation>
+        <translation locale="fa">Enabled</translation>
+        <translation locale="hi">Enabled</translation>
+        <translation locale="zh">Enabled</translation>
+        <translation locale="ja">Enabled</translation>
+        <translation locale="ko">Enabled</translation>
+        <translation locale="id">Enabled</translation>
+        <translation locale="vi">Enabled</translation>
+        <translation locale="nl">Enabled</translation>
+        <translation locale="sw">Enabled</translation>
+    </string>
+    <string name="gboard_text_shortcuts_bulk_import">
+        <translation locale="en">Import</translation>
+        <translation locale="ru">Import</translation>
+        <translation locale="uk">Import</translation>
+        <translation locale="es">Import</translation>
+        <translation locale="pt">Import</translation>
+        <translation locale="de">Import</translation>
+        <translation locale="fr">Import</translation>
+        <translation locale="it">Import</translation>
+        <translation locale="pl">Import</translation>
+        <translation locale="tr">Import</translation>
+        <translation locale="ar">Import</translation>
+        <translation locale="fa">Import</translation>
+        <translation locale="hi">Import</translation>
+        <translation locale="zh">Import</translation>
+        <translation locale="ja">Import</translation>
+        <translation locale="ko">Import</translation>
+        <translation locale="id">Import</translation>
+        <translation locale="vi">Import</translation>
+        <translation locale="nl">Import</translation>
+        <translation locale="sw">Import</translation>
+    </string>
+    <string name="gboard_text_shortcuts_bulk_export">
+        <translation locale="en">Export</translation>
+        <translation locale="ru">Export</translation>
+        <translation locale="uk">Export</translation>
+        <translation locale="es">Export</translation>
+        <translation locale="pt">Export</translation>
+        <translation locale="de">Export</translation>
+        <translation locale="fr">Export</translation>
+        <translation locale="it">Export</translation>
+        <translation locale="pl">Export</translation>
+        <translation locale="tr">Export</translation>
+        <translation locale="ar">Export</translation>
+        <translation locale="fa">Export</translation>
+        <translation locale="hi">Export</translation>
+        <translation locale="zh">Export</translation>
+        <translation locale="ja">Export</translation>
+        <translation locale="ko">Export</translation>
+        <translation locale="id">Export</translation>
+        <translation locale="vi">Export</translation>
+        <translation locale="nl">Export</translation>
+        <translation locale="sw">Export</translation>
+    </string>
+    <string name="gboard_text_shortcuts_bulk_copy_all">
+        <translation locale="en">Copy all</translation>
+        <translation locale="ru">Copy all</translation>
+        <translation locale="uk">Copy all</translation>
+        <translation locale="es">Copy all</translation>
+        <translation locale="pt">Copy all</translation>
+        <translation locale="de">Copy all</translation>
+        <translation locale="fr">Copy all</translation>
+        <translation locale="it">Copy all</translation>
+        <translation locale="pl">Copy all</translation>
+        <translation locale="tr">Copy all</translation>
+        <translation locale="ar">Copy all</translation>
+        <translation locale="fa">Copy all</translation>
+        <translation locale="hi">Copy all</translation>
+        <translation locale="zh">Copy all</translation>
+        <translation locale="ja">Copy all</translation>
+        <translation locale="ko">Copy all</translation>
+        <translation locale="id">Copy all</translation>
+        <translation locale="vi">Copy all</translation>
+        <translation locale="nl">Copy all</translation>
+        <translation locale="sw">Copy all</translation>
+    </string>
+    <string name="gboard_text_shortcuts_bulk_copied">
+        <translation locale="en">Shortcuts copied to clipboard.</translation>
+        <translation locale="ru">Shortcuts copied to clipboard.</translation>
+        <translation locale="uk">Shortcuts copied to clipboard.</translation>
+        <translation locale="es">Shortcuts copied to clipboard.</translation>
+        <translation locale="pt">Shortcuts copied to clipboard.</translation>
+        <translation locale="de">Shortcuts copied to clipboard.</translation>
+        <translation locale="fr">Shortcuts copied to clipboard.</translation>
+        <translation locale="it">Shortcuts copied to clipboard.</translation>
+        <translation locale="pl">Shortcuts copied to clipboard.</translation>
+        <translation locale="tr">Shortcuts copied to clipboard.</translation>
+        <translation locale="ar">Shortcuts copied to clipboard.</translation>
+        <translation locale="fa">Shortcuts copied to clipboard.</translation>
+        <translation locale="hi">Shortcuts copied to clipboard.</translation>
+        <translation locale="zh">Shortcuts copied to clipboard.</translation>
+        <translation locale="ja">Shortcuts copied to clipboard.</translation>
+        <translation locale="ko">Shortcuts copied to clipboard.</translation>
+        <translation locale="id">Shortcuts copied to clipboard.</translation>
+        <translation locale="vi">Shortcuts copied to clipboard.</translation>
+        <translation locale="nl">Shortcuts copied to clipboard.</translation>
+        <translation locale="sw">Shortcuts copied to clipboard.</translation>
+    </string>
+    <string name="gboard_text_shortcuts_bulk_saved">
+        <translation locale="en">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="ru">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="uk">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="es">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="pt">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="de">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="fr">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="it">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="pl">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="tr">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="ar">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="fa">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="hi">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="zh">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="ja">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="ko">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="id">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="vi">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="nl">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+        <translation locale="sw">Saved. Added %1$d, updated %2$d, deleted %3$d.</translation>
+    </string>
+    <string name="gboard_text_shortcuts_bulk_problem">
+        <translation locale="en">Line %1$d: %2$s</translation>
+        <translation locale="ru">Line %1$d: %2$s</translation>
+        <translation locale="uk">Line %1$d: %2$s</translation>
+        <translation locale="es">Line %1$d: %2$s</translation>
+        <translation locale="pt">Line %1$d: %2$s</translation>
+        <translation locale="de">Line %1$d: %2$s</translation>
+        <translation locale="fr">Line %1$d: %2$s</translation>
+        <translation locale="it">Line %1$d: %2$s</translation>
+        <translation locale="pl">Line %1$d: %2$s</translation>
+        <translation locale="tr">Line %1$d: %2$s</translation>
+        <translation locale="ar">Line %1$d: %2$s</translation>
+        <translation locale="fa">Line %1$d: %2$s</translation>
+        <translation locale="hi">Line %1$d: %2$s</translation>
+        <translation locale="zh">Line %1$d: %2$s</translation>
+        <translation locale="ja">Line %1$d: %2$s</translation>
+        <translation locale="ko">Line %1$d: %2$s</translation>
+        <translation locale="id">Line %1$d: %2$s</translation>
+        <translation locale="vi">Line %1$d: %2$s</translation>
+        <translation locale="nl">Line %1$d: %2$s</translation>
+        <translation locale="sw">Line %1$d: %2$s</translation>
+    </string>
+    <string name="gboard_text_shortcuts_bulk_exported">
+        <translation locale="en">Shortcuts exported.</translation>
+        <translation locale="ru">Shortcuts exported.</translation>
+        <translation locale="uk">Shortcuts exported.</translation>
+        <translation locale="es">Shortcuts exported.</translation>
+        <translation locale="pt">Shortcuts exported.</translation>
+        <translation locale="de">Shortcuts exported.</translation>
+        <translation locale="fr">Shortcuts exported.</translation>
+        <translation locale="it">Shortcuts exported.</translation>
+        <translation locale="pl">Shortcuts exported.</translation>
+        <translation locale="tr">Shortcuts exported.</translation>
+        <translation locale="ar">Shortcuts exported.</translation>
+        <translation locale="fa">Shortcuts exported.</translation>
+        <translation locale="hi">Shortcuts exported.</translation>
+        <translation locale="zh">Shortcuts exported.</translation>
+        <translation locale="ja">Shortcuts exported.</translation>
+        <translation locale="ko">Shortcuts exported.</translation>
+        <translation locale="id">Shortcuts exported.</translation>
+        <translation locale="vi">Shortcuts exported.</translation>
+        <translation locale="nl">Shortcuts exported.</translation>
+        <translation locale="sw">Shortcuts exported.</translation>
+    </string>
+    <string name="gboard_text_shortcuts_bulk_hint">
+        <translation locale="en">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="ru">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="uk">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="es">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="pt">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="de">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="fr">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="it">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="pl">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="tr">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="ar">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="fa">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="hi">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="zh">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="ja">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="ko">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="id">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="vi">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="nl">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
+        <translation locale="sw">Format: === trigger === then the replacement. Use === regex: pattern === and $1, $2 groups. Add !immediate to a header to expand without Space.</translation>
     </string>
 </settings-text>

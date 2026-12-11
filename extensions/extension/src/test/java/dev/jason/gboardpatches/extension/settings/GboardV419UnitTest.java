@@ -6,12 +6,14 @@ import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 
 import dev.jason.gboardpatches.extension.backuprestore.GboardPatchesBackupManager;
 import dev.jason.gboardpatches.extension.backuprestore.GboardPersonalDictionaryBackupBridge;
 import dev.jason.gboardpatches.extension.backuprestore.GboardPinnedClipboardBackupBridge;
 import dev.jason.gboardpatches.extension.backuprestore.GboardStockSettingsBackupBridge;
 import dev.jason.gboardpatches.extension.clipboard.GboardClipboardBackspaceButton;
+import dev.jason.gboardpatches.extension.textshortcuts.GboardTextShortcutsBulk;
 import dev.jason.gboardpatches.extension.textshortcuts.GboardTextShortcutsRuntime;
 import dev.jason.gboardpatches.extension.textshortcuts.GboardTextShortcutsSettings;
 import dev.jason.gboardpatches.extension.longpressquickactions.GboardLongPressQuickActionsSettings;
@@ -102,6 +104,93 @@ public final class GboardV419UnitTest {
         Assert.assertEquals(2, parsed.size());
         Assert.assertEquals("user@example.com", parsed.get(0).phrase);
         Assert.assertEquals("WORK@EXAMPLE.COM", parsed.get(1).phrase);
+    }
+
+    @Test
+    public void textShortcutsRegexMatchingBulkRoundTripAndAutoPairPlanning() {
+        android.content.Context context = RuntimeEnvironment.getApplication();
+        GboardTextShortcutsSettings.prefs(context).edit().clear().commit();
+
+        java.util.List<GboardTextShortcutsSettings.Entry> entries = java.util.List.of(
+                new GboardTextShortcutsSettings.Entry("dont", "don't"),
+                new GboardTextShortcutsSettings.Entry("^(\\d+(?:\\.\\d+)?);deg$", "$1\u00b0",
+                        true, true, true));
+        Assert.assertTrue(GboardTextShortcutsSettings.saveAllEntries(context, entries));
+
+        GboardTextShortcutsSettings.Snapshot snapshot =
+                GboardTextShortcutsSettings.readSnapshot(context);
+        Assert.assertEquals("don't", snapshot.expand("dont"));
+        Assert.assertEquals("92\u00b0", snapshot.expand("92;deg"));
+        Assert.assertEquals("54.2\u00b0", snapshot.expand("54.2;deg"));
+        Assert.assertNull(snapshot.expand("92deg"));
+        Assert.assertEquals("92\u00b0", snapshot.immediateRegexReplacement("92;deg"));
+        Assert.assertNull(snapshot.regexReplacement("1234567890123456789012345678901234567890"
+                + "123456789012345678901234567890123456789012345678901234567890"
+                + "1234567890123456789012345678901234567890123456789012345678901"));
+
+        String bulk = GboardTextShortcutsBulk.format(entries);
+        GboardTextShortcutsBulk.ParseResult parsed = GboardTextShortcutsBulk.parse(bulk);
+        Assert.assertFalse(parsed.problems.toString(), parsed.hasProblems());
+        Assert.assertEquals(2, parsed.entries.size());
+        Assert.assertTrue(parsed.entries.get(1).isRegex);
+        Assert.assertTrue(parsed.entries.get(1).expandImmediately);
+        Assert.assertEquals("$1\u00b0", parsed.entries.get(1).phrase);
+
+        GboardTextShortcutsBulk.Diff diff = GboardTextShortcutsBulk.diff(entries,
+                java.util.List.of(entries.get(0),
+                        new GboardTextShortcutsSettings.Entry("wont", "won't")));
+        Assert.assertEquals(1, diff.added.size());
+        Assert.assertEquals(1, diff.deleted.size());
+        Assert.assertEquals(0, diff.updated.size());
+
+        Assert.assertEquals("()", GboardTextShortcutsRuntime.planAutoPair('(', 'a', 'b'));
+        Assert.assertNull(GboardTextShortcutsRuntime.planAutoPair('(', 'a', ')'));
+        Assert.assertEquals("", GboardTextShortcutsRuntime.planAutoPair(')', 'a', ')'));
+        Assert.assertNull(GboardTextShortcutsRuntime.planAutoPair('\'', 'n', ' '));
+        Assert.assertEquals("''", GboardTextShortcutsRuntime.planAutoPair('\'', ' ', ' '));
+        Assert.assertNull(GboardTextShortcutsRuntime.planAutoPair('a', '(', ' '));
+
+        Assert.assertFalse(GboardTextShortcutsSettings.isAutoSpaceImmediateEnabled(context));
+        Assert.assertEquals("92\u00b0 ", GboardTextShortcutsRuntime.withImmediateTrailingSpace(
+                "92\u00b0", true, (char) 0));
+        Assert.assertEquals("92\u00b0", GboardTextShortcutsRuntime.withImmediateTrailingSpace(
+                "92\u00b0", true, ' '));
+        Assert.assertEquals("92\u00b0", GboardTextShortcutsRuntime.withImmediateTrailingSpace(
+                "92\u00b0", false, (char) 0));
+        GboardTextShortcutsSettings.setAutoSpaceImmediateEnabled(context, true);
+        Assert.assertTrue(GboardTextShortcutsSettings.readSnapshot(context).autoSpaceImmediate);
+        GboardTextShortcutsSettings.setAutoSpaceImmediateEnabled(context, false);
+    }
+
+    @Test
+    public void bulkEditorReportsLineNumberedProblemsAndRejectsDuplicates() {
+        GboardTextShortcutsBulk.ParseResult broken = GboardTextShortcutsBulk.parse(
+                "=== a ===\n\n=== a ===\nx\n=== regex: (a+)+$ ===\ny\n");
+        Assert.assertEquals(2, broken.problems.size());
+        Assert.assertEquals(1, broken.problems.get(0).line);
+        Assert.assertEquals("empty replacement", broken.problems.get(0).message);
+        Assert.assertEquals(5, broken.problems.get(1).line);
+        Assert.assertEquals("invalid regex pattern", broken.problems.get(1).message);
+        Assert.assertEquals(1, broken.entries.size());
+
+        GboardTextShortcutsBulk.ParseResult duplicate = GboardTextShortcutsBulk.parse(
+                "=== a ===\nx\n=== a ===\ny\n");
+        Assert.assertEquals(1, duplicate.problems.size());
+        Assert.assertEquals(3, duplicate.problems.get(0).line);
+        Assert.assertEquals("duplicate trigger", duplicate.problems.get(0).message);
+        Assert.assertEquals(1, duplicate.entries.size());
+    }
+
+    @Test
+    public void legacyShortcutJsonDefaultsToEnabledLiteralEntries() {
+        java.util.List<GboardTextShortcutsSettings.Entry> parsed =
+                GboardTextShortcutsSettings.parseEntriesJson("[{\"s\":\"mail\",\"p\":\"a@b.c\"}]");
+        Assert.assertEquals(1, parsed.size());
+        Assert.assertEquals("mail", parsed.get(0).trigger());
+        Assert.assertEquals("a@b.c", parsed.get(0).replacement());
+        Assert.assertTrue(parsed.get(0).enabled);
+        Assert.assertFalse(parsed.get(0).isRegex);
+        Assert.assertFalse(parsed.get(0).expandImmediately);
     }
 
     @Test

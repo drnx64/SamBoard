@@ -26,6 +26,8 @@ public final class GboardCalculatorRuntime {
     private static WeakReference<GboardCalculatorDisplaySnapshot> activeDisplay =
             new WeakReference<>(null);
     private static boolean enabledForInputView;
+    private static GboardCalculatorEngine.AngleMode angleMode =
+            GboardCalculatorEngine.AngleMode.DEGREES;
 
     private GboardCalculatorRuntime() {
     }
@@ -40,6 +42,7 @@ public final class GboardCalculatorRuntime {
                 activeService = new WeakReference<>(service);
                 activeInputView.clear();
                 enabledForInputView = enabled;
+                angleMode = GboardCalculatorPreferences.readAngleMode(service);
             }
             hideSuggestion();
         });
@@ -50,20 +53,27 @@ public final class GboardCalculatorRuntime {
         GboardCalculatorSafety.run(() -> {
             if (!(receiver instanceof InputMethodService service)) {
                 synchronized (LOCK) {
-                    SESSION_STATE.updateSelection(false);
+                    SESSION_STATE.updateSelection(selectionStart, selectionEnd);
                 }
                 hideSuggestion();
                 return;
             }
-            boolean collapsed = selectionStart >= 0 && selectionStart == selectionEnd;
             synchronized (LOCK) {
                 activeService = new WeakReference<>(service);
                 activeInputView = new WeakReference<>(inputView);
-                SESSION_STATE.updateSelection(collapsed);
-                if (!enabledForInputView || !collapsed) {
+                SESSION_STATE.updateSelection(selectionStart, selectionEnd);
+                if (!enabledForInputView) {
                     hideSuggestion();
                     return;
                 }
+                if (!SESSION_STATE.canAccept(SESSION_STATE.currentGeneration())
+                        && !SESSION_STATE.hasSelection(SESSION_STATE.currentGeneration())) {
+                    hideSuggestion();
+                    return;
+                }
+                // Force the overlay to rebuild so a collapsed/selected change is reflected.
+                activeSuggestion.clear();
+                activeDisplay.clear();
             }
             postToMain(() -> refreshSuggestion(service, inputView));
         });
@@ -84,24 +94,34 @@ public final class GboardCalculatorRuntime {
     static void refreshSuggestion(InputMethodService service, View inputView) {
         try {
             long sessionGeneration;
+            boolean selectionActive;
+            GboardCalculatorEngine.AngleMode currentAngleMode;
             synchronized (LOCK) {
                 sessionGeneration = SESSION_STATE.currentGeneration();
                 if (!enabledForInputView || activeService.get() != service
-                        || activeInputView.get() != inputView
-                        || !SESSION_STATE.canAccept(sessionGeneration)) {
+                        || activeInputView.get() != inputView) {
                     hideSuggestionNow();
                     return;
                 }
+                selectionActive = SESSION_STATE.hasSelection(sessionGeneration);
+                if (!SESSION_STATE.canAccept(sessionGeneration) && !selectionActive) {
+                    hideSuggestionNow();
+                    return;
+                }
+                currentAngleMode = angleMode;
             }
             InputConnection connection = service != null
                     ? service.getCurrentInputConnection() : null;
-            CharSequence beforeCursor = connection != null
-                    ? connection.getTextBeforeCursor(TEXT_LOOKBACK, 0) : null;
-            GboardCalculatorSuggestion.Candidate candidate =
-                    GboardCalculatorSuggestion.fromTextBeforeCursor(beforeCursor);
-            if (candidate == null) {
-                hideSuggestionNow();
-                return;
+            GboardCalculatorSuggestion.Candidate candidate = null;
+            if (!selectionActive) {
+                CharSequence beforeCursor = connection != null
+                        ? connection.getTextBeforeCursor(TEXT_LOOKBACK, 0) : null;
+                candidate = GboardCalculatorSuggestion.fromTextBeforeCursor(
+                        beforeCursor, currentAngleMode);
+                if (candidate == null) {
+                    hideSuggestionNow();
+                    return;
+                }
             }
             GboardCalculatorSuggestionView.Placement placement =
                     GboardCalculatorSuggestionView.resolvePlacement(inputView);
@@ -114,17 +134,20 @@ public final class GboardCalculatorRuntime {
             if (currentHandle != null && currentDisplay != null
                     && currentHandle.isAttachedTo(placement.host())
                     && currentDisplay.matchesCurrent(
-                            service, inputView, connection, sessionGeneration, candidate)) {
+                            service, inputView, connection, sessionGeneration,
+                            candidate, currentAngleMode, selectionActive)) {
                 return;
             }
 
             hideSuggestionNow();
             GboardCalculatorDisplaySnapshot display = new GboardCalculatorDisplaySnapshot(
-                    service, placement.host(), connection, sessionGeneration, candidate);
+                    service, placement.host(), connection, sessionGeneration,
+                    candidate, currentAngleMode, selectionActive);
             GboardCalculatorSuggestionView.Handle handle =
                     GboardCalculatorSuggestionView.show(
                             placement,
                             candidate,
+                            currentAngleMode,
                             new GboardCalculatorSuggestionView.Actions() {
                                 @Override
                                 public void accept(boolean insertEquation) {
@@ -135,11 +158,24 @@ public final class GboardCalculatorRuntime {
                                 public void copy() {
                                     copySuggestion(display.service(), display.candidate());
                                 }
+
+                                @Override
+                                public void insertSymbol(String symbol) {
+                                    GboardCalculatorRuntime.insertSymbol(display, symbol);
+                                }
+
+                                @Override
+                                public void toggleAngleMode() {
+                                    GboardCalculatorRuntime.toggleAngleMode(display);
+                                }
                             });
             synchronized (LOCK) {
                 if (!SESSION_STATE.canAccept(sessionGeneration)
-                        || activeService.get() != service
-                        || activeInputView.get() != inputView) {
+                        && !SESSION_STATE.hasSelection(sessionGeneration)) {
+                    handle.close();
+                    return;
+                }
+                if (activeService.get() != service || activeInputView.get() != inputView) {
                     handle.close();
                     return;
                 }
@@ -157,7 +193,8 @@ public final class GboardCalculatorRuntime {
             InputMethodService service;
             View inputView;
             synchronized (LOCK) {
-                if (shown == null || !SESSION_STATE.canAccept(shown.sessionGeneration())) {
+                if (shown == null || shown.candidate() == null
+                        || !SESSION_STATE.canAccept(shown.sessionGeneration())) {
                     hideSuggestionNow();
                     return;
                 }
@@ -173,7 +210,8 @@ public final class GboardCalculatorRuntime {
             }
             CharSequence beforeCursor = connection.getTextBeforeCursor(TEXT_LOOKBACK, 0);
             GboardCalculatorSuggestion.Candidate current =
-                    GboardCalculatorSuggestion.fromTextBeforeCursor(beforeCursor);
+                    GboardCalculatorSuggestion.fromTextBeforeCursor(beforeCursor,
+                            angleMode);
             if (!shown.matchesCandidate(current)) {
                 refreshSuggestion(service, inputView);
                 return;
@@ -191,6 +229,94 @@ public final class GboardCalculatorRuntime {
         } catch (Throwable ignored) {
             hideSuggestionNow();
         }
+    }
+
+    private static void insertSymbol(GboardCalculatorDisplaySnapshot shown, String symbol) {
+        try {
+            if (symbol == null || symbol.isEmpty()) {
+                return;
+            }
+            InputMethodService service;
+            View inputView;
+            long sessionGeneration;
+            synchronized (LOCK) {
+                if (shown == null) {
+                    return;
+                }
+                sessionGeneration = shown.sessionGeneration();
+                if (!SESSION_STATE.canAccept(sessionGeneration)
+                        && !SESSION_STATE.hasSelection(sessionGeneration)) {
+                    hideSuggestionNow();
+                    return;
+                }
+                service = activeService.get();
+                inputView = activeInputView.get();
+            }
+            InputConnection connection = service != null
+                    ? service.getCurrentInputConnection() : null;
+            if (!shown.matchesCurrent(
+                    service, inputView, connection, sessionGeneration)) {
+                hideSuggestionNow();
+                return;
+            }
+            String selectedText = readSelectedText(connection, sessionGeneration);
+            connection.beginBatchEdit();
+            try {
+                connection.commitText(GboardCalculatorInsertion.compose(symbol, selectedText), 1);
+            } finally {
+                connection.endBatchEdit();
+            }
+            postToMain(() -> refreshSuggestion(service, inputView));
+        } catch (Throwable ignored) {
+            hideSuggestionNow();
+        }
+    }
+
+    private static void toggleAngleMode(GboardCalculatorDisplaySnapshot shown) {
+        try {
+            InputMethodService service;
+            View inputView;
+            synchronized (LOCK) {
+                if (shown == null) {
+                    return;
+                }
+                long sessionGeneration = shown.sessionGeneration();
+                if (!SESSION_STATE.canAccept(sessionGeneration)
+                        && !SESSION_STATE.hasSelection(sessionGeneration)) {
+                    hideSuggestionNow();
+                    return;
+                }
+                service = activeService.get();
+                inputView = activeInputView.get();
+                angleMode = angleMode == GboardCalculatorEngine.AngleMode.RADIANS
+                        ? GboardCalculatorEngine.AngleMode.DEGREES
+                        : GboardCalculatorEngine.AngleMode.RADIANS;
+            }
+            GboardCalculatorPreferences.writeAngleMode(service, angleMode);
+            refreshSuggestion(service, inputView);
+        } catch (Throwable ignored) {
+            hideSuggestionNow();
+        }
+    }
+
+    private static String readSelectedText(InputConnection connection, long generation) {
+        try {
+            CharSequence selected = connection.getSelectedText(0);
+            if (selected != null) {
+                return selected.toString();
+            }
+        } catch (Throwable ignored) {
+        }
+        int length;
+        synchronized (LOCK) {
+            length = SESSION_STATE.selectionLength(generation);
+        }
+        if (length <= 0) {
+            return "";
+        }
+        int bounded = Math.min(length, TEXT_LOOKBACK);
+        CharSequence before = connection.getTextBeforeCursor(bounded, 0);
+        return before != null && before.length() == length ? before.toString() : "";
     }
 
     private static void copySuggestion(Context context,

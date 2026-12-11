@@ -661,17 +661,14 @@ public final class GboardPatchesBackupManager {
                 GboardTextShortcutsSettings.parseEntriesJson(currentJson);
         List<GboardTextShortcutsSettings.Entry> backupEntries =
                 GboardTextShortcutsSettings.parseEntriesJson(backupJson);
-        LinkedHashMap<String, String> combined = new LinkedHashMap<>();
+        LinkedHashMap<String, GboardTextShortcutsSettings.Entry> combined = new LinkedHashMap<>();
         for (GboardTextShortcutsSettings.Entry e : currentEntries) {
-            combined.put(e.shortcut, e.phrase);
+            combined.put(e.key(), e);
         }
         for (GboardTextShortcutsSettings.Entry e : backupEntries) {
-            combined.putIfAbsent(e.shortcut, e.phrase);
+            combined.putIfAbsent(e.key(), e);
         }
-        List<GboardTextShortcutsSettings.Entry> result = new ArrayList<>(combined.size());
-        for (Map.Entry<String, String> e : combined.entrySet()) {
-            result.add(new GboardTextShortcutsSettings.Entry(e.getKey(), e.getValue()));
-        }
+        List<GboardTextShortcutsSettings.Entry> result = new ArrayList<>(combined.values());
         return GboardTextShortcutsSettings.encodeEntriesJson(result);
     }
 

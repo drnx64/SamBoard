@@ -1664,6 +1664,9 @@
       "feature_marker": "dev.jason.gboardpatches.feature.text_shortcuts",
       "target_family_ids": [],
       "migration_scope": "version-neutral-extension",
+      "depends_on_feature_ids": [
+        "long_press_editing_shortcuts"
+      ],
       "consumer_files": [
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/textshortcuts/GboardTextShortcutsFeatureMarkerPatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"

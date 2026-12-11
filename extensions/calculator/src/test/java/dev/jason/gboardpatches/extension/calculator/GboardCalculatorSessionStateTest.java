@@ -22,4 +22,26 @@ public final class GboardCalculatorSessionStateTest {
         state.endInputView();
         Assert.assertFalse(state.canAccept(secondSession));
     }
+
+    @Test
+    public void tracksSelectedRangeAndRejectsItForAcceptance() {
+        GboardCalculatorSessionState state = new GboardCalculatorSessionState();
+
+        long session = state.beginInputView();
+        state.updateSelection(1, 5);
+        Assert.assertTrue(state.hasSelection(session));
+        Assert.assertEquals(4, state.selectionLength(session));
+        Assert.assertFalse(state.canAccept(session));
+
+        state.updateSelection(5, 5);
+        Assert.assertFalse(state.hasSelection(session));
+        Assert.assertTrue(state.canAccept(session));
+
+        state.updateSelection(-1, -2);
+        Assert.assertFalse(state.hasSelection(session));
+        Assert.assertFalse(state.canAccept(session));
+
+        state.endInputView();
+        Assert.assertFalse(state.hasSelection(session));
+    }
 }

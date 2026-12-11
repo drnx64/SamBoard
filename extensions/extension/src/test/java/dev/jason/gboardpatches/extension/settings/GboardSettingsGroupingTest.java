@@ -238,6 +238,37 @@ public final class GboardSettingsGroupingTest {
         Assert.assertSame(keyboardGroup, host.openedFeature);
     }
 
+    @Test
+    public void featureListsUseResponsiveGridSection() throws Exception {
+        GboardFeatureGroup group = new GboardFeatureGroup(
+                "Keyboard",
+                "Keyboard-related patch settings.",
+                "Gboard",
+                "Keyboard-level settings for the patches included in this build.",
+                "No keyboard settings available",
+                "This build does not include any keyboard settings features.",
+                Collections.singletonList(new FakeFeature("Tab Order", "Reorder tabs", true)));
+
+        Object groupSection = reflectList(group.buildScreen(new RecordingHost()), "getSections").get(0);
+        Assert.assertEquals("GRID", reflectString(groupSection, "getStyle"));
+
+        GboardPatchesSettingsContract.Screen rootScreen =
+                GboardPatchesSettingsActivity.createRootScreen(
+                        new RecordingHost(),
+                        Collections.singletonList(group),
+                        "Jason Wu (jasonwu1994)",
+                        "vortexnode",
+                        "4.4.1",
+                        () -> {
+                        },
+                        () -> {
+                        },
+                        () -> {
+                        });
+        Object rootFeatureSection = reflectList(rootScreen, "getSections").get(0);
+        Assert.assertEquals("GRID", reflectString(rootFeatureSection, "getStyle"));
+    }
+
     private static String readSource(String path) throws Exception {
         return new String(Files.readAllBytes(Path.of(path)), StandardCharsets.UTF_8);
     }

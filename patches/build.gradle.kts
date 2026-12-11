@@ -193,12 +193,12 @@ val generateGboardVersionBindings = tasks.register<GenerateTargetBindingsTask>(
 
 patches {
     about {
-        name = "GboardSamsung"
-        description = "Samsung-style Morphe patches for Gboard."
-        source = "https://github.com/vortexnode/GboardSamsung"
-        author = "Jason Wu, modified by Vortex Node"
-        contact = "https://github.com/vortexnode/GboardSamsung/issues"
-        website = "https://github.com/vortexnode/GboardSamsung"
+        name = "Shinn's Menudo Patches"
+        description = "Samsung-style Morphe patches for Gboard. Fork of GboardSamsung."
+        source = "https://github.com/drnx64/SamBoard"
+        author = "Jason Wu, modified by Vortex Node, maintained by Shinn (@drnx64)"
+        contact = "https://github.com/drnx64/SamBoard/issues"
+        website = "https://github.com/drnx64/SamBoard"
         license = "GPLv3"
     }
 }

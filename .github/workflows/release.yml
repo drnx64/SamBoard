@@ -122,7 +122,8 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           body_path: release-notes.md
-          prerelease: ${{ contains(github.ref_name, '-dev.') }}
+          prerelease: false
+          latest: true
           files: |
             patches/build/libs/patches-${{ steps.metadata.outputs.version }}.mpp
           overwrite_files: false

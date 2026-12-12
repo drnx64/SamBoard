@@ -214,9 +214,9 @@ val gboardSimpleCalculatorPatch = gboardPublicResourcePatch(
     featureId = "simple_calculator",
     name = "Simple Calculator",
     description = "Type a scientific expression and show a readable equation plus its answer in Gboard's suggestion row. " +
-        "Supports operators, roots, powers, factorials, percentages, constants, trigonometry, logarithms, DEG/RAD, and quick-insert symbols.\n" +
+        "Supports operators, roots, powers, factorials, percentages, constants, trigonometry, logarithms, and DEG/RAD.\n" +
         "Показывает введённое научное выражение и результат вычисления в строке подсказок Gboard. " +
-        "Поддерживаются операторы, корни, степени, факториалы, проценты, константы, тригонометрия, логарифмы, режимы DEG/RAD и быстрая вставка символов.",
+        "Поддерживаются операторы, корни, степени, факториалы, проценты, константы, тригонометрия, логарифмы и режимы DEG/RAD.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)

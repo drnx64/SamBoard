@@ -11089,7 +11089,7 @@ APKMirror indirme sayfasını görüntülemek için dokunun</translation>
         <translation locale="sw">Kikokotoo Rahisi</translation>
     </string>
     <string name="gboard_patches_calculator_summary">
-        <translation locale="en">Type a scientific expression in any text field. A readable equation and its answer appear in Gboard’s suggestion row. Supports roots, powers, factorials, percentages, constants, trigonometry, logarithms, DEG/RAD, and quick-insert symbols.</translation>
+        <translation locale="en">Type a scientific expression in any text field. A readable equation and its answer appear in Gboard’s suggestion row. Supports roots, powers, factorials, percentages, constants, trigonometry, logarithms, and DEG/RAD.</translation>
         <translation locale="ru">Введите арифметическое выражение в любом текстовом поле. Результат появится в строке подсказок Gboard и заменит выражение одним нажатием.</translation>
         <translation locale="uk">Введіть арифметичний вираз у будь-якому текстовому полі. Результат з'явиться в рядку підказок Gboard і зможе замінити вираз одним дотиком.</translation>
         <translation locale="es">Escribe una expresión aritmética en cualquier campo de texto. Su resultado aparece en la barra de sugerencias de Gboard y reemplaza la expresión con un toque.</translation>

@@ -18,11 +18,6 @@ import android.widget.TextView;
 final class GboardCalculatorSuggestionView {
     static final String SUGGESTION_TAG = "gboard-patches-calculator-suggestion";
     private static final int SUGGESTION_HEIGHT_DP = 44;
-    private static final int QUICK_INSERT_HEIGHT_DP = 34;
-    private static final int QUICK_INSERT_GAP_DP = 4;
-    private static final String[] QUICK_INSERT_SYMBOLS = {
-            "\u221a(", "^", "\u03c0", "\u00b2", "(", ")", "sin(", "cos(", "log("
-    };
 
     private GboardCalculatorSuggestionView() {
     }
@@ -31,10 +26,6 @@ final class GboardCalculatorSuggestionView {
         void accept(boolean insertEquation);
 
         void copy();
-
-        void insertSymbol(String symbol);
-
-        void toggleAngleMode();
     }
 
     static Placement resolvePlacement(View inputView) {
@@ -54,8 +45,7 @@ final class GboardCalculatorSuggestionView {
     }
 
     static Handle show(Placement placement,
-            GboardCalculatorSuggestion.Candidate candidate,
-            GboardCalculatorEngine.AngleMode angleMode, Actions actions) {
+            GboardCalculatorSuggestion.Candidate candidate, Actions actions) {
         FrameLayout host = placement.host;
         Context context = host.getContext();
         Palette palette = Palette.from(context);
@@ -66,45 +56,32 @@ final class GboardCalculatorSuggestionView {
         root.setElevation(dp(context, 24));
         Handle handle = new Handle(host, root, actions);
 
-        root.addView(quickInsertBar(context, palette, angleMode, handle),
-                new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        dp(context, QUICK_INSERT_HEIGHT_DP)));
+        LinearLayout pills = new LinearLayout(context);
+        pills.setOrientation(LinearLayout.HORIZONTAL);
+        pills.setGravity(Gravity.CENTER);
 
-        if (candidate != null) {
-            LinearLayout pills = new LinearLayout(context);
-            pills.setOrientation(LinearLayout.HORIZONTAL);
-            pills.setGravity(Gravity.CENTER);
+        HorizontalScrollView equation = equationSuggestion(
+                context, palette, candidate, handle);
+        LinearLayout.LayoutParams equationParams = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.MATCH_PARENT, 1.7f);
+        equationParams.setMarginEnd(dp(context, 4));
+        pills.addView(equation, equationParams);
 
-            HorizontalScrollView equation = equationSuggestion(
-                    context, palette, candidate, handle);
-            LinearLayout.LayoutParams equationParams = new LinearLayout.LayoutParams(
-                    0, ViewGroup.LayoutParams.MATCH_PARENT, 1.7f);
-            equationParams.setMarginEnd(dp(context, 4));
-            pills.addView(equation, equationParams);
-
-            TextView result = resultSuggestion(context, palette, candidate, handle);
-            LinearLayout.LayoutParams resultParams = new LinearLayout.LayoutParams(
-                    0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            resultParams.setMarginStart(dp(context, 4));
-            pills.addView(result, resultParams);
-
-            LinearLayout.LayoutParams pillParams = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, dp(context, SUGGESTION_HEIGHT_DP));
-            pillParams.topMargin = dp(context, QUICK_INSERT_GAP_DP);
-            root.addView(pills, pillParams);
-        }
+        TextView result = resultSuggestion(context, palette, candidate, handle);
+        LinearLayout.LayoutParams resultParams = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+        resultParams.setMarginStart(dp(context, 4));
+        pills.addView(result, resultParams);
 
         removeFrom(host);
         int availableWidth = Math.max(dp(context, 240), host.getWidth() - dp(context, 96));
-        int height = candidate == null
-                ? dp(context, QUICK_INSERT_HEIGHT_DP)
-                : dp(context, QUICK_INSERT_HEIGHT_DP + QUICK_INSERT_GAP_DP
-                        + SUGGESTION_HEIGHT_DP);
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
-                availableWidth, height);
+                availableWidth, dp(context, SUGGESTION_HEIGHT_DP));
         params.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
         params.topMargin = placement.topMargin;
+        root.addView(pills, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
         host.addView(root, params);
         root.bringToFront();
         return handle;
@@ -120,48 +97,6 @@ final class GboardCalculatorSuggestionView {
                 host.removeViewAt(index);
             }
         }
-    }
-
-    private static HorizontalScrollView quickInsertBar(Context context, Palette palette,
-            GboardCalculatorEngine.AngleMode angleMode, Handle handle) {
-        HorizontalScrollView scroll = new HorizontalScrollView(context);
-        scroll.setFillViewport(false);
-        scroll.setHorizontalScrollBarEnabled(false);
-        scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        LinearLayout row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        for (String symbol : QUICK_INSERT_SYMBOLS) {
-            row.addView(chip(context, palette, symbol, palette.primaryText,
-                    () -> handle.insertSymbol(symbol)));
-        }
-        row.addView(chip(context, palette,
-                angleMode == GboardCalculatorEngine.AngleMode.RADIANS ? "RAD" : "DEG",
-                palette.accent, handle::toggleAngleMode));
-        scroll.addView(row, new HorizontalScrollView.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        return scroll;
-    }
-
-    private static TextView chip(Context context, Palette palette, String label,
-            int textColor, Runnable action) {
-        TextView chip = new TextView(context);
-        chip.setText(label);
-        chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-        chip.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        chip.setTextColor(textColor);
-        chip.setGravity(Gravity.CENTER);
-        chip.setPadding(dp(context, 10), dp(context, 4), dp(context, 10), dp(context, 4));
-        chip.setBackground(rounded(palette.chipSurface, dp(context, 16)));
-        chip.setClickable(true);
-        chip.setFocusable(true);
-        chip.setContentDescription("Insert " + label);
-        chip.setOnClickListener(clicked -> GboardCalculatorSafety.run(action));
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT);
-        params.setMarginEnd(dp(context, 4));
-        chip.setLayoutParams(params);
-        return chip;
     }
 
     private static HorizontalScrollView equationSuggestion(Context context, Palette palette,
@@ -308,14 +243,6 @@ final class GboardCalculatorSuggestionView {
             GboardCalculatorSafety.run(actions::copy);
         }
 
-        private void insertSymbol(String symbol) {
-            GboardCalculatorSafety.run(() -> actions.insertSymbol(symbol));
-        }
-
-        private void toggleAngleMode() {
-            GboardCalculatorSafety.run(actions::toggleAngleMode);
-        }
-
         boolean isAttachedTo(FrameLayout expectedHost) {
             return host == expectedHost && root.getParent() == host;
         }
@@ -331,23 +258,19 @@ final class GboardCalculatorSuggestionView {
 
     private static final class Palette {
         private final int surface;
-        private final int chipSurface;
         private final int primaryText;
-        private final int accent;
 
-        private Palette(int surface, int chipSurface, int primaryText, int accent) {
+        private Palette(int surface, int primaryText) {
             this.surface = surface;
-            this.chipSurface = chipSurface;
             this.primaryText = primaryText;
-            this.accent = accent;
         }
 
         private static Palette from(Context context) {
             boolean dark = context != null && (context.getResources().getConfiguration().uiMode
                     & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
             return dark
-                    ? new Palette(0xff303134, 0xff3c4043, Color.WHITE, 0xffa8c7fa)
-                    : new Palette(0xfff1f3f4, 0xffe8eaed, 0xff202124, 0xff0b57d0);
+                    ? new Palette(0xff303134, Color.WHITE)
+                    : new Palette(0xfff1f3f4, 0xff202124);
         }
     }
 }

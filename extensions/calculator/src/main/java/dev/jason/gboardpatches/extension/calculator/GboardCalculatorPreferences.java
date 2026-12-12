@@ -31,23 +31,4 @@ final class GboardCalculatorPreferences {
         }
         return GboardCalculatorEngine.AngleMode.DEGREES;
     }
-
-    static void writeAngleMode(Context context, GboardCalculatorEngine.AngleMode mode) {
-        if (context == null) {
-            return;
-        }
-        try {
-            Context lookup = context.getApplicationContext();
-            if (lookup == null) {
-                lookup = context;
-            }
-            lookup.getSharedPreferences(PREF_FILE, Context.MODE_PRIVATE)
-                    .edit()
-                    .putString(PREF_KEY_ANGLE_MODE,
-                            mode == GboardCalculatorEngine.AngleMode.RADIANS
-                                    ? "radians" : "degrees")
-                    .apply();
-        } catch (Throwable ignored) {
-        }
-    }
 }

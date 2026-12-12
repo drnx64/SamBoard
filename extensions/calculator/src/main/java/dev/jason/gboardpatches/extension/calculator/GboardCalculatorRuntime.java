@@ -118,10 +118,10 @@ public final class GboardCalculatorRuntime {
                         ? connection.getTextBeforeCursor(TEXT_LOOKBACK, 0) : null;
                 candidate = GboardCalculatorSuggestion.fromTextBeforeCursor(
                         beforeCursor, currentAngleMode);
-                if (candidate == null) {
-                    hideSuggestionNow();
-                    return;
-                }
+            }
+            if (candidate == null) {
+                hideSuggestionNow();
+                return;
             }
             GboardCalculatorSuggestionView.Placement placement =
                     GboardCalculatorSuggestionView.resolvePlacement(inputView);
@@ -147,7 +147,6 @@ public final class GboardCalculatorRuntime {
                     GboardCalculatorSuggestionView.show(
                             placement,
                             candidate,
-                            currentAngleMode,
                             new GboardCalculatorSuggestionView.Actions() {
                                 @Override
                                 public void accept(boolean insertEquation) {
@@ -157,16 +156,6 @@ public final class GboardCalculatorRuntime {
                                 @Override
                                 public void copy() {
                                     copySuggestion(display.service(), display.candidate());
-                                }
-
-                                @Override
-                                public void insertSymbol(String symbol) {
-                                    GboardCalculatorRuntime.insertSymbol(display, symbol);
-                                }
-
-                                @Override
-                                public void toggleAngleMode() {
-                                    GboardCalculatorRuntime.toggleAngleMode(display);
                                 }
                             });
             synchronized (LOCK) {
@@ -229,94 +218,6 @@ public final class GboardCalculatorRuntime {
         } catch (Throwable ignored) {
             hideSuggestionNow();
         }
-    }
-
-    private static void insertSymbol(GboardCalculatorDisplaySnapshot shown, String symbol) {
-        try {
-            if (symbol == null || symbol.isEmpty()) {
-                return;
-            }
-            InputMethodService service;
-            View inputView;
-            long sessionGeneration;
-            synchronized (LOCK) {
-                if (shown == null) {
-                    return;
-                }
-                sessionGeneration = shown.sessionGeneration();
-                if (!SESSION_STATE.canAccept(sessionGeneration)
-                        && !SESSION_STATE.hasSelection(sessionGeneration)) {
-                    hideSuggestionNow();
-                    return;
-                }
-                service = activeService.get();
-                inputView = activeInputView.get();
-            }
-            InputConnection connection = service != null
-                    ? service.getCurrentInputConnection() : null;
-            if (!shown.matchesCurrent(
-                    service, inputView, connection, sessionGeneration)) {
-                hideSuggestionNow();
-                return;
-            }
-            String selectedText = readSelectedText(connection, sessionGeneration);
-            connection.beginBatchEdit();
-            try {
-                connection.commitText(GboardCalculatorInsertion.compose(symbol, selectedText), 1);
-            } finally {
-                connection.endBatchEdit();
-            }
-            postToMain(() -> refreshSuggestion(service, inputView));
-        } catch (Throwable ignored) {
-            hideSuggestionNow();
-        }
-    }
-
-    private static void toggleAngleMode(GboardCalculatorDisplaySnapshot shown) {
-        try {
-            InputMethodService service;
-            View inputView;
-            synchronized (LOCK) {
-                if (shown == null) {
-                    return;
-                }
-                long sessionGeneration = shown.sessionGeneration();
-                if (!SESSION_STATE.canAccept(sessionGeneration)
-                        && !SESSION_STATE.hasSelection(sessionGeneration)) {
-                    hideSuggestionNow();
-                    return;
-                }
-                service = activeService.get();
-                inputView = activeInputView.get();
-                angleMode = angleMode == GboardCalculatorEngine.AngleMode.RADIANS
-                        ? GboardCalculatorEngine.AngleMode.DEGREES
-                        : GboardCalculatorEngine.AngleMode.RADIANS;
-            }
-            GboardCalculatorPreferences.writeAngleMode(service, angleMode);
-            refreshSuggestion(service, inputView);
-        } catch (Throwable ignored) {
-            hideSuggestionNow();
-        }
-    }
-
-    private static String readSelectedText(InputConnection connection, long generation) {
-        try {
-            CharSequence selected = connection.getSelectedText(0);
-            if (selected != null) {
-                return selected.toString();
-            }
-        } catch (Throwable ignored) {
-        }
-        int length;
-        synchronized (LOCK) {
-            length = SESSION_STATE.selectionLength(generation);
-        }
-        if (length <= 0) {
-            return "";
-        }
-        int bounded = Math.min(length, TEXT_LOOKBACK);
-        CharSequence before = connection.getTextBeforeCursor(bounded, 0);
-        return before != null && before.length() == length ? before.toString() : "";
     }
 
     private static void copySuggestion(Context context,

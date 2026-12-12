@@ -296,14 +296,12 @@ Built as a focused downstream fork of [vortexnode/GboardSamsung](https://github.
 
 ## 🔢 Versioning
 
-SamBoard uses `v[major].[minor].[patch]-dev.[changes]`:
+SamBoard versions are produced automatically by `semantic-release` from conventional commits pushed to `main`:
 
-- **major.minor.patch** mirrors the upstream GboardSamsung bundle version (currently `4.23.0`).
-- **-dev.[changes]** counts development builds that contain SamBoard-only changes. It resets to `1` whenever the upstream base bumps.
-- **Stable releases drop the suffix** — a stable tag looks like `v4.23.0`, a development tag like `v4.23.0-dev.1`.
+- **`feat:`** commits bump the minor version; **`fix:`**, **`bump:`**, and **`perf:`** commits bump the patch version (`4.23.0` → `4.23.1` → `4.24.0`).
+- The base lineage follows the upstream GboardSamsung bundle version (currently `4.23.0`); upstream's version-bump commits carry the base forward on sync.
+- Every release ships generated changelog notes, a git tag, and a published `.mpp` — no manual release steps.
 - The **target Gboard version** (`18.8.3`) is tracked separately from the bundle version and appears in the badge above.
-
-Example: `v4.23.0-dev.1` is development build 1 on top of upstream bundle `4.23.0`.
 
 ---
 

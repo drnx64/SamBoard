@@ -70,17 +70,15 @@ Shared building blocks already in the repo that do most of the work:
 ## Version conflict: upstream bumps, we append
 
 Upstream GboardSamsung bumps the bundle version whenever it gains a new Gboard target
-(`4.23.0` → `4.24.0`). SamBoard's scheme (README → Versioning) already handles this:
+(`4.23.0` → `4.24.0`). SamBoard releases through semantic-release (README → Versioning):
 
-1. **Base tracks upstream.** On each upstream sync, take their `gradle.properties`
-   `version` as the new base and reset the counter: `4.24.0-dev.1`.
-2. **`-dev.N` counts SamBoard-only builds.** Increment on every SamBoard release that
-   carries local changes; drop the suffix for a stable tag (`v4.24.0`).
-3. **semantic-release interplay.** `.releaserc` computes versions from conventional
-   commits (`bump` = new Gboard support → patch, `feat` → minor). When syncing upstream,
-   keep their version-bump commits intact so the analyzer and `gradle.properties` agree;
-   if they diverge, `gradle.properties` wins for the `.mpp` name and release.yml's
-   validation fails closed rather than publishing a mismatched asset.
+1. **Base tracks upstream.** On each upstream sync, keep their version-bump commits
+   intact so the commit analyzer and `gradle.properties` stay in agreement.
+2. **No manual version editing.** SamBoard-only changes bump from the current base
+   (`feat:` → minor, `fix:`/`bump:`/`perf:` → patch); semantic-release writes
+   `gradle.properties` during the release and commits it back.
+3. **Release validation.** `release.yml` fails closed when the tag, `gradle.properties`,
+   and `patches-bundle.json` disagree, so a mismatched asset never publishes.
 4. **Port order after a Gboard bump:**
    1. Regenerate `gboard-version-bindings.json` for the new Gboard version (binding
       generator/compiler; no patch code changes yet).

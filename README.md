@@ -16,8 +16,7 @@
 
 Maintained by **Shinn** ([@drnx64](https://github.com/drnx64)).
 
-> [!IMPORTANT]
-> **Personal use only.** I build this fork for my own devices and upload releases only in case someone else needs them. There is **no guarantee** of maintenance, support, fixes, or updates. Use it at your own risk.
+**Personal use only.** I build this fork for my own devices and upload releases only in case someone else needs them. There is no guarantee of maintenance, support, fixes, or updates. Use it at your own risk.
 
 <p>
   <a href="https://morphe.software/add-source?github=drnx64/SamBoard"><img src="https://img.shields.io/badge/Add%20to%20Morphe-1--Tap%20Install-1a73e8?style=for-the-badge&logo=android&logoColor=white" alt="Add to Morphe: 1-Tap Install" /></a>
@@ -38,7 +37,7 @@ Maintained by **Shinn** ([@drnx64](https://github.com/drnx64)).
 
 <br/>
 
-[✨ Exclusives](#-exclusive-to-samboard) · [📸 Preview](#-preview) · [⚖️ Comparison](#%EF%B8%8F-samboard-vs-stock-gboard) · [⚡ Quick Install](#-quick-install-morphe-manager) · [🧩 Patch Catalog](#-active-patch-catalog) · [📜 Provenance](#-provenance--license)
+[✨ Exclusives](#-exclusive-to-samboard) · [🆕 What's new](#-whats-new-in-this-fork) · [📸 Preview](#-preview) · [⚖️ Comparison](#%EF%B8%8F-samboard-vs-stock-gboard) · [🔢 Versioning](#-versioning) · [⚡ Quick Install](#-quick-install-morphe-manager) · [🧩 Patch Catalog](#-active-patch-catalog) · [📜 Provenance](#-provenance--license)
 
 </div>
 
@@ -295,6 +294,19 @@ Built as a focused downstream fork of [vortexnode/GboardSamsung](https://github.
 
 ---
 
+## 🔢 Versioning
+
+SamBoard uses `v[major].[minor].[patch]-dev.[changes]`:
+
+- **major.minor.patch** mirrors the upstream GboardSamsung bundle version (currently `4.23.0`).
+- **-dev.[changes]** counts development builds that contain SamBoard-only changes. It resets to `1` whenever the upstream base bumps.
+- **Stable releases drop the suffix** — a stable tag looks like `v4.23.0`, a development tag like `v4.23.0-dev.1`.
+- The **target Gboard version** (`18.8.3`) is tracked separately from the bundle version and appears in the badge above.
+
+Example: `v4.23.0-dev.1` is development build 1 on top of upstream bundle `4.23.0`.
+
+---
+
 ## ⚡ Quick Install (Morphe Manager)
 
 1. **[Tap here to add SamBoard to Morphe in 1 tap](https://morphe.software/add-source?github=drnx64/SamBoard)** — or open [Morphe Manager](https://github.com/MorpheApp/morphe-manager) → **Sources** → **Add source** and paste:
@@ -305,11 +317,9 @@ Built as a focused downstream fork of [vortexnode/GboardSamsung](https://github.
 3. Pick your desired patches (keep **Package Rename** enabled to install alongside stock Gboard) and tap **Patch**.
 4. Install the patched APK and enable **SamBoard** in Android **Settings → System → Keyboard**.
 
-> [!TIP]
-> **Updating to a new release?** Install the newly patched APK **as an update over your existing app** instead of uninstalling first — your learned dictionary, slang, sound packs, and personal preferences stay completely intact.
+When updating, install the new patched APK as an update over your existing app instead of uninstalling first. Your learned dictionary, slang, sound packs, and personal preferences stay intact.
 
-> [!NOTE]
-> **Compatibility:** Tested on **Gboard `18.8.3` APKM Bundle (`18.8.3.1022711984-release-arm64-v8a`)** on Samsung Galaxy S22 / Android 16 / One UI 8. **No root required.** New releases automatically publish `.mpp` bundles and update `patches-bundle.json` for Morphe Manager.
+Compatibility: tested on the **Gboard `18.8.3` APKM Bundle (`18.8.3.1022711984-release-arm64-v8a`)** on Samsung Galaxy S22 / Android 16 / One UI 8. No root required. Releases publish `.mpp` bundles and update `patches-bundle.json` for Morphe Manager.
 
 ---
 

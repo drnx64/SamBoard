@@ -1,3 +1,9 @@
+## [4.23.1](https://github.com/drnx64/SamBoard/compare/v4.23.0...v4.23.1) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **calculator:** drop quick-insert symbol chips and DEG/RAD toggle from suggestion overlay ([0132d2b](https://github.com/drnx64/SamBoard/commit/0132d2baed1bbf8aadc01a73ea42fb38aef676c1))
+
 ## [4.23.0](https://github.com/vortexnode/GboardSamsung/compare/v4.22.0...v4.23.0) (2026-12-10)
 
 ### ✨ New Features

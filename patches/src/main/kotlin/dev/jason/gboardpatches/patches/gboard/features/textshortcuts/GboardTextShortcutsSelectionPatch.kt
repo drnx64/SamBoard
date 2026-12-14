@@ -6,6 +6,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 import dev.jason.gboardpatches.patches.gboard.shared.GboardMethodTarget
 import dev.jason.gboardpatches.patches.gboard.shared.addHelperMethodIfMissing
+import dev.jason.gboardpatches.patches.gboard.shared.generated.GboardVersionBindings
 import dev.jason.gboardpatches.patches.gboard.shared.isMethodReference
 import dev.jason.gboardpatches.patches.gboard.shared.runtimeabi.RuntimeCallEmitter
 import dev.jason.gboardpatches.patches.gboard.shared.runtimeabi.RuntimeCallId
@@ -56,12 +57,8 @@ private fun selectionHelperBody(): String =
         "p0, p1, p2, p3, p4",
     ) + "\nreturn-void"
 
-private val GBOARD_SERVICE_ON_UPDATE_SELECTION = GboardMethodTarget(
-    classType = "Lphr;",
-    name = "onUpdateSelection",
-    parameterTypes = listOf("I", "I", "I", "I", "I", "I"),
-    returnType = "V",
-)
+private val GBOARD_SERVICE_ON_UPDATE_SELECTION: GboardMethodTarget
+    get() = GboardVersionBindings.textShortcutsSelection
 
 private const val SELECTION_HELPER_REGISTER_COUNT = 5
 private const val SELECTION_HELPER_NAME = "gboardPatchesTextShortcutsSelection"

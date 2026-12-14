@@ -1,7 +1,7 @@
 {
   "$schema": "gboard-port-product-catalog.schema.json",
   "format": "gboard-port-product-catalog.v1",
-  "catalog_version": "1.21.0",
+  "catalog_version": "1.22.0",
   "composition": {
     "selected_only_call_chain": true,
     "runtime_feature_mask": false
@@ -214,6 +214,7 @@
     "split_width_eligibility": "method",
     "swipe_dismiss_header_dispatch": "method",
     "symbol_footer_corpus": "method",
+    "text_shortcuts_selection": "method",
     "voice_eligibility_constructor": "method",
     "voice_formatter_constructor": "method",
     "voice_mdd_constructor": "method",
@@ -1663,12 +1664,13 @@
       "public_patch_name": "Text Shortcuts",
       "feature_marker": "dev.jason.gboardpatches.feature.text_shortcuts",
       "target_family_ids": [],
-      "migration_scope": "version-neutral-extension",
+      "migration_scope": "version-sensitive",
       "depends_on_feature_ids": [
         "long_press_editing_shortcuts"
       ],
       "consumer_files": [
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/textshortcuts/GboardTextShortcutsFeatureMarkerPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/textshortcuts/GboardTextShortcutsSelectionPatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
       ],
       "contributions": [
@@ -1679,6 +1681,18 @@
           "order": 220,
           "required_bindings": [],
           "runtime_calls": []
+        },
+        {
+          "contribution_id": "text_shortcuts.selection",
+          "anchor_family_id": "dedicated_bytecode",
+          "phase": "dedicated",
+          "order": 220,
+          "required_bindings": [
+            "text_shortcuts_selection"
+          ],
+          "runtime_calls": [
+            "TEXT_SHORTCUTS_RUNTIME_ON_SELECTION_UPDATED"
+          ]
         }
       ]
     },

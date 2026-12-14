@@ -25,6 +25,8 @@ import dev.jason.gboardpatches.patches.gboard.features.languagemodels.gboardLang
 import dev.jason.gboardpatches.patches.gboard.features.languagemodels.gboardLanguageModelDecoderPatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureSoftKeyPatch
+import dev.jason.gboardpatches.patches.gboard.features.textshortcuts.gboardTextShortcutsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.textshortcuts.gboardTextShortcutsSelectionPatch
 
 internal class GboardContributionWiringUnit(
     val contributionIds: Set<String>,
@@ -98,6 +100,14 @@ internal object GboardContributionWiring {
             },
             unit("samsung_spacebar_gestures.soft_key") {
                 arrayOf(gboardSpacebarGestureSoftKeyPatch)
+            },
+        ),
+        "text_shortcuts" to listOf(
+            unit("text_shortcuts.resources") {
+                arrayOf(gboardTextShortcutsFeatureMarkerPatch)
+            },
+            unit("text_shortcuts.selection") {
+                arrayOf(gboardTextShortcutsSelectionPatch)
             },
         ),
     )

@@ -1,3 +1,9 @@
+## [4.23.2](https://github.com/drnx64/SamBoard/compare/v4.23.1...v4.23.2) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **text-shortcuts:** use generated binding for selection target ([fe398c6](https://github.com/drnx64/SamBoard/commit/fe398c616729beb0e5c6734865b7a8f8c8c01f06))
+
 ## [4.23.1](https://github.com/drnx64/SamBoard/compare/v4.23.0...v4.23.1) (2026-12-12)
 
 ### 🐛 Bug Fixes

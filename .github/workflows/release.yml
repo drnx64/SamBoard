@@ -61,7 +61,7 @@ jobs:
           VERSION: ${{ steps.metadata.outputs.version }}
         run: |
           set -euo pipefail
-          artifact_name="GboardSamsung-MPP-$VERSION"
+          artifact_name="SamBoard-MPP-$VERSION"
           runs="$(gh api -X GET "repos/$GH_REPO/actions/workflows/ci.yml/runs" \
             -f head_sha="$COMMIT_SHA" \
             -f per_page=100)"

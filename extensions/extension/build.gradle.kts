@@ -102,13 +102,13 @@ android {
 
     defaultConfig {
         minSdk = 26
-        buildConfigField("String", "PATCH_AUTHOR", "\"Jason Wu\"")
-        buildConfigField("String", "PATCH_AUTHOR_URL", "\"\"")
         buildConfigField(
             "String",
-            "PATCH_ADAPTER",
-            "\"Vortex Node, Shinn (@drnx64) - Shinn's Menudo Patches\""
+            "PATCH_AUTHOR",
+            "\"Jason Wu (original), vortexnode (GboardSamsung), Shinn @drnx64 (SamBoard)\""
         )
+        buildConfigField("String", "PATCH_AUTHOR_URL", "\"https://github.com/drnx64\"")
+        buildConfigField("String", "PATCH_ADAPTER", "\"Shinn @drnx64 - SamBoard\"")
         buildConfigField("String", "PATCH_ADAPTER_URL", "\"https://github.com/drnx64\"")
         buildConfigField(
             "String",
@@ -553,3 +553,4 @@ tasks.named("syncExtension") {
         }
     }
 }
+

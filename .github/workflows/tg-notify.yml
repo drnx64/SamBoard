@@ -10,7 +10,7 @@ permissions: {}
 
 jobs:
   notify:
-    if: github.actor != 'vortexnode'
+    if: github.actor != 'drnx64'
     runs-on: ubuntu-latest
     steps:
       - name: Send Telegram notification

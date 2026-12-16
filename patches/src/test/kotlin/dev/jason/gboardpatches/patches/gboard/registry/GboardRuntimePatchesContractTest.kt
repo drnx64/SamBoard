@@ -35,10 +35,9 @@ class GboardRuntimePatchesContractTest {
     }
 
     @Test
-    fun `public descriptions match the requested bilingual product copy`() {
+    fun `public descriptions match the requested product copy`() {
         assertEquals(
-            "Show a dismiss button in the proactive suggestions bar.\n" +
-                "Показывает кнопку закрытия на панели проактивных подсказок.",
+            "Show a dismiss button in the proactive suggestions bar.",
             gboardCloseProactiveSuggestionsPatch.description,
         )
     }

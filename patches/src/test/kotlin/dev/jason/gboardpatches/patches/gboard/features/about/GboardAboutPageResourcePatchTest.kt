@@ -38,10 +38,13 @@ class GboardAboutPageResourcePatchTest {
         assertEquals(7, children.size)
         assertEquals(ABOUT_VERSION_KEY_REF, androidAttribute(children[3], "key"))
         assertTrue(originalVersion.isEqualNode(children[3]))
-        assertEquals("Jason Wu", GBOARD_PATCH_AUTHOR)
-        assertEquals("", GBOARD_PATCH_AUTHOR_URL)
-        assertEquals("Vortex Node", GBOARD_PATCH_ADAPTER)
-        assertEquals("https://github.com/vortexnode", GBOARD_PATCH_ADAPTER_URL)
+        assertEquals(
+            "Jason Wu (original), vortexnode (GboardSamsung), Shinn @drnx64 (SamBoard)",
+            GBOARD_PATCH_AUTHOR,
+        )
+        assertEquals("https://github.com/drnx64", GBOARD_PATCH_AUTHOR_URL)
+        assertEquals("Shinn", GBOARD_PATCH_ADAPTER)
+        assertEquals("https://github.com/drnx64", GBOARD_PATCH_ADAPTER_URL)
         assertAboutRow(
             element = children[4],
             key = "gboard_about_author",

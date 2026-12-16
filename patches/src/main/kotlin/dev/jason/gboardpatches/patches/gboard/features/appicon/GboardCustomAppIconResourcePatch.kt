@@ -10,14 +10,14 @@ import java.io.File
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
-internal const val CUSTOM_APP_ICON_MIPMAP_NAME = "ic_gboardsamsung_app"
+internal const val CUSTOM_APP_ICON_MIPMAP_NAME = "ic_samboard_app"
 internal const val CUSTOM_APP_ICON_MIPMAP_REF = "@mipmap/$CUSTOM_APP_ICON_MIPMAP_NAME"
-internal const val CUSTOM_APP_ICON_LAYER_NAME = "ic_gboardsamsung_launcher_layer"
-internal const val CUSTOM_APP_ICON_EMPTY_NAME = "ic_gboardsamsung_launcher_empty"
+internal const val CUSTOM_APP_ICON_LAYER_NAME = "ic_samboard_launcher_layer"
+internal const val CUSTOM_APP_ICON_EMPTY_NAME = "ic_samboard_launcher_empty"
 
-private const val CLASSPATH_LIGHT_PNG = "/gboard/appicon/ic_gboardsamsung_light.png"
-private const val CLASSPATH_DARK_PNG = "/gboard/appicon/ic_gboardsamsung_dark.png"
-private const val CLASSPATH_LEGACY_PNG = "/gboard/appicon/ic_gboardsamsung_legacy.png"
+private const val CLASSPATH_LIGHT_PNG = "/gboard/appicon/ic_samboard_light.png"
+private const val CLASSPATH_DARK_PNG = "/gboard/appicon/ic_samboard_dark.png"
+private const val CLASSPATH_LEGACY_PNG = "/gboard/appicon/ic_samboard_legacy.png"
 
 internal const val ADAPTIVE_ICON_XML =
     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
@@ -34,7 +34,7 @@ internal const val EMPTY_FOREGROUND_XML =
 
 internal val gboardCustomAppIconResourcePatch = resourcePatch(
     description =
-        "Replace Gboard's launcher icon with the GboardSamsung Light/Dark adaptive icon " +
+        "Replace Gboard's launcher icon with the SamBoard Light/Dark adaptive icon " +
             "(automatically switches via Android night-mode resources).",
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -89,7 +89,7 @@ internal fun applyCustomAppIconToManifest(manifestDocument: Document) {
 
 internal fun loadBundledIconBytes(classpathLocation: String): ByteArray {
     val stream = GboardCustomAppIconResourceMarker::class.java.getResourceAsStream(classpathLocation)
-        ?: error("Missing bundled GboardSamsung icon resource: $classpathLocation")
+        ?: error("Missing bundled SamBoard icon resource: $classpathLocation")
     return stream.use { it.readBytes() }
 }
 

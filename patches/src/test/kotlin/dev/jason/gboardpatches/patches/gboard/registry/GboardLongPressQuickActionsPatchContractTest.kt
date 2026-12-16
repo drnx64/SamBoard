@@ -71,7 +71,6 @@ class GboardLongPressQuickActionsPatchContractTest {
     private companion object {
         const val LONG_PRESS_DESCRIPTION =
             "Add Select all, Undo, Copy, Cut, Paste, and Redo long-press shortcuts " +
-                "to English QWERTY and Zhuyin.\n" +
-                "Добавляет быстрые действия по долгому нажатию (Выбрать всё, Отменить, Копировать, Вырезать, Вставить, Повторить) на английской QWERTY и Zhuyin."
+                "to English QWERTY and Zhuyin."
     }
 }

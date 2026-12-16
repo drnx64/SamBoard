@@ -15,7 +15,7 @@ import org.w3c.dom.Attr
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
-internal const val GBOARD_SPELL_CHECKER_LABEL = "GboardSamsung"
+internal const val GBOARD_SPELL_CHECKER_LABEL = "SamBoard"
 internal const val GBOARD_SPELL_CHECKER_SERVICE_CLASS =
     "com.android.inputmethod.latin.spellcheck.AndroidSpellCheckerService"
 internal const val SPELL_CHECKER_LABEL_RESOURCE = "gboard_patches_spell_checker_label"

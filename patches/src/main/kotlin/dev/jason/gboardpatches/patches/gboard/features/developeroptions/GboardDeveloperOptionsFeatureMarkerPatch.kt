@@ -280,6 +280,7 @@ private val ALL_LOCALIZED_STRINGS = listOf(
 
 private val SUPPORTED_GBOARD_PACKAGES = listOf(
     "com.google.android.inputmethod.latin",
+    "dev.drnx64.com.google.android.inputmethod.latin",
     "gboardsamsung.com.google.android.inputmethod.latin",
     "com.google.android.inputmethod.latin.jason.dev",
     "dev.jason.com.google.android.inputmethod.latin"

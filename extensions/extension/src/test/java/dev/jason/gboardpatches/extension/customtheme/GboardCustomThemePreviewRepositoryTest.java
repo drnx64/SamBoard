@@ -45,7 +45,7 @@ public final class GboardCustomThemePreviewRepositoryTest {
     public void releaseCoordinatesArePinnedToPublicRepository() {
         Assert.assertEquals("v1", GboardCustomThemePreviewRepository.VERSION);
         Assert.assertEquals(
-                "https://github.com/vortexnode/GboardSamsung/releases/download/"
+                "https://github.com/drnx64/SamBoard/releases/download/"
                         + "custom-theme-previews-v1/custom-theme-previews-v1.zip",
                 GboardCustomThemePreviewRepository.URL);
         Assert.assertEquals(

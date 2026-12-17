@@ -33,6 +33,7 @@ public final class GboardSmartSuggestionsRuntime {
     private static WeakReference<GboardSmartSuggestionsOverlay.Handle> activeOverlay =
             new WeakReference<>(null);
     private static List<GboardSmartSuggestionChip> renderedChips = Collections.emptyList();
+    private static String lastAppliedInsertText;
     private static boolean enabledForInputView;
     private static boolean sensitiveField;
 
@@ -49,6 +50,7 @@ public final class GboardSmartSuggestionsRuntime {
             activeInputView.clear();
             enabledForInputView = enabled;
             sensitiveField = enabled && isSensitiveField(service);
+            lastAppliedInsertText = null;
         }
         hideOverlay();
     }
@@ -77,6 +79,7 @@ public final class GboardSmartSuggestionsRuntime {
             activeInputView.clear();
             enabledForInputView = false;
             sensitiveField = false;
+            lastAppliedInsertText = null;
         }
     }
 
@@ -93,6 +96,12 @@ public final class GboardSmartSuggestionsRuntime {
             InputConnection connection = service.getCurrentInputConnection();
             GboardSmartSuggestionsInput input = readInput(service, connection);
             if (input == null) {
+                hideOverlayNow();
+                return;
+            }
+            // Detection stays quiet until the user edits the text we just inserted.
+            if (lastAppliedInsertText != null
+                    && input.getTextBeforeCursor().endsWith(lastAppliedInsertText)) {
                 hideOverlayNow();
                 return;
             }
@@ -207,6 +216,7 @@ public final class GboardSmartSuggestionsRuntime {
             } finally {
                 connection.endBatchEdit();
             }
+            lastAppliedInsertText = fresh.getInsertText();
             hideOverlayNow();
         } catch (Throwable ignored) {
             hideOverlayNow();

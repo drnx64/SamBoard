@@ -18,6 +18,8 @@ import dev.jason.gboardpatches.patches.gboard.features.backuprestore.gboardBacku
 import dev.jason.gboardpatches.patches.gboard.features.backuprestore.gboardBackupRestoreManifestPatch
 import dev.jason.gboardpatches.patches.gboard.features.calculator.gboardCalculatorFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.calculator.gboardCalculatorLifecyclePatch
+import dev.jason.gboardpatches.patches.gboard.features.smartsuggestions.gboardSmartSuggestionsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.smartsuggestions.gboardSmartSuggestionsLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.about.gboardAboutPageResourcePatch
 import dev.jason.gboardpatches.patches.gboard.features.addsymbols.gboardCustomSymbolsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardFeatureMarkerPatch
@@ -217,6 +219,23 @@ val gboardSimpleCalculatorPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardCalculatorFeatureMarkerPatch,
         gboardCalculatorLifecyclePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardSmartSuggestionsPatch = gboardPublicResourcePatch(
+    featureId = "smart_suggestions",
+    name = "Smart Suggestions",
+    description = "Show Smart Suggestions chips above the suggestion strip: date and time, " +
+        "unit conversion, phone, email, and URL tidy-up, plus snippets with variables.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardSmartSuggestionsFeatureMarkerPatch,
+        gboardSmartSuggestionsLifecyclePatch,
     )
 }
 
@@ -816,6 +835,7 @@ object GboardPublishedPatchCatalog {
         gboardFloatingWebSearchPatch,
         gboardEditingAccessPointsPatch,
         gboardSimpleCalculatorPatch,
+        gboardSmartSuggestionsPatch,
         gboardSwipeDismissPatch,
         gboardSamsungSpacebarGesturesPatch,
         gboardToolbarRoundChipsPatch,

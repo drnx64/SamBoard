@@ -41,7 +41,7 @@ class GboardPortProductCatalogContractTest {
     @Test
     fun catalogIsDeterministicAndDeclaresSelectedOnlyZeroSelectionComposition() {
         assertEquals("gboard-port-product-catalog.v1", catalog["format"].asString)
-        assertEquals("1.22.0", catalog["catalog_version"].asString)
+        assertEquals("1.23.0", catalog["catalog_version"].asString)
         val composition = catalog.getAsJsonObject("composition")
         assertEquals(
             setOf("selected_only_call_chain", "runtime_feature_mask"),
@@ -609,6 +609,7 @@ class GboardPortProductCatalogContractTest {
             "whatsapp_enter_key" to "version-neutral-extension",
             "settings_homepage_override" to "version-sensitive",
             "simple_calculator" to "version-sensitive",
+            "smart_suggestions" to "version-sensitive",
             "swipe_down_to_dismiss_keyboard" to "version-sensitive",
             "use_bluetooth_microphone" to "version-sensitive",
         )

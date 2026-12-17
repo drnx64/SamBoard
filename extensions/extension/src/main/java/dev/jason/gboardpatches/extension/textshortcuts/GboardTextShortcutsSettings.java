@@ -11,6 +11,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -51,6 +52,9 @@ public final class GboardTextShortcutsSettings {
             "[+*}]\\s*\\)\\s*(?:[+*]|\\{\\s*\\d+\\s*,\\s*(?:\\d+\\s*)?\\})");
     private static final Pattern PATTERN_DOUBLE_QUANTIFIER =
             Pattern.compile("[+*?}]\\s*[+*]");
+    private static final Pattern PATTERN_DYNAMIC_TOKEN =
+            Pattern.compile("\\{(rand|dup):([^{}]*)\\}");
+    private static final int MAX_DYNAMIC_TOKEN_REPEAT = 64;
 
     private static volatile Snapshot cachedSnapshot;
     private static volatile String cachedEntriesJson;
@@ -149,7 +153,79 @@ public final class GboardTextShortcutsSettings {
                     out.append(c);
                 }
             }
-            return out.toString();
+            // Tokens resolve after group substitution so $1 can feed them.
+            return expandDynamicTokens(out.toString());
+        }
+    }
+
+    /** {@code {rand:char,min,max}} repeats char, {@code {dup:min,max}} repeats the trailing char. */
+    private static String expandDynamicTokens(String text) {
+        if (text == null || text.indexOf('{') < 0) {
+            return text;
+        }
+        Matcher matcher = PATTERN_DYNAMIC_TOKEN.matcher(text);
+        if (!matcher.find()) {
+            return text;
+        }
+        StringBuilder out = new StringBuilder(text.length());
+        int last = 0;
+        do {
+            out.append(text, last, matcher.start());
+            out.append(resolveDynamicToken(matcher.group(1), matcher.group(2), out));
+            last = matcher.end();
+        } while (matcher.find());
+        out.append(text, last, text.length());
+        return out.toString();
+    }
+
+    /** Out-of-range or malformed tokens are left as written so the typo stays visible. */
+    private static String resolveDynamicToken(String kind, String args, StringBuilder prefix) {
+        String token = "{" + kind + ":" + args + "}";
+        String[] parts = args.split(",", -1);
+        if ("rand".equals(kind)) {
+            if (parts.length != 3 || parts[0].isEmpty()) {
+                return token;
+            }
+            int min = parseTokenBound(parts[1]);
+            int max = parseTokenBound(parts[2]);
+            if (min < 0 || max < min || max > MAX_DYNAMIC_TOKEN_REPEAT) {
+                return token;
+            }
+            int count = ThreadLocalRandom.current().nextInt(min, max + 1);
+            StringBuilder repeats = new StringBuilder(parts[0].length() * count);
+            for (int i = 0; i < count; i++) {
+                repeats.append(parts[0]);
+            }
+            return repeats.toString();
+        }
+        if (!"dup".equals(kind) || parts.length != 2 || prefix.length() == 0) {
+            return token;
+        }
+        int min = parseTokenBound(parts[0]);
+        int max = parseTokenBound(parts[1]);
+        if (min < 0 || max < min || max > MAX_DYNAMIC_TOKEN_REPEAT) {
+            return token;
+        }
+        char trailing = prefix.charAt(prefix.length() - 1);
+        int present = 0;
+        for (int i = prefix.length() - 1; i >= 0 && prefix.charAt(i) == trailing; i--) {
+            present++;
+        }
+        int wanted = Math.max(min, present);
+        int total = wanted <= max
+                ? ThreadLocalRandom.current().nextInt(wanted, max + 1) : present;
+        StringBuilder repeats = new StringBuilder(total - present);
+        for (int i = present; i < total; i++) {
+            repeats.append(trailing);
+        }
+        return repeats.toString();
+    }
+
+    private static int parseTokenBound(String raw) {
+        try {
+            return Integer.parseInt(raw.trim());
+        } catch (NumberFormatException ignored) {
+            return -1;
         }
     }
 

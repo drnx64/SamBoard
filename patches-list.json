@@ -99,7 +99,7 @@
     },
     {
       "name": "Custom App Icon",
-      "description": "Replace Gboard's launcher icon with the SamBoard Light/Dark adaptive icon.",
+      "description": "Replace Gboard's launcher icon with the SamBoard Light/Dark adaptive icon (automatically switches via Android night-mode resources).",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {

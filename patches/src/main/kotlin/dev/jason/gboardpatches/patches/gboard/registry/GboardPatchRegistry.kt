@@ -275,7 +275,9 @@ val gboardSamsungSpacebarGesturesPatch = gboardPublicResourcePatch(
 val gboardCustomAppIconPatch = gboardPublicResourcePatch(
     featureId = "custom_app_icon",
     name = "Custom App Icon",
-    description = "Replace Gboard's launcher icon with the SamBoard Light/Dark adaptive icon.",
+    description =
+        "Replace Gboard's launcher icon with the SamBoard Light/Dark adaptive icon " +
+            "(automatically switches via Android night-mode resources).",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)

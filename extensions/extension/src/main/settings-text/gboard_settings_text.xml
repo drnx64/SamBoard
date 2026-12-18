@@ -21118,4 +21118,290 @@ Tercihler &gt; Tuş basımında titreşim gücü.</translation>
         <translation locale="nl">Maakt een getypt telefoonnummer uniform, zet een e-mail in kleine letters of verwijdert trackingparameters uit een link.</translation>
         <translation locale="sw">Huratibu namba ya simu uliyoandika, hupunguza herufi ndogo barua pepe, au huondoa vigezo vya ufuatiliaji kwenye kiungo.</translation>
     </string>
+    <string name="gboard_patches_smart_suggestions_snippets_section">
+        <translation locale="en">Snippets</translation>
+        <translation locale="ru">Сниппеты</translation>
+        <translation locale="uk">Сніпети</translation>
+        <translation locale="es">Fragmentos</translation>
+        <translation locale="pt">Trechos</translation>
+        <translation locale="de">Snippets</translation>
+        <translation locale="fr">Extraits</translation>
+        <translation locale="it">Snippet</translation>
+        <translation locale="pl">Fragmenty</translation>
+        <translation locale="tr">Parçacıklar</translation>
+        <translation locale="ar">المقاطع النصية</translation>
+        <translation locale="fa">قطعه‌های متنی</translation>
+        <translation locale="hi">स्निपेट</translation>
+        <translation locale="zh">快速片段</translation>
+        <translation locale="ja">スニペット</translation>
+        <translation locale="ko">스니펫</translation>
+        <translation locale="id">Cuplikan</translation>
+        <translation locale="vi">Đoạn văn mẫu</translation>
+        <translation locale="nl">Snippets</translation>
+        <translation locale="sw">Vipande</translation>
+    </string>
+    <string name="gboard_patches_smart_suggestions_snippet_add">
+        <translation locale="en">Add snippet</translation>
+        <translation locale="ru">Добавить сниппет</translation>
+        <translation locale="uk">Додати сніпет</translation>
+        <translation locale="es">Añadir fragmento</translation>
+        <translation locale="pt">Adicionar trecho</translation>
+        <translation locale="de">Snippet hinzufügen</translation>
+        <translation locale="fr">Ajouter un extrait</translation>
+        <translation locale="it">Aggiungi snippet</translation>
+        <translation locale="pl">Dodaj fragment</translation>
+        <translation locale="tr">Parçacık ekle</translation>
+        <translation locale="ar">إضافة مقطع</translation>
+        <translation locale="fa">افزودن قطعه</translation>
+        <translation locale="hi">स्निपेट जोड़ें</translation>
+        <translation locale="zh">添加片段</translation>
+        <translation locale="ja">スニペットを追加</translation>
+        <translation locale="ko">스니펫 추가</translation>
+        <translation locale="id">Tambah cuplikan</translation>
+        <translation locale="vi">Thêm đoạn mẫu</translation>
+        <translation locale="nl">Snippet toevoegen</translation>
+        <translation locale="sw">Ongeza kipande</translation>
+    </string>
+    <string name="gboard_patches_smart_suggestions_snippet_empty">
+        <translation locale="en">No snippets yet. Add a trigger word and a body, then type the trigger to insert it.</translation>
+        <translation locale="ru">Сниппетов пока нет. Добавьте слово-триггер и текст, затем введите триггер, чтобы вставить его.</translation>
+        <translation locale="uk">Сніпетів поки немає. Додайте слово-тригер і текст, потім введіть тригер, щоб вставити його.</translation>
+        <translation locale="es">Aún no hay fragmentos. Añade una palabra desencadenante y un cuerpo, luego escribe el disparador para insertarlo.</translation>
+        <translation locale="pt">Ainda não há trechos. Adicione uma palavra gatilho e um corpo, depois digite o gatilho para inseri-lo.</translation>
+        <translation locale="de">Noch keine Snippets. Füge ein Auslöserwort und einen Text hinzu und tippe den Auslöser, um ihn einzufügen.</translation>
+        <translation locale="fr">Aucun extrait pour le moment. Ajoutez un mot déclencheur et un contenu, puis tapez le déclencheur pour l'insérer.</translation>
+        <translation locale="it">Nessuno snippet. Aggiungi una parola di attivazione e un corpo, poi scrivi il trigger per inserirlo.</translation>
+        <translation locale="pl">Brak fragmentów. Dodaj słowo wyzwalające i treść, a następnie wpisz wyzwalacz, aby go wstawić.</translation>
+        <translation locale="tr">Henüz parçacık yok. Bir tetikleyici kelime ve gövde ekleyin, ardından eklemek için tetikleyiciyi yazın.</translation>
+        <translation locale="ar">لا توجد مقاطع بعد. أضف كلمة مُطلِقة ونصًا، ثم اكتب المُطلِق لإدراجه.</translation>
+        <translation locale="fa">هنوز قطعه‌ای وجود ندارد. یک کلمهٔ محرک و متن اضافه کنید، سپس محرک را تایپ کنید تا درج شود.</translation>
+        <translation locale="hi">अभी कोई स्निपेट नहीं है। एक ट्रिगर शब्द और बॉडी जोड़ें, फिर उसे डालने के लिए ट्रिगर टाइप करें।</translation>
+        <translation locale="zh">还没有片段。添加触发词和内容，然后输入触发词即可插入。</translation>
+        <translation locale="ja">スニペットはまだありません。トリガー単語と本文を追加し、トリガーを入力すると挿入されます。</translation>
+        <translation locale="ko">아직 스니펫이 없습니다. 트리거 단어와 본문을 추가한 뒤 트리거를 입력하면 삽입됩니다.</translation>
+        <translation locale="id">Belum ada cuplikan. Tambahkan kata pemicu dan isi, lalu ketik pemicu untuk menyisipkannya.</translation>
+        <translation locale="vi">Chưa có đoạn mẫu nào. Thêm từ kích hoạt và nội dung, rồi gõ từ kích hoạt để chèn.</translation>
+        <translation locale="nl">Nog geen snippets. Voeg een triggerwoord en een body toe en typ de trigger om deze in te voegen.</translation>
+        <translation locale="sw">Hakuna vipande bado. Ongeza neno linalozima na mwili, kisha andika linalozima ili kuingiza.</translation>
+    </string>
+    <string name="gboard_patches_smart_suggestions_snippet_edit">
+        <translation locale="en">Edit snippet</translation>
+        <translation locale="ru">Изменить сниппет</translation>
+        <translation locale="uk">Редагувати сніпет</translation>
+        <translation locale="es">Editar fragmento</translation>
+        <translation locale="pt">Editar trecho</translation>
+        <translation locale="de">Snippet bearbeiten</translation>
+        <translation locale="fr">Modifier l'extrait</translation>
+        <translation locale="it">Modifica snippet</translation>
+        <translation locale="pl">Edytuj fragment</translation>
+        <translation locale="tr">Parçacığı düzenle</translation>
+        <translation locale="ar">تحرير المقطع</translation>
+        <translation locale="fa">ویرایش قطعه</translation>
+        <translation locale="hi">स्निपेट संपादित करें</translation>
+        <translation locale="zh">编辑片段</translation>
+        <translation locale="ja">スニペットを編集</translation>
+        <translation locale="ko">스니펫 편집</translation>
+        <translation locale="id">Edit cuplikan</translation>
+        <translation locale="vi">Chỉnh sửa đoạn mẫu</translation>
+        <translation locale="nl">Snippet bewerken</translation>
+        <translation locale="sw">Hariri kipande</translation>
+    </string>
+    <string name="gboard_patches_smart_suggestions_snippet_trigger">
+        <translation locale="en">Trigger</translation>
+        <translation locale="ru">Триггер</translation>
+        <translation locale="uk">Тригер</translation>
+        <translation locale="es">Disparador</translation>
+        <translation locale="pt">Gatilho</translation>
+        <translation locale="de">Auslöser</translation>
+        <translation locale="fr">Déclencheur</translation>
+        <translation locale="it">Trigger</translation>
+        <translation locale="pl">Wyzwalacz</translation>
+        <translation locale="tr">Tetikleyici</translation>
+        <translation locale="ar">المُطلِق</translation>
+        <translation locale="fa">محرک</translation>
+        <translation locale="hi">ट्रिगर</translation>
+        <translation locale="zh">触发词</translation>
+        <translation locale="ja">トリガー</translation>
+        <translation locale="ko">트리거</translation>
+        <translation locale="id">Pemicu</translation>
+        <translation locale="vi">Từ kích hoạt</translation>
+        <translation locale="nl">Trigger</translation>
+        <translation locale="sw">Kinzima</translation>
+    </string>
+    <string name="gboard_patches_smart_suggestions_snippet_trigger_hint">
+        <translation locale="en">Word typed to expand the snippet, without spaces</translation>
+        <translation locale="ru">Слово, которое вводится для подстановки сниппета, без пробелов</translation>
+        <translation locale="uk">Слово, яке вводиться для підстановки сніпета, без пробілів</translation>
+        <translation locale="es">Palabra que se escribe para expandir el fragmento, sin espacios</translation>
+        <translation locale="pt">Palavra digitada para expandir o trecho, sem espaços</translation>
+        <translation locale="de">Wort, das zum Erweitern des Snippets getippt wird, ohne Leerzeichen</translation>
+        <translation locale="fr">Mot tapé pour développer l'extrait, sans espaces</translation>
+        <translation locale="it">Parola digitata per espandere lo snippet, senza spazi</translation>
+        <translation locale="pl">Słowo wpisywane, aby rozwinąć fragment, bez spacji</translation>
+        <translation locale="tr">Parçacığı açmak için yazılan kelime, boşluksuz</translation>
+        <translation locale="ar">كلمة تكتب لتوسيع المقطع، بدون مسافات</translation>
+        <translation locale="fa">کلمه‌ای که برای گسترش قطعه تایپ می‌شود، بدون فاصله</translation>
+        <translation locale="hi">स्निपेट खोलने के लिए टाइप किया जाने वाला शब्द, बिना रिक्त स्थान के</translation>
+        <translation locale="zh">输入该词以展开片段，不含空格</translation>
+        <translation locale="ja">スニペットを展開するために入力する単語（スペースなし）</translation>
+        <translation locale="ko">스니펫을 펼치기 위해 입력하는 단어, 공백 없음</translation>
+        <translation locale="id">Kata yang diketik untuk membuka cuplikan, tanpa spasi</translation>
+        <translation locale="vi">Từ gõ để mở đoạn mẫu, không dấu cách</translation>
+        <translation locale="nl">Woord dat je typt om de snippet uit te breiden, zonder spaties</translation>
+        <translation locale="sw">Neno linaloandika ili kupanua kipande, bila nafasi</translation>
+    </string>
+    <string name="gboard_patches_smart_suggestions_snippet_body">
+        <translation locale="en">Body</translation>
+        <translation locale="ru">Текст</translation>
+        <translation locale="uk">Текст</translation>
+        <translation locale="es">Cuerpo</translation>
+        <translation locale="pt">Corpo</translation>
+        <translation locale="de">Text</translation>
+        <translation locale="fr">Contenu</translation>
+        <translation locale="it">Corpo</translation>
+        <translation locale="pl">Treść</translation>
+        <translation locale="tr">Gövde</translation>
+        <translation locale="ar">النص</translation>
+        <translation locale="fa">متن</translation>
+        <translation locale="hi">बॉडी</translation>
+        <translation locale="zh">内容</translation>
+        <translation locale="ja">本文</translation>
+        <translation locale="ko">본문</translation>
+        <translation locale="id">Isi</translation>
+        <translation locale="vi">Nội dung</translation>
+        <translation locale="nl">Body</translation>
+        <translation locale="sw">Mwili</translation>
+    </string>
+    <string name="gboard_patches_smart_suggestions_snippet_body_hint">
+        <translation locale="en">Text to insert. Supports {date}, {time}, {clipboard}, {app}, {typed}, and your own {name}.</translation>
+        <translation locale="ru">Вставляемый текст. Поддерживает {date}, {time}, {clipboard}, {app}, {typed} и ваши собственные {name}.</translation>
+        <translation locale="uk">Текст для вставлення. Підтримує {date}, {time}, {clipboard}, {app}, {typed} і власні {name}.</translation>
+        <translation locale="es">Texto a insertar. Admite {date}, {time}, {clipboard}, {app}, {typed} y tus propios {name}.</translation>
+        <translation locale="pt">Texto a inserir. Suporta {date}, {time}, {clipboard}, {app}, {typed} e os seus {name}.</translation>
+        <translation locale="de">Einzufügender Text. Unterstützt {date}, {time}, {clipboard}, {app}, {typed} und eigene {name}.</translation>
+        <translation locale="fr">Texte à insérer. Prend en charge {date}, {time}, {clipboard}, {app}, {typed} et vos propres {name}.</translation>
+        <translation locale="it">Testo da inserire. Supporta {date}, {time}, {clipboard}, {app}, {typed} e i tuoi {name}.</translation>
+        <translation locale="pl">Tekst do wstawienia. Obsługuje {date}, {time}, {clipboard}, {app}, {typed} i własne {name}.</translation>
+        <translation locale="tr">Eklenecek metin. {date}, {time}, {clipboard}, {app}, {typed} ve kendi {name} değişkenlerinizi destekler.</translation>
+        <translation locale="ar">النص الذي يُدرج. يدعم {date} و{time} و{clipboard} و{app} و{typed} و{name} الخاص بك.</translation>
+        <translation locale="fa">متنی که درج می‌شود. از {date}، {time}، {clipboard}، {app}، {typed} و {name} دلخواه شما پشتیبانی می‌کند.</translation>
+        <translation locale="hi">डाला जाने वाला टेक्स्ट। {date}, {time}, {clipboard}, {app}, {typed} और आपके अपने {name} का समर्थन करता है।</translation>
+        <translation locale="zh">要插入的文本。支持 {date}、{time}、{clipboard}、{app}、{typed} 以及自定义 {name}。</translation>
+        <translation locale="ja">挿入するテキスト。{date}、{time}、{clipboard}、{app}、{typed}、独自の {name} に対応。</translation>
+        <translation locale="ko">삽입할 텍스트. {date}, {time}, {clipboard}, {app}, {typed} 및 직접 만든 {name}을 지원합니다.</translation>
+        <translation locale="id">Teks yang disisipkan. Mendukung {date}, {time}, {clipboard}, {app}, {typed}, dan {name} buatan Anda.</translation>
+        <translation locale="vi">Văn bản cần chèn. Hỗ trợ {date}, {time}, {clipboard}, {app}, {typed} và {name} của riêng bạn.</translation>
+        <translation locale="nl">In te voegen tekst. Ondersteunt {date}, {time}, {clipboard}, {app}, {typed} en je eigen {name}.</translation>
+        <translation locale="sw">Maandishi ya kuingiza. Inasaidia {date}, {time}, {clipboard}, {app}, {typed} na {name} yako mwenyewe.</translation>
+    </string>
+    <string name="gboard_patches_smart_suggestions_snippet_delete">
+        <translation locale="en">Delete</translation>
+        <translation locale="ru">Удалить</translation>
+        <translation locale="uk">Видалити</translation>
+        <translation locale="es">Eliminar</translation>
+        <translation locale="pt">Excluir</translation>
+        <translation locale="de">Löschen</translation>
+        <translation locale="fr">Supprimer</translation>
+        <translation locale="it">Elimina</translation>
+        <translation locale="pl">Usuń</translation>
+        <translation locale="tr">Sil</translation>
+        <translation locale="ar">حذف</translation>
+        <translation locale="fa">حذف</translation>
+        <translation locale="hi">हटाएँ</translation>
+        <translation locale="zh">删除</translation>
+        <translation locale="ja">削除</translation>
+        <translation locale="ko">삭제</translation>
+        <translation locale="id">Hapus</translation>
+        <translation locale="vi">Xóa</translation>
+        <translation locale="nl">Verwijderen</translation>
+        <translation locale="sw">Futa</translation>
+    </string>
+    <string name="gboard_patches_smart_suggestions_snippet_invalid">
+        <translation locale="en">Enter a trigger without spaces and a non-empty body.</translation>
+        <translation locale="ru">Введите триггер без пробелов и непустой текст.</translation>
+        <translation locale="uk">Введіть тригер без пробілів і непорожній текст.</translation>
+        <translation locale="es">Introduce un disparador sin espacios y un cuerpo no vacío.</translation>
+        <translation locale="pt">Insira um gatilho sem espaços e um corpo não vazio.</translation>
+        <translation locale="de">Gib einen Auslöser ohne Leerzeichen und einen nicht leeren Text ein.</translation>
+        <translation locale="fr">Saisissez un déclencheur sans espaces et un contenu non vide.</translation>
+        <translation locale="it">Inserisci un trigger senza spazi e un corpo non vuoto.</translation>
+        <translation locale="pl">Wpisz wyzwalacz bez spacji i niepustą treść.</translation>
+        <translation locale="tr">Boşluksuz bir tetikleyici ve boş olmayan bir gövde girin.</translation>
+        <translation locale="ar">أدخل مُطلِقًا بدون مسافات ونصًا غير فارغ.</translation>
+        <translation locale="fa">محرکی بدون فاصله و متنی غیرخالی وارد کنید.</translation>
+        <translation locale="hi">बिना रिक्त स्थान के ट्रिगर और खाली न बॉडी डालें।</translation>
+        <translation locale="zh">请输入不含空格的触发词和非空内容。</translation>
+        <translation locale="ja">スペースなしのトリガーと空でない本文を入力してください。</translation>
+        <translation locale="ko">공백 없는 트리거와 비어 있지 않은 본문을 입력하세요.</translation>
+        <translation locale="id">Masukkan pemicu tanpa spasi dan isi yang tidak kosong.</translation>
+        <translation locale="vi">Nhập từ kích hoạt không có dấu cách và nội dung không trống.</translation>
+        <translation locale="nl">Voer een trigger zonder spaties en een niet-lege body in.</translation>
+        <translation locale="sw">Andika kinzima bila nafasi na mwili usio tupu.</translation>
+    </string>
+    <string name="gboard_patches_smart_suggestions_snippet_variables">
+        <translation locale="en">Custom variables</translation>
+        <translation locale="ru">Пользовательские переменные</translation>
+        <translation locale="uk">Власні змінні</translation>
+        <translation locale="es">Variables personalizadas</translation>
+        <translation locale="pt">Variáveis personalizadas</translation>
+        <translation locale="de">Eigene Variablen</translation>
+        <translation locale="fr">Variables personnalisées</translation>
+        <translation locale="it">Variabili personalizzate</translation>
+        <translation locale="pl">Zmienne własne</translation>
+        <translation locale="tr">Özel değişkenler</translation>
+        <translation locale="ar">متغيرات مخصصة</translation>
+        <translation locale="fa">متغیرهای سفارشی</translation>
+        <translation locale="hi">कस्टम वेरिएबल</translation>
+        <translation locale="zh">自定义变量</translation>
+        <translation locale="ja">カスタム変数</translation>
+        <translation locale="ko">사용자 지정 변수</translation>
+        <translation locale="id">Variabel kustom</translation>
+        <translation locale="vi">Biến tùy chỉnh</translation>
+        <translation locale="nl">Aangepaste variabelen</translation>
+        <translation locale="sw">Vigebo maalum</translation>
+    </string>
+    <string name="gboard_patches_smart_suggestions_snippet_variables_summary">
+        <translation locale="en">Define name=value pairs for use as {name} in snippet bodies.</translation>
+        <translation locale="ru">Задайте пары name=value для использования как {name} в текстах сниппетов.</translation>
+        <translation locale="uk">Задайте пари name=value для використання як {name} у текстах сніпетів.</translation>
+        <translation locale="es">Define pares nombre=valor para usarlos como {name} en los cuerpos de los fragmentos.</translation>
+        <translation locale="pt">Defina pares nome=valor para usar como {name} nos corpos dos trechos.</translation>
+        <translation locale="de">Definiere name=value-Paare zur Verwendung als {name} in Snippet-Texten.</translation>
+        <translation locale="fr">Définissez des paires nom=valeur à utiliser comme {name} dans le contenu des extraits.</translation>
+        <translation locale="it">Definisci coppie nome=valore da usare come {name} nei corpi degli snippet.</translation>
+        <translation locale="pl">Zdefiniuj pary nazwa=wartość do użycia jako {name} we fragmentach.</translation>
+        <translation locale="tr">Parçacık gövdelerinde {name} olarak kullanılmak üzere ad=değer çiftleri tanımlayın.</translation>
+        <translation locale="ar">حدّد أزواج اسم=قيمة لاستخدامها كـ {name} في نصوص المقاطع.</translation>
+        <translation locale="fa">زوج‌های نام=مقدار تعریف کنید تا به‌عنوان {name} در متن قطعه‌ها استفاده شوند.</translation>
+        <translation locale="hi">स्निपेट बॉडी में {name} के रूप में उपयोग के लिए नाम=मान जोड़िए।</translation>
+        <translation locale="zh">定义 name=value 对，在片段内容中作为 {name} 使用。</translation>
+        <translation locale="ja">スニペット本文で {name} として使う name=value を定義します。</translation>
+        <translation locale="ko">스니펫 본문에서 {name}으로 쓸 name=value 쌍을 정의합니다.</translation>
+        <translation locale="id">Tentangkan pasangan nama=nilai untuk dipakai sebagai {name} dalam isi cuplikan.</translation>
+        <translation locale="vi">Định nghĩa cặp tên=giá trị để dùng làm {name} trong nội dung đoạn mẫu.</translation>
+        <translation locale="nl">Definieer naam=waarde-paren voor gebruik als {name} in snippet-body's.</translation>
+        <translation locale="sw">Fafanua jozi jina=thamani za kutumika kama {name} katika miili ya vipande.</translation>
+    </string>
+    <string name="gboard_patches_smart_suggestions_snippet_variables_hint">
+        <translation locale="en">One per line: name=value</translation>
+        <translation locale="ru">По одной паре на строку: name=value</translation>
+        <translation locale="uk">По одній парі на рядок: name=value</translation>
+        <translation locale="es">Una por línea: nombre=valor</translation>
+        <translation locale="pt">Uma por linha: nome=valor</translation>
+        <translation locale="de">Eine pro Zeile: name=value</translation>
+        <translation locale="fr">Une par ligne : nom=valeur</translation>
+        <translation locale="it">Una per riga: nome=valore</translation>
+        <translation locale="pl">Jedna w wierszu: nazwa=wartość</translation>
+        <translation locale="tr">Satır başına bir tane: ad=değer</translation>
+        <translation locale="ar">واحدة في كل سطر: اسم=قيمة</translation>
+        <translation locale="fa">یکی در هر خط: نام=مقدار</translation>
+        <translation locale="hi">प्रति पंक्ति एक: नाम=मान</translation>
+        <translation locale="zh">每行一个：名称=值</translation>
+        <translation locale="ja">1行に1つ：名前=値</translation>
+        <translation locale="ko">한 줄에 하나: 이름=값</translation>
+        <translation locale="id">Satu per baris: nama=nilai</translation>
+        <translation locale="vi">Một mỗi dòng: tên=giá trị</translation>
+        <translation locale="nl">Eén per regel: naam=waarde</translation>
+        <translation locale="sw">Moja kwa kila mstari: jina=thamani</translation>
+    </string>
 </settings-text>

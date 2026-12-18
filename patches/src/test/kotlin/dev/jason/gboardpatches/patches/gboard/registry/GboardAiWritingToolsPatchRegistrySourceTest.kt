@@ -35,7 +35,7 @@ class GboardAiWritingToolsPatchRegistrySourceTest {
 
         assertTrue(source.contains("val gboardAiWritingToolsPatch = gboardPublicResourcePatch("))
         assertTrue(source.contains("name = \"AI Writing Tools\""))
-        assertTrue(source.contains("description = \"Enable AI writing tools with support for all languages\","))
+        assertTrue(source.contains("description = \"Enable AI writing tools with support for all languages.\","))
         assertTrue(source.contains("default = true"))
         assertTrue(source.contains("gboardAiWritingToolsFeatureMarkerPatch"))
         assertTrue(source.contains("gboardAiWritingToolsFlagValuePatch"))

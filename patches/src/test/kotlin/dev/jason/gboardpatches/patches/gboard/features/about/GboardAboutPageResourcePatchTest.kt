@@ -50,7 +50,7 @@ class GboardAboutPageResourcePatchTest {
             key = "gboard_about_author",
             title = "Author",
             summary = GBOARD_PATCH_AUTHOR,
-            intentUrl = null,
+            intentUrl = GBOARD_PATCH_AUTHOR_URL.ifEmpty { null },
         )
         assertAboutRow(
             element = children[5],

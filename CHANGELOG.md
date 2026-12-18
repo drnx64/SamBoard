@@ -1,3 +1,21 @@
+## [5.0.0](https://github.com/drnx64/SamBoard/compare/v4.23.2...v5.0.0) (2026-12-18)
+
+### ⚠ BREAKING CHANGES
+
+* rebrand GboardSamsung to SamBoard
+
+### ✨ New Features
+
+* add Smart Suggestions platform with detector chip overlay and settings screen ([054984a](https://github.com/drnx64/SamBoard/commit/054984abcc9c909a091191f1d863de755c3551cd))
+* rebrand GboardSamsung to SamBoard ([15b11de](https://github.com/drnx64/SamBoard/commit/15b11de3fd53bd55f1a910f97cd89c0cee0d2b4e))
+* **smartsuggestions:** add date, unit, and tidy-up detectors ([4e75bb7](https://github.com/drnx64/SamBoard/commit/4e75bb73d36d8823798d6dd0130ad26450a71042))
+* **smartsuggestions:** add snippet engine with variables, editor dialogs, and localized strings ([5b9246f](https://github.com/drnx64/SamBoard/commit/5b9246f81a5d172a4a9272d1ea303483543476c4))
+* **text-shortcuts:** expand dynamic rand and dup tokens in replacements ([2bcf2fa](https://github.com/drnx64/SamBoard/commit/2bcf2fa6103c2ce3d2d696df58e152f08760aadf))
+
+### 🐛 Bug Fixes
+
+* **smartsuggestions:** pass context through detector SPI, fix temperature spacing and utm params, use dedicated prefs file ([e6d0c28](https://github.com/drnx64/SamBoard/commit/e6d0c28e39394929e38a87dacbe366189d7c4987))
+
 ## [4.23.2](https://github.com/drnx64/SamBoard/compare/v4.23.1...v4.23.2) (2026-12-15)
 
 ### 🐛 Bug Fixes

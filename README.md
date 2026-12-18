@@ -1,10 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/logo.png">
-  <img src="docs/assets/logo.png" alt="SamBoard logo" width="92"/>
-</picture>
+<img src="docs/assets/logo_sam.png" alt="SamBoard logo" width="92"/>
 
 # SamBoard
 
@@ -25,13 +21,13 @@ Maintained by **Shinn** ([@drnx64](https://github.com/drnx64)).
   <a href="https://github.com/drnx64/SamBoard/releases/latest"><img src="https://img.shields.io/github/v/release/drnx64/SamBoard?style=flat-square&label=release&color=00ACC1" alt="Latest Release" /></a>
   <a href="https://github.com/drnx64/SamBoard/releases"><img src="https://img.shields.io/github/downloads/drnx64/SamBoard/total?style=flat-square&label=downloads&color=brightgreen" alt="Total Downloads" /></a>
   <a href="https://github.com/drnx64/SamBoard/actions/workflows/ci.yml"><img src="https://github.com/drnx64/SamBoard/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/patches-44-blue?style=flat-square" alt="44 Patches" />
+  <img src="https://img.shields.io/badge/patches-42-blue?style=flat-square" alt="42 Patches" />
   <img src="https://img.shields.io/badge/Gboard-18.8.3%20APKM-1428A0?style=flat-square" alt="Target Gboard 18.8.3 APKM" />
   <img src="https://img.shields.io/badge/languages-20-6f42c1?style=flat-square" alt="20 Languages" />
   <a href="LICENSE"><img src="https://img.shields.io/github/license/drnx64/SamBoard?style=flat-square&color=green" alt="GPL-3.0 License" /></a>
 </p>
 
-[Install](#install) · [Features](#features) · [Patch Catalog](#active-patch-catalog-44-patches) · [Preview](#preview) · [Versioning](#versioning) · [Build](#build--verification) · [Provenance](#provenance--license)
+[Install](#install) · [Features](#features) · [Patch Catalog](#active-patch-catalog-42-patches) · [Preview](#preview) · [Versioning](#versioning) · [Build](#build--verification) · [Provenance](#provenance--license)
 
 </div>
 
@@ -99,6 +95,7 @@ Built on top of the set above:
 | **Unified feature sheet** | One bottom-sheet builder (`GboardPatchesSheet`) behind every feature dialog, so dialogs, drag handles, switches, and actions match the main settings screen. |
 | **Backup & search fixes** | Restore merge preserves case-sensitive shortcut keys; the packaged settings search index is regenerated against the current feature tree. |
 | **SamBoard identity** | Renamed bundle, app display name, spell-checker label, launcher icon, and default package ID (`dev.drnx64.com.google.android.inputmethod.latin`); English-only patch descriptions and settings copy. |
+| **Smart Suggestions** | On-chip suggestions above the suggestion strip: expand relative dates and weekdays (`tomorrow`, `next Monday`, `15:30`), convert units and temperature (`5 km` → `3.11 mi`, `100 c` → `212 °F`), tidy typed contacts (strip URL tracking params, lowercase emails, compact phone numbers), plus a full snippet engine: type a trigger word to insert a saved body with `{date}`, `{time}`, `{clipboard}`, `{app}`, `{typed}`, or custom `{name}` variables — every detector has its own toggle and runs on-device only. |
 
 ---
 
@@ -253,9 +250,9 @@ Built on top of the set above:
 
 ---
 
-## Active Patch Catalog (44 patches)
+## Active Patch Catalog (42 patches)
 
-**44 patches** — the GboardSamsung feature set plus SamBoard's additions. Categories below:
+**42 patches** — the GboardSamsung feature set plus SamBoard's additions. Categories below:
 
 <details>
 <summary><b> Samsung One UI &amp; Keys Cafe Experience (10 patches)</b></summary>
@@ -307,7 +304,7 @@ Built on top of the set above:
 </details>
 
 <details>
-<summary><b> Language, AI, Suggestions &amp; Voice (7 patches)</b></summary>
+<summary><b> Language, AI, Suggestions &amp; Voice (8 patches)</b></summary>
 
 - **AI Writing Tools** — Enable AI writing tools across all languages.
 - **Advanced Voice Typing** — Enable Advanced Voice Typing with auto-punctuation and **Disable Rambler microphone beep** (silences the Rambler voice start/stop beep regardless of volume).
@@ -315,6 +312,7 @@ Built on top of the set above:
 - **Enable Inline Autofill Suggestions** — Enable inline autofill suggestions.
 - **Grammar Checker** — Enable Text correction → Grammar check.
 - **Inline Suggestions** — Enable Text correction → Smart Compose.
+- **Smart Suggestions** — Chips above the suggestion strip for date/time expansion, unit and temperature conversion, URL/email/phone tidy-up, and trigger-word snippets with variables; per-detector toggles, on-device only.
 - **`Use Bluetooth Microphone`** — Enable Voice typing → Use Bluetooth microphone.
 
 </details>

@@ -107,6 +107,30 @@ test('rejects forbidden generic phrases and duplicate bullets', () => {
   assert.ok(errors.some((e) => e.includes('Duplicate release note')));
 });
 
+test('accepts BREAKING CHANGES section repeating a feature bullet (v5.0.0)', () => {
+  const errors = validateReleaseNotesText(`## [5.0.0](https://example.invalid/compare/v4.23.0...v5.0.0) (2026-12-18)
+
+### ✨ New Features
+
+* rebrand GboardSamsung to SamBoard
+* add Smart Suggestions platform with detector chip overlay and settings screen
+
+### ⚠ BREAKING CHANGES
+
+* rebrand GboardSamsung to SamBoard`);
+
+  assert.deepEqual(errors, []);
+});
+
+test('still rejects duplicates outside the BREAKING CHANGES section', () => {
+  const errors = validateReleaseNotesText(`### ✨ New Features
+
+* rebrand GboardSamsung to SamBoard
+* rebrand GboardSamsung to SamBoard`);
+
+  assert.ok(errors.some((e) => e.includes('Duplicate release note')));
+});
+
 test('rejects empty sections without bullets', () => {
   const errors = validateReleaseNotesText(`### ✨ New Features
 

@@ -8,7 +8,12 @@ export const ALLOWED_SECTIONS = new Set([
   '🔧 Improvements',
   '🗑 Removed',
   '🚀 Updated App Support',
+  '⚠ BREAKING CHANGES',
 ]);
+
+// conventional-changelog repeats each breaking commit here and in its type
+// section, so bullets in this section are exempt from duplicate detection.
+const BREAKING_SECTION = '⚠ BREAKING CHANGES';
 
 const FORBIDDEN_GENERIC_PHRASES = [
   /^update\s+source$/i,
@@ -80,11 +85,13 @@ export function validateReleaseNotesText(description) {
         }
       }
 
-      const normalized = cleanedText.toLowerCase().replace(/\s+/g, ' ');
-      if (seenBullets.has(normalized)) {
-        errors.push(`Duplicate release note entry detected: "${cleanedText}".`);
-      } else {
-        seenBullets.add(normalized);
+      if (currentSection !== BREAKING_SECTION) {
+        const normalized = cleanedText.toLowerCase().replace(/\s+/g, ' ');
+        if (seenBullets.has(normalized)) {
+          errors.push(`Duplicate release note entry detected: "${cleanedText}".`);
+        } else {
+          seenBullets.add(normalized);
+        }
       }
     }
   }

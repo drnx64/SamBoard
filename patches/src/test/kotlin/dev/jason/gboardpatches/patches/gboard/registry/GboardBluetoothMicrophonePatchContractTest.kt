@@ -67,9 +67,13 @@ class GboardBluetoothMicrophonePatchContractTest {
             StandardCharsets.UTF_8,
         )
 
+        val voiceFeaturesHeading = "Language, AI, Suggestions"
+        assertTrue(
+            "README must keep the Language, AI, Suggestions catalog category",
+            readme.contains(voiceFeaturesHeading),
+        )
         val voiceFeaturesSection = readme
-            .substringAfter("## Active Patch Catalog (35 patches)")
-            .substringAfter("Language, AI, Suggestions")
+            .substringAfter(voiceFeaturesHeading)
             .substringBefore("</details>")
 
         assertTrue(voiceFeaturesSection.contains("`Use Bluetooth Microphone`"))
@@ -84,7 +88,6 @@ class GboardBluetoothMicrophonePatchContractTest {
 
     private companion object {
         const val BLUETOOTH_MICROPHONE_DESCRIPTION =
-            "Enable Voice typing -> Use Bluetooth microphone.\n" +
-                "Включает опцию «Голосовой ввод -> Использовать Bluetooth-микрофон»."
+            "Enable Voice typing -> Use Bluetooth microphone."
     }
 }

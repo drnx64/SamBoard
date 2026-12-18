@@ -163,6 +163,31 @@ public final class GboardV419UnitTest {
     }
 
     @Test
+    public void textShortcutsDynamicTokensExpandAfterGroupSubstitution() {
+        android.content.Context context = RuntimeEnvironment.getApplication();
+        GboardTextShortcutsSettings.prefs(context).edit().clear().commit();
+
+        java.util.List<GboardTextShortcutsSettings.Entry> entries = java.util.List.of(
+                new GboardTextShortcutsSettings.Entry("^(a+)$", "$1{rand:x,2,2}",
+                        true, true, false),
+                new GboardTextShortcutsSettings.Entry("^b$", "baby{dup:3,3}",
+                        true, true, false),
+                new GboardTextShortcutsSettings.Entry("^d$", "x{rand:a,5,1}",
+                        true, true, false));
+        Assert.assertTrue(GboardTextShortcutsSettings.saveAllEntries(context, entries));
+
+        GboardTextShortcutsSettings.Snapshot snapshot =
+                GboardTextShortcutsSettings.readSnapshot(context);
+        // $1 feeds the token: group text lands directly before {rand:...}.
+        Assert.assertEquals("aaxx", snapshot.expand("aa"));
+        // dup counts the trailing run of the preceding char: 1 present, 3 wanted.
+        Assert.assertEquals("babyyy", snapshot.expand("b"));
+        // Inverted bounds stay visible instead of silently expanding.
+        Assert.assertEquals("x{rand:a,5,1}", snapshot.expand("d"));
+        Assert.assertNull(snapshot.expand("c"));
+    }
+
+    @Test
     public void bulkEditorReportsLineNumberedProblemsAndRejectsDuplicates() {
         GboardTextShortcutsBulk.ParseResult broken = GboardTextShortcutsBulk.parse(
                 "=== a ===\n\n=== a ===\nx\n=== regex: (a+)+$ ===\ny\n");

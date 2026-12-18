@@ -92,7 +92,7 @@ class GboardSpellCheckerLabelPatchTest {
         val entry = elements(resources, "string").single {
             it.getAttribute("name") == SPELL_CHECKER_LABEL_RESOURCE
         }
-        assertEquals("\"GboardSamsung\"", entry.textContent)
+        assertEquals("\"SamBoard\"", entry.textContent)
         assertEquals("false", entry.getAttribute("translatable"))
         assertEquals("false", entry.getAttribute("formatted"))
         assertEquals(beforeLocales, locales.map(::serialize))
@@ -184,7 +184,7 @@ class GboardSpellCheckerLabelPatchTest {
 
         PublicXmlManager(publicFile).use { publicIds ->
             applyGboardPackageRename(manifest, settings)
-            applyGboardApplicationDisplayName(manifest, "GboardSamsung", resources, emptyList(), publicIds)
+            applyGboardApplicationDisplayName(manifest, "SamBoard", resources, emptyList(), publicIds)
             applyGboardSpellCheckerLabel(
                 manifestDocument = manifest,
                 spellCheckerDocuments = listOf(spellChecker),

@@ -1,7 +1,7 @@
 {
   "$schema": "gboard-port-product-catalog.schema.json",
   "format": "gboard-port-product-catalog.v1",
-  "catalog_version": "1.22.0",
+  "catalog_version": "1.23.0",
   "composition": {
     "selected_only_call_chain": true,
     "runtime_feature_mask": false
@@ -1605,6 +1605,40 @@
             "CALCULATOR_RUNTIME_ON_INPUT_VIEW_STARTED",
             "CALCULATOR_RUNTIME_ON_SELECTION_UPDATED",
             "CALCULATOR_RUNTIME_ON_INPUT_WINDOW_HIDDEN"
+          ]
+        }
+      ]
+    },
+    {
+      "feature_id": "smart_suggestions",
+      "public_patch_name": "Smart Suggestions",
+      "feature_marker": "dev.jason.gboardpatches.feature.smart_suggestions",
+      "target_family_ids": [
+        "smart_suggestions.lifecycle"
+      ],
+      "migration_scope": "version-sensitive",
+      "consumer_files": [
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/smartsuggestions/GboardSmartSuggestionsFeatureMarkerPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/smartsuggestions/GboardSmartSuggestionsLifecyclePatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/smartsuggestions/GboardSmartSuggestionsTargets.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
+      ],
+      "contributions": [
+        {
+          "contribution_id": "smart_suggestions.lifecycle",
+          "anchor_family_id": "dedicated_bytecode",
+          "phase": "dedicated",
+          "order": 1910,
+          "required_bindings": [
+            "calculator_hidden",
+            "calculator_input_start",
+            "calculator_input_view",
+            "calculator_selection"
+          ],
+          "runtime_calls": [
+            "SMART_SUGGESTIONS_RUNTIME_ON_INPUT_VIEW_STARTED",
+            "SMART_SUGGESTIONS_RUNTIME_ON_SELECTION_UPDATED",
+            "SMART_SUGGESTIONS_RUNTIME_ON_INPUT_WINDOW_HIDDEN"
           ]
         }
       ]

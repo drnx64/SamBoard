@@ -118,7 +118,9 @@ public final class GboardPatchesSettingsActivity extends Activity
             "18.8.3.1022711984-release-arm64-v8a";
     private static final String GBOARD_PACKAGE_STABLE =
             "com.google.android.inputmethod.latin";
-    private static final String GBOARD_PACKAGE_SAMSUNG_DEFAULT =
+    private static final String GBOARD_PACKAGE_SAMBOARD_DEFAULT =
+            "dev.drnx64.com.google.android.inputmethod.latin";
+    private static final String GBOARD_PACKAGE_LEGACY_GBOARDSAMSUNG =
             "gboardsamsung.com.google.android.inputmethod.latin";
     private static final String GBOARD_PACKAGE_JASON_DEV =
             "com.google.android.inputmethod.latin.jason.dev";
@@ -522,7 +524,8 @@ public final class GboardPatchesSettingsActivity extends Activity
             packageNames.add(currentPackage);
         }
         packageNames.add(GBOARD_PACKAGE_STABLE);
-        packageNames.add(GBOARD_PACKAGE_SAMSUNG_DEFAULT);
+        packageNames.add(GBOARD_PACKAGE_SAMBOARD_DEFAULT);
+        packageNames.add(GBOARD_PACKAGE_LEGACY_GBOARDSAMSUNG);
         packageNames.add(GBOARD_PACKAGE_JASON_DEV);
         packageNames.add(GBOARD_PACKAGE_REVERSED_DEV);
         return new ArrayList<String>(packageNames);
@@ -540,7 +543,8 @@ public final class GboardPatchesSettingsActivity extends Activity
             return true;
         }
         return GBOARD_PACKAGE_STABLE.equals(packageName)
-                || GBOARD_PACKAGE_SAMSUNG_DEFAULT.equals(packageName)
+                || GBOARD_PACKAGE_SAMBOARD_DEFAULT.equals(packageName)
+                || GBOARD_PACKAGE_LEGACY_GBOARDSAMSUNG.equals(packageName)
                 || GBOARD_PACKAGE_JASON_DEV.equals(packageName)
                 || GBOARD_PACKAGE_REVERSED_DEV.equals(packageName);
     }

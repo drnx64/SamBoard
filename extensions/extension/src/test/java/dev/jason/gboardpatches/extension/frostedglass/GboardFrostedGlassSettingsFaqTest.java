@@ -38,8 +38,8 @@ public class GboardFrostedGlassSettingsFaqTest {
             ((GboardPatchesSettingsContract.ActionRow) row).getAction().run();
         }
         assertEquals(Arrays.asList(
-                "https://github.com/vortexnode/GboardSamsung/issues",
-                "https://github.com/vortexnode/GboardSamsung/issues"), host.opened);
+                "https://github.com/drnx64/SamBoard/issues",
+                "https://github.com/drnx64/SamBoard/issues"), host.opened);
     }
 
     @Test public void faqStaysAvailableWhileFrostedGlassIsOff() {

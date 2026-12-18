@@ -58,7 +58,7 @@ class GboardPackageRenamePatchContractTest {
         assertSame(gboardPackageRenameResourcePatch, patch.dependencies.single())
         assertEquals("com.google.android.inputmethod.latin", GBOARD_PACKAGE_NAME)
         assertEquals(
-            "gboardsamsung.com.google.android.inputmethod.latin",
+            "dev.drnx64.com.google.android.inputmethod.latin",
             GBOARD_DEFAULT_PATCHED_PACKAGE_NAME,
         )
         assertEquals(GBOARD_DEFAULT_PATCHED_PACKAGE_NAME, GBOARD_PATCHED_PACKAGE_NAME)
@@ -151,31 +151,28 @@ class GboardPackageRenamePatchContractTest {
     private companion object {
         const val TARGET_VERSION = "18.8.3.1022711984-release-arm64-v8a"
         const val PACKAGE_RENAME_DESCRIPTION =
-            "Configure the Android package name (default gboardsamsung.com.google.android.inputmethod.latin, " +
-                "official com.google.android.inputmethod.latin, or a custom package ID) and allow a custom app name.\n" +
-                "Позволяет задать имя Android-пакета (по умолчанию gboardsamsung.com.google.android.inputmethod.latin, " +
-                "официальный com.google.android.inputmethod.latin или собственный ID пакета) и пользовательское название приложения."
+            "Configure the Android package name (default dev.drnx64.com.google.android.inputmethod.latin, " +
+                "official com.google.android.inputmethod.latin, or a custom package ID) and allow a custom app name."
         const val PACKAGE_NAME_OPTION_KEY = "package_name"
-        const val PACKAGE_NAME_OPTION_TITLE = "Package name / Имя пакета"
+        const val PACKAGE_NAME_OPTION_TITLE = "Package name"
         const val PACKAGE_NAME_OPTION_DESCRIPTION =
             "Android package ID for the patched app: keep the default side-by-side ID, " +
-                "use com.google.android.inputmethod.latin, or enter any valid custom Android package name.\n" +
-                "ID Android-пакета пропатченного приложения: оставьте значение по умолчанию для установки рядом, " +
-                "выберите com.google.android.inputmethod.latin или введите собственное корректное имя пакета."
+                "use com.google.android.inputmethod.latin, or enter any valid custom Android package name."
         val PACKAGE_NAME_PRESETS = linkedMapOf(
             GBOARD_DEFAULT_PATCHED_PACKAGE_NAME to GBOARD_DEFAULT_PATCHED_PACKAGE_NAME,
             GBOARD_PACKAGE_NAME to GBOARD_PACKAGE_NAME,
         )
         const val APP_DISPLAY_NAME_OPTION_KEY = "app_display_name"
-        const val APP_DISPLAY_NAME_OPTION_TITLE = "App name / Название приложения"
+        const val APP_DISPLAY_NAME_OPTION_TITLE = "App name"
         const val APP_DISPLAY_NAME_OPTION_DESCRIPTION = ""
-        const val APP_DISPLAY_NAME_DEFAULT = "GboardSamsung"
+        const val APP_DISPLAY_NAME_DEFAULT = "SamBoard"
         val APP_DISPLAY_NAME_PRESETS = linkedMapOf(
-            "GboardSamsung" to "GboardSamsung",
+            "SamBoard" to "SamBoard",
             "Gboard" to "Gboard",
             "Gboard Dev" to "Gboard Dev",
             "Gboard Patches" to "Gboard Patches",
             "Gboard Mod" to "Gboard Mod",
+            "GboardSamsung" to "GboardSamsung",
         )
         const val BINDINGS_PROFILE_PATH =
             "patches/src/main/resources/gboard/gboard-version-bindings.json"

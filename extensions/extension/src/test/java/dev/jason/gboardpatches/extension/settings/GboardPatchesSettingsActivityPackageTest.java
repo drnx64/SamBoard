@@ -8,6 +8,8 @@ import static org.junit.Assert.assertTrue;
 public final class GboardPatchesSettingsActivityPackageTest {
     private static final String OFFICIAL_PACKAGE = "com.google.android.inputmethod.latin";
     private static final String DEFAULT_PATCHED_PACKAGE =
+            "dev.drnx64.com.google.android.inputmethod.latin";
+    private static final String LEGACY_DEFAULT_PATCHED_PACKAGE =
             "gboardsamsung.com.google.android.inputmethod.latin";
     private static final String LEGACY_REVERSED_DEV_PACKAGE =
             "dev.jason.com.google.android.inputmethod.latin";
@@ -35,6 +37,8 @@ public final class GboardPatchesSettingsActivityPackageTest {
                 LEGACY_REVERSED_DEV_PACKAGE, CUSTOM_PACKAGE));
         assertTrue(GboardPatchesSettingsActivity.isSupportedTargetPackage(
                 LEGACY_DEV_PACKAGE, CUSTOM_PACKAGE));
+        assertTrue(GboardPatchesSettingsActivity.isSupportedTargetPackage(
+                LEGACY_DEFAULT_PATCHED_PACKAGE, CUSTOM_PACKAGE));
     }
 
     @Test

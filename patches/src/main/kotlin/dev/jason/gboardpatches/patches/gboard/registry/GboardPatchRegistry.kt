@@ -18,6 +18,8 @@ import dev.jason.gboardpatches.patches.gboard.features.backuprestore.gboardBacku
 import dev.jason.gboardpatches.patches.gboard.features.backuprestore.gboardBackupRestoreManifestPatch
 import dev.jason.gboardpatches.patches.gboard.features.calculator.gboardCalculatorFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.calculator.gboardCalculatorLifecyclePatch
+import dev.jason.gboardpatches.patches.gboard.features.smartsuggestions.gboardSmartSuggestionsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.smartsuggestions.gboardSmartSuggestionsLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.about.gboardAboutPageResourcePatch
 import dev.jason.gboardpatches.patches.gboard.features.addsymbols.gboardCustomSymbolsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardFeatureMarkerPatch
@@ -95,8 +97,7 @@ import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PACKAGE_NAME
 val gboardLanguageModelVersionsPatch = gboardPublicResourcePatch(
     featureId = "language_model_versions",
     name = "Dictionaries & Predictions",
-    description = "Choose resource versions for dictionaries, predictions, and input correction.\n" +
-        "Выбор версий ресурсов для словарей, подсказок и исправления ввода.",
+    description = "Choose resource versions for dictionaries, predictions, and input correction.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -109,8 +110,7 @@ val gboardLanguageModelVersionsPatch = gboardPublicResourcePatch(
 val gboardKeypressHapticsPatch = gboardPublicResourcePatch(
     featureId = "keypress_haptics",
     name = "Keypress Vibration Intensity Control",
-    description = "Control keypress vibration intensity instead of duration.\n" +
-        "Управление силой вибрации при нажатии клавиш вместо её длительности.",
+    description = "Control keypress vibration intensity instead of duration.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -143,8 +143,7 @@ val gboardLongPressQuickActionsPatch = gboardPublicResourcePatch(
     featureId = "long_press_editing_shortcuts",
     name = "Long-Press Editing Shortcuts",
     description = "Add Select all, Undo, Copy, Cut, Paste, and Redo long-press shortcuts " +
-        "to English QWERTY and Zhuyin.\n" +
-        "Добавляет быстрые действия по долгому нажатию (Выбрать всё, Отменить, Копировать, Вырезать, Вставить, Повторить) на английской QWERTY и Zhuyin.",
+        "to English QWERTY and Zhuyin.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -159,8 +158,7 @@ val gboardLongPressQuickActionsPatch = gboardPublicResourcePatch(
 val gboardManualIncognitoModePatch = gboardPublicResourcePatch(
     featureId = "incognito_mode_toggle",
     name = "Incognito Mode Toggle",
-    description = "Add an Incognito toggle to the Access Point toolbar and configure clipboard and voice typing availability while Incognito mode is active.\n" +
-        "Добавляет переключатель режима инкогнито на панель инструментов и позволяет настроить работу буфера обмена и голосового ввода в этом режиме.",
+    description = "Add an Incognito toggle to the Access Point toolbar and configure clipboard and voice typing availability while Incognito mode is active.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -178,8 +176,7 @@ val gboardManualIncognitoModePatch = gboardPublicResourcePatch(
 val gboardEditingAccessPointsPatch = gboardPublicResourcePatch(
     featureId = "editing_access_points",
     name = "Toolbar Editing Buttons",
-    description = "Add Select All, Copy, Cut and Paste to the menu.\n" +
-        "Добавляет кнопки «Выбрать всё», «Копировать», «Вырезать» и «Вставить» в меню панели инструментов.",
+    description = "Add Select All, Copy, Cut and Paste to the menu.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -195,8 +192,7 @@ val gboardEditingAccessPointsPatch = gboardPublicResourcePatch(
 val gboardFloatingWebSearchPatch = gboardPublicResourcePatch(
     featureId = "floating_web_search",
     name = "Floating Web Search",
-    description = "Open a floating web page directly from Gboard to quickly search for the information you need.\n" +
-        "Открывает плавающее окно веб-поиска прямо из Gboard для быстрого поиска информации.",
+    description = "Open a floating web page directly from Gboard to quickly search for the information you need.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -214,9 +210,7 @@ val gboardSimpleCalculatorPatch = gboardPublicResourcePatch(
     featureId = "simple_calculator",
     name = "Simple Calculator",
     description = "Type a scientific expression and show a readable equation plus its answer in Gboard's suggestion row. " +
-        "Supports operators, roots, powers, factorials, percentages, constants, trigonometry, logarithms, and DEG/RAD.\n" +
-        "Показывает введённое научное выражение и результат вычисления в строке подсказок Gboard. " +
-        "Поддерживаются операторы, корни, степени, факториалы, проценты, константы, тригонометрия, логарифмы и режимы DEG/RAD.",
+        "Supports operators, roots, powers, factorials, percentages, constants, trigonometry, logarithms, and DEG/RAD.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -229,11 +223,27 @@ val gboardSimpleCalculatorPatch = gboardPublicResourcePatch(
 }
 
 @Suppress("unused")
+val gboardSmartSuggestionsPatch = gboardPublicResourcePatch(
+    featureId = "smart_suggestions",
+    name = "Smart Suggestions",
+    description = "Show Smart Suggestions chips above the suggestion strip: date and time, " +
+        "unit conversion, phone, email, and URL tidy-up, plus snippets with variables.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardSmartSuggestionsFeatureMarkerPatch,
+        gboardSmartSuggestionsLifecyclePatch,
+    )
+}
+
+@Suppress("unused")
 val gboardSwipeDismissPatch = gboardPublicResourcePatch(
     featureId = "swipe_down_to_dismiss_keyboard",
     name = "Swipe Down to Dismiss Keyboard",
-    description = "Swipe down from the suggestions or toolbar to close the keyboard.\n" +
-        "Свайп вниз от строки подсказок или панели инструментов для закрытия клавиатуры.",
+    description = "Swipe down from the suggestions or toolbar to close the keyboard.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -249,8 +259,7 @@ val gboardSwipeDismissPatch = gboardPublicResourcePatch(
 val gboardSamsungSpacebarGesturesPatch = gboardPublicResourcePatch(
     featureId = "samsung_spacebar_gestures",
     name = "Samsung Spacebar Gestures",
-    description = "Enable Samsung-style spacebar gestures: swipe left/right to switch languages, long-press to move the cursor, and optionally hide the language switch key.\n" +
-        "Жесты на пробеле в стиле Samsung: свайп влево/вправо переключает язык, удержание перемещает курсор, а также доступна настройка скрытия клавиши переключения языка.",
+    description = "Enable Samsung-style spacebar gestures: swipe left/right to switch languages, long-press to move the cursor, and optionally hide the language switch key.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -266,8 +275,7 @@ val gboardSamsungSpacebarGesturesPatch = gboardPublicResourcePatch(
 val gboardCustomAppIconPatch = gboardPublicResourcePatch(
     featureId = "custom_app_icon",
     name = "Custom App Icon",
-    description = "Replace Gboard's launcher icon with the GboardSamsung Light/Dark adaptive icon.\n" +
-        "Заменяет иконку приложения на фирменную адаптивную иконку GboardSamsung (светлая и тёмная темы).",
+    description = "Replace Gboard's launcher icon with the SamBoard Light/Dark adaptive icon.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -281,8 +289,7 @@ val gboardCustomAppIconPatch = gboardPublicResourcePatch(
 val gboardToolbarRoundChipsPatch = gboardPublicResourcePatch(
     featureId = "toolbar_round_chips",
     name = "Toolbar Round Chips",
-    description = "Add adaptive circular backgrounds behind eligible icons in Gboard's top toolbar.\n" +
-        "Добавляет адаптивные круглые подложки под подходящими значками верхней панели Gboard.",
+    description = "Add adaptive circular backgrounds behind eligible icons in Gboard's top toolbar.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -299,8 +306,7 @@ val gboardToolbarRoundChipsPatch = gboardPublicResourcePatch(
 val gboardTextShortcutsPatch = gboardPublicResourcePatch(
     featureId = "text_shortcuts",
     name = "Text Shortcuts",
-    description = "Add Samsung Keyboard-style case-sensitive Text Shortcuts with top-bar suggestion pill, optional Space auto-replace, and a quick-access tile in the toolbar grid.\n" +
-        "Добавляет текстовые ярлыки в стиле клавиатуры Samsung с учётом регистра, подсказкой в верхней полосе, опцией автозамены по пробелу и плиткой быстрого доступа в сетке значков.",
+    description = "Add Samsung Keyboard-style case-sensitive Text Shortcuts with top-bar suggestion pill, optional Space auto-replace, and a quick-access tile in the toolbar grid.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -319,8 +325,7 @@ val gboardTextShortcutsPatch = gboardPublicResourcePatch(
 val gboardSmoothSuggestionsPatch = gboardPublicResourcePatch(
     featureId = "smooth_suggestions",
     name = "Smooth Suggestion Animations",
-    description = "Add 6 selectable Keys Cafe-style animations (Soft wave, Bounce, Shrink pop, Zoom pop, Wobble, Slide wave) with a live visual picker when predicted words update in Gboard's top suggestion strip.\n" +
-        "Добавляет 6 стилей анимации обновления слов в верхней строке подсказок Gboard в духе Keys Cafe (Мягкая волна, Прыжок, Сжатие, Увеличение, Покачивание, Сдвиг) с живым визуальным превью.",
+    description = "Add 6 selectable Keys Cafe-style animations (Soft wave, Bounce, Shrink pop, Zoom pop, Wobble, Slide wave) with a live visual picker when predicted words update in Gboard's top suggestion strip.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -337,8 +342,7 @@ val gboardSmoothSuggestionsPatch = gboardPublicResourcePatch(
 val gboardKeyEffectsPatch = gboardPublicResourcePatch(
     featureId = "key_press_effects",
     name = "Key Press Visual Effects",
-    description = "Inspired by Samsung Keys Cafe and faithfully recreated for Gboard as closely as possible: 2-layer visual key press effects (8 underlay effects rendered beneath the key grid and suggestion strip, plus 6 keycap color effects behind crisp letters) with independent color palettes, a visual 4-color HSV picker, and live-animated studio previews.\n" +
-        "Вдохновлено плагином Samsung Keys Cafe и перенесено на Gboard максимально точно: 2-слойные визуальные эффекты нажатия (8 эффектов подложки под сеткой клавиш и строкой подсказок + 6 эффектов цвета клавиши под буквой) с раздельными палитрами, визуальным HSV-пикером на 4 цвета и живым анимированным превью.",
+    description = "Inspired by Samsung Keys Cafe and faithfully recreated for Gboard as closely as possible: 2-layer visual key press effects (8 underlay effects rendered beneath the key grid and suggestion strip, plus 6 keycap color effects behind crisp letters) with independent color palettes, a visual 4-color HSV picker, and live-animated studio previews.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -353,8 +357,7 @@ val gboardKeyEffectsPatch = gboardPublicResourcePatch(
 val gboardCustomSoundsPatch = gboardPublicResourcePatch(
     featureId = "custom_key_sounds",
     name = "Custom Key Press Sounds",
-    description = "Inspired by Samsung Keys Cafe: standalone custom key press sound engine with .zip sound pack import (separate key, backspace, and function key roles), a dedicated volume slider, automatic muting of stock Gboard keypress sound, and full Backup & Restore support for imported sound packs.\n" +
-        "Вдохновлено Samsung Keys Cafe: отдельный движок кастомных звуков нажатия с импортом .zip-паков (раздельные звуки обычных клавиш, Backspace и функциональных клавиш), своим ползунком громкости, автоотключением штатного звука Gboard и сохранением звуков в бэкап.",
+    description = "Inspired by Samsung Keys Cafe: standalone custom key press sound engine with .zip sound pack import (separate key, backspace, and function key roles), a dedicated volume slider, automatic muting of stock Gboard keypress sound, and full Backup & Restore support for imported sound packs.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -369,8 +372,7 @@ val gboardCustomSoundsPatch = gboardPublicResourcePatch(
 val gboardTypingStatsPatch = gboardPublicResourcePatch(
     featureId = "typing_stats",
     name = "Typing Statistics & Typo Analyze",
-    description = "Inspired by Samsung Keys Cafe: local typing statistics dashboard (WPM speed, word count, accuracy %, Today/7-day toggle), visual mini-keyboard Typo Analyze heatmap (Typo vs Expected), Top-3 frequent typos, and a quick-access tile in the toolbar grid. Strictly privacy-first: never logs typed text and auto-pauses in passwords and Incognito mode.\n" +
-        "Вдохновлено Samsung Keys Cafe: локальная статистика набора (скорость WPM, счётчик слов, точность %, переключатель Сегодня/7 дней), мини-клавиатура анализа опечаток (опечатка vs нужная клавиша), топ-3 частых опечаток и плитка быстрого доступа в сетке значков. Без сохранения текста, с автопаузой в паролях и Инкогнито.",
+    description = "Inspired by Samsung Keys Cafe: local typing statistics dashboard (WPM speed, word count, accuracy %, Today/7-day toggle), visual mini-keyboard Typo Analyze heatmap (Typo vs Expected), Top-3 frequent typos, and a quick-access tile in the toolbar grid. Strictly privacy-first: never logs typed text and auto-pauses in passwords and Incognito mode.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -385,8 +387,7 @@ val gboardTypingStatsPatch = gboardPublicResourcePatch(
 val gboardAutofillToolbarButtonPatch = gboardPublicResourcePatch(
     featureId = "autofill_toolbar_button",
     name = "Autofill Toolbar Button",
-    description = "Adds a secure Autofill quick-access button to the toolbar and tools grid to manually trigger your active Android Autofill provider (Bitwarden, Google Password Manager, Samsung Pass, 1Password, KeePassDX, Proton Pass) when automatic suggestions do not appear. Includes an optional fallback to open your password manager if the active field rejects manual Autofill.\n" +
-        "Добавляет кнопку быстрого доступа к автозаполнению (Autofill) в сетку инструментов и на тулбар для ручного вызова активного менеджера паролей Android (Bitwarden, Google Менеджер паролей, Samsung Pass, 1Password, KeePassDX, Proton Pass), если подсказки не появились автоматически. Включает опциональный переход в менеджер паролей, если поле не поддерживает ручной Autofill.",
+    description = "Adds a secure Autofill quick-access button to the toolbar and tools grid to manually trigger your active Android Autofill provider (Bitwarden, Google Password Manager, Samsung Pass, 1Password, KeePassDX, Proton Pass) when automatic suggestions do not appear. Includes an optional fallback to open your password manager if the active field rejects manual Autofill.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -401,8 +402,7 @@ val gboardAutofillToolbarButtonPatch = gboardPublicResourcePatch(
 val gboardWhatsAppEnterKeyPatch = gboardPublicResourcePatch(
     featureId = "whatsapp_enter_key",
     name = "WhatsApp Enter Key",
-    description = "Show the newline Enter key instead of the Send button in WhatsApp chats without affecting Search in other apps.\n" +
-        "Показывает клавишу переноса строки (Enter) вместо кнопки отправки в чатах WhatsApp, не затрагивая поиск в других приложениях.",
+    description = "Show the newline Enter key instead of the Send button in WhatsApp chats without affecting Search in other apps.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -417,8 +417,7 @@ val gboardWhatsAppEnterKeyPatch = gboardPublicResourcePatch(
 val gboardAdvancedVoiceTypingPatch = gboardPublicResourcePatch(
     featureId = "advanced_voice_typing",
     name = "Advanced Voice Typing",
-    description = "Enable Advanced Voice Typing with automatic punctuation, and separately enable automatic punctuation for Traditional Chinese voice typing, which does not support Advanced Voice Typing.\n" +
-        "Включает расширенный голосовой ввод с автопунктуацией, а также отдельно включает автопунктуацию для традиционного китайского.",
+    description = "Enable Advanced Voice Typing with automatic punctuation, and separately enable automatic punctuation for Traditional Chinese voice typing, which does not support Advanced Voice Typing.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -433,8 +432,7 @@ val gboardAdvancedVoiceTypingPatch = gboardPublicResourcePatch(
 val gboardBluetoothMicrophonePatch = gboardPublicResourcePatch(
     featureId = "use_bluetooth_microphone",
     name = "Use Bluetooth Microphone",
-    description = "Enable Voice typing -> Use Bluetooth microphone.\n" +
-        "Включает опцию «Голосовой ввод -> Использовать Bluetooth-микрофон».",
+    description = "Enable Voice typing -> Use Bluetooth microphone.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -452,8 +450,7 @@ val gboardBluetoothMicrophonePatch = gboardPublicResourcePatch(
 val gboardSplitKeyboardPatch = gboardPublicResourcePatch(
     featureId = "enable_split_keyboard",
     name = "Enable split keyboard",
-    description = "Enable the split keyboard layout.\n" +
-        "Включает разделённую раскладку клавиатуры.",
+    description = "Enable the split keyboard layout.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -470,8 +467,7 @@ val gboardSplitKeyboardPatch = gboardPublicResourcePatch(
 val gboardRoundedKeyboardPanelPatch = gboardPublicResourcePatch(
     featureId = "rounded_keyboard_panel",
     name = "Rounded Keyboard Panel",
-    description = "Customize which corners of the keyboard panel are rounded, and set the top and bottom radii separately.\n" +
-        "Позволяет выбрать скругляемые углы панели клавиатуры и отдельно задать верхний и нижний радиусы.",
+    description = "Customize which corners of the keyboard panel are rounded, and set the top and bottom radii separately.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -486,8 +482,7 @@ val gboardRoundedKeyboardPanelPatch = gboardPublicResourcePatch(
 val gboardFrostedGlassPatch = gboardPublicResourcePatch(
     featureId = "frosted_glass",
     name = "Frosted Glass",
-    description = "Add live background blur and custom-theme opacity to the keyboard.\n" +
-        "Добавляет размытие фона в реальном времени и настройку прозрачности пользовательских тем.",
+    description = "Add live background blur and custom-theme opacity to the keyboard.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -503,8 +498,7 @@ val gboardFrostedGlassPatch = gboardPublicResourcePatch(
 val gboardAccessPointCountPatch = gboardPublicResourcePatch(
     featureId = "access_point_count",
     name = "Top Toolbar Item Count",
-    description = "Customize the Gboard top toolbar item count.\n" +
-        "Позволяет настроить количество значков на верхней панели инструментов Gboard.",
+    description = "Customize the Gboard top toolbar item count.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -520,8 +514,7 @@ val gboardAccessPointCountPatch = gboardPublicResourcePatch(
 val gboardCloseProactiveSuggestionsPatch = gboardPublicResourcePatch(
     featureId = "close_proactive_suggestions",
     name = "Close Proactive Suggestions",
-    description = "Show a dismiss button in the proactive suggestions bar.\n" +
-        "Показывает кнопку закрытия на панели проактивных подсказок.",
+    description = "Show a dismiss button in the proactive suggestions bar.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -537,8 +530,7 @@ val gboardCloseProactiveSuggestionsPatch = gboardPublicResourcePatch(
 val gboardCustomThemePatch = gboardPublicResourcePatch(
     featureId = "custom_theme",
     name = "Custom Theme",
-    description = "Import custom ZIP themes and beautiful themes from the official Rboard repository.\n" +
-        "Поддерживает импорт пользовательских ZIP-тем и тем из официального репозитория Rboard.",
+    description = "Import custom ZIP themes and beautiful themes from the official Rboard repository.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -556,8 +548,7 @@ val gboardCustomThemePatch = gboardPublicResourcePatch(
 val gboardCustomSymbolsPatch = gboardPublicResourcePatch(
     featureId = "custom_symbols",
     name = "Custom Symbols",
-    description = "Add a dedicated custom symbols tab and replace the long-press comma entry with a heart shortcut.\n" +
-        "Добавляет отдельную вкладку специальных символов и заменяет долгое нажатие запятой на быстрый переход к символам.",
+    description = "Add a dedicated custom symbols tab and replace the long-press comma entry with a heart shortcut.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -572,8 +563,7 @@ val gboardCustomSymbolsPatch = gboardPublicResourcePatch(
 val gboardDeveloperOptionsPatch = gboardPublicResourcePatch(
     featureId = "developer_options",
     name = "Developer options",
-    description = "Enable Developer options and the Flag Editor, allowing you to modify flag values.\n" +
-        "Включает параметры разработчика и редактор флагов для ручного изменения значений флагов Gboard.",
+    description = "Enable Developer options and the Flag Editor, allowing you to modify flag values.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -588,8 +578,7 @@ val gboardDeveloperOptionsPatch = gboardPublicResourcePatch(
 val gboardBackupRestorePatch = gboardPublicResourcePatch(
     featureId = "backup_restore",
     name = "Backup & Restore",
-    description = "Export or restore all Patches settings, and back up, compare, or restore the Gboard PB/XML flag store.\n" +
-        "Экспорт и восстановление всех настроек патчей, а также резервное копирование и сравнение хранилища флагов Gboard (PB/XML).",
+    description = "Export or restore all Patches settings, and back up, compare, or restore the Gboard PB/XML flag store.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -605,8 +594,7 @@ val gboardBackupRestorePatch = gboardPublicResourcePatch(
 val gboardSymbolsFooterOrderPatch = gboardPublicResourcePatch(
     featureId = "emojis_stickers_gifs_tab_order",
     name = "Emojis, stickers & GIFs Tab Order",
-    description = "Customize the bottom tab order in Gboard's Emojis, stickers & GIFs panel with drag-and-drop reordering.\n" +
-        "Позволяет менять порядок нижних вкладок панели эмодзи, стикеров и GIF перетаскиванием.",
+    description = "Customize the bottom tab order in Gboard's Emojis, stickers & GIFs panel with drag-and-drop reordering.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -622,8 +610,7 @@ val gboardSymbolsFooterOrderPatch = gboardPublicResourcePatch(
 val gboardClipboardEnhancementsPatch = gboardPublicResourcePatch(
     featureId = "clipboard_enhancements",
     name = "Clipboard Enhancements",
-    description = "Enhance clipboard retention time, item count limit, preview lines, countdown/creation time labels, order index, and column count.\n" +
-        "Расширяет буфер обмена: срок хранения, лимит записей, строки предпросмотра, таймер/время создания, нумерацию и число столбцов.",
+    description = "Enhance clipboard retention time, item count limit, preview lines, countdown/creation time labels, order index, and column count.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -644,8 +631,7 @@ val gboardClipboardEnhancementsPatch = gboardPublicResourcePatch(
 val gboardClipboardContentLimitPatch = gboardPublicResourcePatch(
     featureId = "clipboard_custom_character_limit",
     name = "Clipboard Custom Character Limit",
-    description = "Customize the maximum character count for each text clipboard item.\n" +
-        "Позволяет задать максимальное количество символов для каждой текстовой записи буфера обмена.",
+    description = "Customize the maximum character count for each text clipboard item.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -661,8 +647,7 @@ val gboardClipboardContentLimitPatch = gboardPublicResourcePatch(
 val gboardDeviceIntelligencePatch = gboardPublicResourcePatch(
     featureId = "enable_inline_autofill_suggestions",
     name = "Enable Inline Autofill Suggestions",
-    description = "Enable Inline Autofill Suggestions.\n" +
-        "Включает встроенные подсказки автозаполнения в строке предложений.",
+    description = "Enable Inline Autofill Suggestions.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -678,8 +663,7 @@ val gboardDeviceIntelligencePatch = gboardPublicResourcePatch(
 val gboardGrammarCheckerFlagPatch = gboardPublicResourcePatch(
     featureId = "grammar_checker",
     name = "Grammar Checker",
-    description = "Enable Text correction > Grammar check.\n" +
-        "Включает раздел «Исправление текста > Проверка грамматики».",
+    description = "Enable Text correction > Grammar check.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -695,8 +679,7 @@ val gboardGrammarCheckerFlagPatch = gboardPublicResourcePatch(
 val gboardInlineSuggestionsFlagPatch = gboardPublicResourcePatch(
     featureId = "inline_suggestions",
     name = "Inline Suggestions",
-    description = "Enable Text correction > Smart Compose.\n" +
-        "Включает функцию «Исправление текста > Умный ввод».",
+    description = "Enable Text correction > Smart Compose.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -712,8 +695,7 @@ val gboardInlineSuggestionsFlagPatch = gboardPublicResourcePatch(
 val gboardKeyShapeSelectionFlagPatch = gboardPublicResourcePatch(
     featureId = "key_shape_selection",
     name = "Key Shape Selection",
-    description = "Enable Key shape in Theme details.\n" +
-        "Включает выбор формы клавиш (включая скруглённые) в параметрах темы.",
+    description = "Enable Key shape in Theme details.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -729,8 +711,7 @@ val gboardKeyShapeSelectionFlagPatch = gboardPublicResourcePatch(
 val gboardAiWritingToolsPatch = gboardPublicResourcePatch(
     featureId = "ai_writing_tools",
     name = "AI Writing Tools",
-    description = "Enable AI writing tools with support for all languages.\n" +
-        "Включает ИИ-инструменты для работы с текстом с поддержкой всех языков.",
+    description = "Enable AI writing tools with support for all languages.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -746,8 +727,7 @@ val gboardAiWritingToolsPatch = gboardPublicResourcePatch(
 val gboardSettingsHomepagePatch = gboardPublicResourcePatch(
     featureId = "settings_homepage_override",
     name = "Settings Homepage Override",
-    description = "Allow switching between the new and legacy Gboard settings pages.\n" +
-        "Позволяет переключаться между новой и классической главной страницей настроек Gboard.",
+    description = "Allow switching between the new and legacy Gboard settings pages.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -763,10 +743,8 @@ val gboardSettingsHomepagePatch = gboardPublicResourcePatch(
 val gboardPackageRenamePatch = gboardPublicResourcePatch(
     featureId = "package_rename",
     name = "Package Rename",
-    description = "Configure the Android package name (default gboardsamsung.com.google.android.inputmethod.latin, " +
-        "official com.google.android.inputmethod.latin, or a custom package ID) and allow a custom app name.\n" +
-        "Позволяет задать имя Android-пакета (по умолчанию gboardsamsung.com.google.android.inputmethod.latin, " +
-        "официальный com.google.android.inputmethod.latin или собственный ID пакета) и пользовательское название приложения.",
+    description = "Configure the Android package name (default dev.drnx64.com.google.android.inputmethod.latin, " +
+        "official com.google.android.inputmethod.latin, or a custom package ID) and allow a custom app name.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -778,11 +756,9 @@ val gboardPackageRenamePatch = gboardPublicResourcePatch(
             GBOARD_DEFAULT_PATCHED_PACKAGE_NAME to GBOARD_DEFAULT_PATCHED_PACKAGE_NAME,
             GBOARD_PACKAGE_NAME to GBOARD_PACKAGE_NAME,
         ),
-        title = "Package name / Имя пакета",
+        title = "Package name",
         description = "Android package ID for the patched app: keep the default side-by-side ID, " +
-            "use com.google.android.inputmethod.latin, or enter any valid custom Android package name.\n" +
-            "ID Android-пакета пропатченного приложения: оставьте значение по умолчанию для установки рядом, " +
-            "выберите com.google.android.inputmethod.latin или введите собственное корректное имя пакета.",
+            "use com.google.android.inputmethod.latin, or enter any valid custom Android package name.",
         required = true,
     ) { value ->
         isValidGboardTargetPackageName(value)
@@ -790,15 +766,16 @@ val gboardPackageRenamePatch = gboardPublicResourcePatch(
 
     val appDisplayName = stringOption(
         key = "app_display_name",
-        default = "GboardSamsung",
+        default = "SamBoard",
         values = linkedMapOf(
-            "GboardSamsung" to "GboardSamsung",
+            "SamBoard" to "SamBoard",
             "Gboard" to "Gboard",
             "Gboard Dev" to "Gboard Dev",
             "Gboard Patches" to "Gboard Patches",
             "Gboard Mod" to "Gboard Mod",
+            "GboardSamsung" to "GboardSamsung",
         ),
-        title = "App name / Название приложения",
+        title = "App name",
         description = "",
         required = true,
     ) { value ->
@@ -827,9 +804,7 @@ val gboardDisablePlayStoreUpdatesPatch = gboardPublicResourcePatch(
     featureId = "disable_play_store_updates",
     name = "Disable Play Store updates",
     description = "Disables Google Play Store updates by setting the version code to the maximum allowed (2147483647). " +
-        "Useful when keeping the official com.google.android.inputmethod.latin package name; does not work with root mounting.\n" +
-        "Отключает обновления из Google Play Store, устанавливая максимально допустимый код версии (2147483647). " +
-        "Полезно при использовании официального имени пакета com.google.android.inputmethod.latin; не работает при корневом монтировании.",
+        "Useful when keeping the official com.google.android.inputmethod.latin package name; does not work with root mounting.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -843,8 +818,7 @@ val gboardDisablePlayStoreUpdatesPatch = gboardPublicResourcePatch(
 val gboardSignatureBypassPatch = gboardPublicResourcePatch(
     featureId = "add_gboard_signature_bypass",
     name = "Add Gboard Signature Bypass",
-    description = "Bypass Gboard signature whitelist checks and force them to pass.\n" +
-        "Обходит проверки белого списка подписей Gboard и принудительно пропускает их.",
+    description = "Bypass Gboard signature whitelist checks and force them to pass.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -861,6 +835,7 @@ object GboardPublishedPatchCatalog {
         gboardFloatingWebSearchPatch,
         gboardEditingAccessPointsPatch,
         gboardSimpleCalculatorPatch,
+        gboardSmartSuggestionsPatch,
         gboardSwipeDismissPatch,
         gboardSamsungSpacebarGesturesPatch,
         gboardToolbarRoundChipsPatch,

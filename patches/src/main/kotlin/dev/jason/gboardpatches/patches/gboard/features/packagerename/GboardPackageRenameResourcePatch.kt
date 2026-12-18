@@ -444,11 +444,16 @@ internal fun applyGboardPackageRename(
 private fun buildDoublePrefixMarkers(targetPackage: String): List<String> = buildList {
     add(DEFAULT_DOUBLE_PREFIX)
     add(LEGACY_DOUBLE_PREFIX)
+    add(GBOARDSAMSUNG_DOUBLE_PREFIX)
     if (targetPackage != GBOARD_PACKAGE_NAME) {
         if (targetPackage.endsWith(".$GBOARD_PACKAGE_NAME")) {
             val prefix = targetPackage.removeSuffix(GBOARD_PACKAGE_NAME)
             val repeated = prefix + prefix + GBOARD_PACKAGE_NAME
-            if (repeated != DEFAULT_DOUBLE_PREFIX && repeated != LEGACY_DOUBLE_PREFIX) {
+            if (
+                repeated != DEFAULT_DOUBLE_PREFIX &&
+                repeated != LEGACY_DOUBLE_PREFIX &&
+                repeated != GBOARDSAMSUNG_DOUBLE_PREFIX
+            ) {
                 add(repeated)
             }
         }
@@ -609,8 +614,10 @@ private data class SettingsIdentity(
 )
 
 private const val DEFAULT_DOUBLE_PREFIX =
-    "gboardsamsung.gboardsamsung.com.google.android.inputmethod.latin"
+    "dev.drnx64.dev.drnx64.com.google.android.inputmethod.latin"
 private const val LEGACY_DOUBLE_PREFIX =
     "dev.jason.dev.jason.com.google.android.inputmethod.latin"
+private const val GBOARDSAMSUNG_DOUBLE_PREFIX =
+    "gboardsamsung.gboardsamsung.com.google.android.inputmethod.latin"
 
 private const val REQUIRED_SPLITS_METADATA = "com.android.vending.splits.required"

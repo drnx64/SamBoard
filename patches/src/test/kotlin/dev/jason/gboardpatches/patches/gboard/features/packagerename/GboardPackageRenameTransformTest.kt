@@ -119,12 +119,12 @@ class GboardPackageRenameTransformTest {
         )
         val beforeLocales = locales.map(::serialize)
 
-        applyGboardApplicationDisplayName(manifest, "GboardSamsung", resources, locales)
+        applyGboardApplicationDisplayName(manifest, "SamBoard", resources, locales)
 
         val entry = elements(resources, "string").single {
             it.getAttribute("name") == "gboard_patches_app_display_name"
         }
-        assertEquals("\"GboardSamsung\"", entry.textContent)
+        assertEquals("\"SamBoard\"", entry.textContent)
         assertEquals("false", entry.getAttribute("translatable"))
         assertEquals("false", entry.getAttribute("formatted"))
         assertEquals("Original name", elements(resources, "string").single {
@@ -139,10 +139,10 @@ class GboardPackageRenameTransformTest {
     fun `display name resource is idempotent and can update its owned value`() {
         val manifest = loadManifest()
         val resources = displayNameResources()
-        applyGboardApplicationDisplayName(manifest, "GboardSamsung", resources)
+        applyGboardApplicationDisplayName(manifest, "SamBoard", resources)
         val once = listOf(serialize(manifest), serialize(resources))
 
-        applyGboardApplicationDisplayName(manifest, "GboardSamsung", resources)
+        applyGboardApplicationDisplayName(manifest, "SamBoard", resources)
         assertEquals(once, listOf(serialize(manifest), serialize(resources)))
         applyGboardApplicationDisplayName(manifest, "鍵盤 🚀", resources)
 
@@ -183,7 +183,7 @@ class GboardPackageRenameTransformTest {
     fun `duplicate display-name definitions are rejected before either DOM changes`() {
         val manifest = loadManifest()
         val resources = displayNameResources()
-        applyGboardApplicationDisplayName(manifest, "GboardSamsung", resources)
+        applyGboardApplicationDisplayName(manifest, "SamBoard", resources)
         val entry = elements(resources, "string").single {
             it.getAttribute("name") == "gboard_patches_app_display_name"
         }
@@ -212,7 +212,7 @@ class GboardPackageRenameTransformTest {
         listOf("formatted", "translatable").forEach { attribute ->
             val manifest = loadManifest()
             val resources = displayNameResources()
-            applyGboardApplicationDisplayName(manifest, "GboardSamsung", resources)
+            applyGboardApplicationDisplayName(manifest, "SamBoard", resources)
             elements(resources, "string").single {
                 it.getAttribute("name") == "gboard_patches_app_display_name"
             }.setAttribute(attribute, "true")
@@ -234,7 +234,7 @@ class GboardPackageRenameTransformTest {
         """.trimIndent(), true)
         val beforePublic = serialize(publicIds)
 
-        applyGboardApplicationDisplayName(manifest, "GboardSamsung", resources, listOf(publicIds))
+        applyGboardApplicationDisplayName(manifest, "SamBoard", resources, listOf(publicIds))
 
         assertEquals(beforePublic, serialize(publicIds))
         assertEquals(1, elements(resources, "string").count {
@@ -254,7 +254,7 @@ class GboardPackageRenameTransformTest {
         val documents = listOf(manifest, resources) + others
         val before = documents.map(::serialize)
         assertFails<IllegalStateException> {
-            applyGboardApplicationDisplayName(manifest, "GboardSamsung", resources, others)
+            applyGboardApplicationDisplayName(manifest, "SamBoard", resources, others)
         }
         assertEquals(before, documents.map(::serialize))
     }
@@ -274,8 +274,8 @@ class GboardPackageRenameTransformTest {
         var originalIds = emptyMap<Pair<String, String>, Int>()
         PublicXmlManager(publicFile).use { publicIds ->
             originalIds = publicIds.getDefinedIds().toMap()
-            applyGboardApplicationDisplayName(manifest, "GboardSamsung", resources, emptyList(), publicIds)
-            applyGboardApplicationDisplayName(manifest, "GboardSamsung", resources, emptyList(), publicIds)
+            applyGboardApplicationDisplayName(manifest, "SamBoard", resources, emptyList(), publicIds)
+            applyGboardApplicationDisplayName(manifest, "SamBoard", resources, emptyList(), publicIds)
         }
 
         PublicXmlManager(publicFile).use { persisted ->
@@ -953,7 +953,7 @@ class GboardPackageRenameTransformTest {
         listOf(
             FINAL_PACKAGE to "Gboard Mod",
             SOURCE_PACKAGE to "My Official Gboard",
-            CUSTOM_PACKAGE to "GboardSamsung",
+            CUSTOM_PACKAGE to "SamBoard",
         ).forEach { (targetPackage, displayName) ->
             val manifest = loadManifest()
             val settings = loadSettingsDocuments()
@@ -1192,10 +1192,10 @@ class GboardPackageRenameTransformTest {
 
     private companion object {
         const val SOURCE_PACKAGE = "com.google.android.inputmethod.latin"
-        const val FINAL_PACKAGE = "gboardsamsung.com.google.android.inputmethod.latin"
+        const val FINAL_PACKAGE = "dev.drnx64.com.google.android.inputmethod.latin"
         const val CUSTOM_PACKAGE = "com.example.gboardsamsung"
         const val PREFIXED_CUSTOM_PACKAGE = "com.vortex.com.google.android.inputmethod.latin"
-        const val DOUBLE_PREFIX = "gboardsamsung.gboardsamsung.com.google.android.inputmethod.latin"
+        const val DOUBLE_PREFIX = "dev.drnx64.dev.drnx64.com.google.android.inputmethod.latin"
         const val SETTINGS_ACTIVITY_CLASS =
             "dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsActivity"
         const val SETTINGS_PROVIDER_CLASS =

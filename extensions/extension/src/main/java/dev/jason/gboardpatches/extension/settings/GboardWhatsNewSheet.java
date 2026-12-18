@@ -455,30 +455,14 @@ final class GboardWhatsNewSheet {
 
             communityCard.addView(buildWhatsNewCommunityBadge(
                     activity,
-                    "GitHub (vortexnode/GboardSamsung)",
+                    "GitHub (drnx64/SamBoard)",
                     GboardSettingsText.get(activity, R.string.gboard_patches_badge_github_subtitle),
                     nightMode ? 0xFF291F3D : 0xFFF3ECFF,
                     nightMode ? 0xFF7E57C2 : 0xFFC9A7F5,
                     nightMode ? 0xFFC084FC : 0xFF6B21A8,
                     nightMode ? 0xFF94A3B8 : 0xFF475569,
                     nightMode ? 0xFFA78BFA : 0xFF7C3AED,
-                    "https://github.com/vortexnode/GboardSamsung"));
-
-            View badgeSpacer = new View(activity);
-            badgeSpacer.setLayoutParams(new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, dp(activity, 10)));
-            communityCard.addView(badgeSpacer);
-
-            communityCard.addView(buildWhatsNewCommunityBadge(
-                    activity,
-                    "Telegram (@vortex_node)",
-                    GboardSettingsText.get(activity, R.string.gboard_patches_badge_telegram_subtitle),
-                    nightMode ? 0xFF132B38 : 0xFFE8F6FD,
-                    nightMode ? 0xFF29799E : 0xFF8AD0EE,
-                    nightMode ? 0xFF38BDF8 : 0xFF0284C7,
-                    nightMode ? 0xFF94A3B8 : 0xFF475569,
-                    nightMode ? 0xFF38BDF8 : 0xFF0284C7,
-                    "https://t.me/vortex_node"));
+                    "https://github.com/drnx64/SamBoard"));
 
             LinearLayout.LayoutParams ccLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);

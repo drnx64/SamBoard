@@ -15,8 +15,7 @@ class GboardManualIncognitoPatchContractTest {
         val patch = gboardManualIncognitoModePatch
         assertEquals("Incognito Mode Toggle", patch.name)
         assertEquals(
-            "Add an Incognito toggle to the Access Point toolbar and configure clipboard and voice typing availability while Incognito mode is active.\n" +
-                "Добавляет переключатель режима инкогнито на панель инструментов и позволяет настроить работу буфера обмена и голосового ввода в этом режиме.",
+            "Add an Incognito toggle to the Access Point toolbar and configure clipboard and voice typing availability while Incognito mode is active.",
             patch.description,
         )
         assertTrue(patch.default)

@@ -19,8 +19,7 @@ class GboardAccessPointCountPatchContractTest {
         assertSame(gboardAccessPointCountPatch, patch)
         assertTrue(patch.default)
         assertEquals(
-            "Customize the Gboard top toolbar item count.\n" +
-                "Позволяет настроить количество значков на верхней панели инструментов Gboard.",
+            "Customize the Gboard top toolbar item count.",
             patch.description,
         )
     }

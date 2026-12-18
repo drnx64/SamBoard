@@ -17,8 +17,8 @@ class GboardTargetNativeRetirementSourceTest {
                 "GboardPatchRegistry.kt",
         )
         val includedPatches = readSource("README.md")
-            .substringAfter("## Included Patches")
-            .substringBefore("## Install")
+            .substringAfter("## Active Patch Catalog")
+            .substringBefore("## Versioning")
 
         RETIRED_PATCH_NAMES.forEach { patchName ->
             assertFalse(

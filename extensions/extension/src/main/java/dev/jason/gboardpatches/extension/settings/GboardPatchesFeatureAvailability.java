@@ -55,6 +55,8 @@ public final class GboardPatchesFeatureAvailability {
             "dev.jason.gboardpatches.feature.floating_web_search";
     public static final String FEATURE_SIMPLE_CALCULATOR =
             "dev.jason.gboardpatches.feature.simple_calculator";
+    public static final String FEATURE_SMART_SUGGESTIONS =
+            "dev.jason.gboardpatches.feature.smart_suggestions";
     public static final String FEATURE_CUSTOM_THEME =
             "dev.jason.gboardpatches.feature.custom_theme";
     public static final String FEATURE_FROSTED_GLASS =

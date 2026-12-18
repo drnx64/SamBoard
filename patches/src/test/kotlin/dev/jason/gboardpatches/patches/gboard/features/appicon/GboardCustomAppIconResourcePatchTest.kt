@@ -11,9 +11,9 @@ class GboardCustomAppIconResourcePatchTest {
     @Test
     fun bundledLightDarkAndLegacyIconsAreValidPngAssets() {
         for (path in listOf(
-            "/gboard/appicon/ic_gboardsamsung_light.png",
-            "/gboard/appicon/ic_gboardsamsung_dark.png",
-            "/gboard/appicon/ic_gboardsamsung_legacy.png",
+            "/gboard/appicon/ic_samboard_light.png",
+            "/gboard/appicon/ic_samboard_dark.png",
+            "/gboard/appicon/ic_samboard_legacy.png",
         )) {
             val bytes = loadBundledIconBytes(path)
             assertTrue("Expected non-empty PNG at $path", bytes.size > 1000)

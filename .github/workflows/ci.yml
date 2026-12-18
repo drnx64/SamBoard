@@ -95,7 +95,7 @@ jobs:
       - name: Upload Morphe Android patch bundle
         uses: actions/upload-artifact@v4
         with:
-          name: GboardSamsung-MPP-${{ steps.bundle.outputs.version }}
+          name: SamBoard-MPP-${{ steps.bundle.outputs.version }}
           path: |
             patches/build/libs/*.mpp
             patches/build/libs/SHA256SUMS

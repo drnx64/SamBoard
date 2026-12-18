@@ -1,152 +1,107 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/logo.png">
-  <img src="docs/assets/logo.png" alt="SamBoard logo" width="92"/>
-</picture>
+<img src="docs/assets/logo_sam.png" alt="SamBoard logo" width="92"/>
 
 # SamBoard
 
 **The best of Google. The ergonomics of Samsung One UI.**
 
-*Shinn's Menudo Patches — a curated, no-root Morphe patch suite for Gboard that pairs Google's typing engine with Samsung Keys Cafe-style visual effects and sounds, Samsung-grade gestures, true AMOLED black, whole-block clipboard, Text Shortcuts, a scientific calculator, and quality-of-life upgrades you won't find in stock Gboard.*
-
-*A downstream fork of [vortexnode/GboardSamsung](https://github.com/vortexnode/GboardSamsung), which is itself a fork of [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches).*
+A no-root [Morphe](https://github.com/MorpheApp/morphe-manager) patch suite for Gboard that pairs Google's typing engine with Samsung Keys Cafe-style visuals, Samsung-grade gestures, AMOLED black, whole-block clipboard, Text Shortcuts, and a scientific calculator in the suggestion row.
 
 Maintained by **Shinn** ([@drnx64](https://github.com/drnx64)).
 
-**Personal use only.** I build this fork for my own devices and upload releases only in case someone else needs them. There is no guarantee of maintenance, support, fixes, or updates. Use it at your own risk.
+**Personal use only.** This fork is built for my own devices; releases are published only in case someone else needs them. There is no guarantee of maintenance, support, fixes, or updates. Use it at your own risk.
 
 <p>
   <a href="https://morphe.software/add-source?github=drnx64/SamBoard"><img src="https://img.shields.io/badge/Add%20to%20Morphe-1--Tap%20Install-1a73e8?style=for-the-badge&logo=android&logoColor=white" alt="Add to Morphe: 1-Tap Install" /></a>
   <a href="https://github.com/drnx64/SamBoard"><img src="https://img.shields.io/badge/GitHub-drnx64%2FSamBoard-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub: drnx64/SamBoard" /></a>
 </p>
 
-<br />
-
 <p>
   <a href="https://github.com/drnx64/SamBoard/releases/latest"><img src="https://img.shields.io/github/v/release/drnx64/SamBoard?style=flat-square&label=release&color=00ACC1" alt="Latest Release" /></a>
   <a href="https://github.com/drnx64/SamBoard/releases"><img src="https://img.shields.io/github/downloads/drnx64/SamBoard/total?style=flat-square&label=downloads&color=brightgreen" alt="Total Downloads" /></a>
   <a href="https://github.com/drnx64/SamBoard/actions/workflows/ci.yml"><img src="https://github.com/drnx64/SamBoard/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/patches-44-blue?style=flat-square" alt="44 Patches" />
+  <img src="https://img.shields.io/badge/patches-42-blue?style=flat-square" alt="42 Patches" />
   <img src="https://img.shields.io/badge/Gboard-18.8.3%20APKM-1428A0?style=flat-square" alt="Target Gboard 18.8.3 APKM" />
   <img src="https://img.shields.io/badge/languages-20-6f42c1?style=flat-square" alt="20 Languages" />
   <a href="LICENSE"><img src="https://img.shields.io/github/license/drnx64/SamBoard?style=flat-square&color=green" alt="GPL-3.0 License" /></a>
 </p>
 
-<br/>
-
-[✨ Exclusives](#-exclusive-to-samboard) · [🆕 What's new](#-whats-new-in-this-fork) · [📸 Preview](#-preview) · [⚖️ Comparison](#%EF%B8%8F-samboard-vs-stock-gboard) · [🔢 Versioning](#-versioning) · [⚡ Quick Install](#-quick-install-morphe-manager) · [🧩 Patch Catalog](#-active-patch-catalog) · [📜 Provenance](#-provenance--license)
+[Install](#install) · [Features](#features) · [Patch Catalog](#active-patch-catalog-42-patches) · [Preview](#preview) · [Versioning](#versioning) · [Build](#build--verification) · [Provenance](#provenance--license)
 
 </div>
 
 ---
 
-## 🆕 What's new in this fork
+## Install
 
-These are the changes SamBoard adds on top of [vortexnode/GboardSamsung](https://github.com/vortexnode/GboardSamsung). Each entry follows **Action → Role/Scope → Result**:
+1. **[Add SamBoard to Morphe in 1 tap](https://morphe.software/add-source?github=drnx64/SamBoard)** — or open [Morphe Manager](https://github.com/MorpheApp/morphe-manager) → **Sources** → **Add source** and paste:
+   ```text
+   https://github.com/drnx64/SamBoard
+   ```
+2. Select the stock **Gboard `18.8.3` APKM bundle** (`18.8.3.1022711984-release-arm64-v8a`). Morphe Helper's APKPure fallback downloads a stripped single `.apk` without `libdictation_jni.so`, so for **Advanced Voice Typing** grab the `.apkm` from APKMirror manually (a standalone `.apk` still patches fine without it).
+3. Pick your patches — keep **Package Rename** enabled to install alongside stock Gboard — and tap **Patch**.
+4. Install the patched APK and enable **SamBoard** in Android **Settings → System → Keyboard**.
 
-- **Rebuilt the calculator suggestion engine with scientific functions** — Added roots, powers, factorials, percentages, constants, trigonometry, logarithms, and DEG/RAD modes to the suggestion-row parser; expanded support from four basic operators to the full scientific set.
-- **Normalized equation rendering in calculator results** — Added a token-aware display pass that spaces binary operators and `=` while keeping unary and exponent signs attached; results now read `16 + 12 = 28` and `sqrt(2) = 1.414` instead of dense unspaced strings.
-- **Extended Text Shortcuts with bulk import and regex triggers** — Added a plain-text `=== trigger ===` format plus `regex:` and `!immediate` rules to the shortcut store; readers can now paste, export, and expand whole shortcut sets instead of adding entries one by one.
-- **Unified feature dialogs behind one bottom-sheet builder** — Introduced `GboardPatchesSheet` and reused it across feature dialogs; dialog surfaces, drag handles, switches, and filled actions now match the main settings screen.
-- **Fixed Text Shortcuts backup merging and settings search data** — Corrected the restore merge to preserve case-sensitive shortcut keys and regenerated the packaged search index; restored shortcut sets no longer collapse into one entry and search results match the current feature tree.
+Updating: install the new patched APK over the existing one instead of uninstalling first. Your learned dictionary, slang, sound packs, and preferences stay intact.
 
----
-
-## ✨ Exclusive to SamBoard
-
-Built as a focused downstream fork of [vortexnode/GboardSamsung](https://github.com/vortexnode/GboardSamsung) (itself a fork of [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches)), **SamBoard** keeps the One UI ergonomics work and adds maintenance by Shinn ([@drnx64](https://github.com/drnx64)) on top of 44 patches:
-
-<table>
-  <tr>
-    <td valign="top" width="50%">
-      <h4>✨ Keys Cafe-Style Key Press Visual Effects <code>NEW</code></h4>
-      Faithfully recreated 2-layer visual effects engine for Gboard: <b>8 keyboard underlay effects</b> rendered beneath the key grid &amp; suggestion strip + <b>6 keycap color effects</b> behind crisp letters, with independent 4-color palettes, a visual HSV color picker, and live-animated studio previews.
-    </td>
-    <td valign="top" width="50%">
-      <h4>🔊 Custom Key Press Sounds &amp; Backup <code>NEW</code></h4>
-      Inspired by Samsung Keys Cafe: import <code>.zip</code> sound packs (separate key, backspace, and function sounds), dedicated volume slider, automatic muting of stock Gboard keypress sound, and full Backup &amp; Restore support for imported audio packs.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top" width="50%">
-      <h4>🎞️ 6 Suggestion Strip Animation Styles <code>NEW</code></h4>
-      Choose from <b>6 Keys Cafe-inspired animations</b> (Soft wave, Bounce, Shrink pop, Zoom pop, Wobble, Slide wave) with a live visual studio preview inside <b>Smooth suggestion animations</b>.
-    </td>
-    <td valign="top" width="50%">
-      <h4>🎯 Samsung-Style 2D Cursor Control Veil <code>NEW</code></h4>
-      Built directly into Spacebar language swipe: dims the keyboard and navigation bar area to the very bottom with a minimalist One UI icon and a live <b>«Cursor control»</b> label matching your active keyboard layout (20 locales), plus clean cursor movement inside Gboard Translate.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top" width="50%">
-      <h4>⚡ Case-Sensitive Text Shortcuts</h4>
-      Samsung Keyboard-style Text Shortcuts with a clickable top-bar suggestion pill, optional Space auto-expand with one-tap Backspace undo, quick-access toolbar tile, and full Backup &amp; Restore.
-    </td>
-    <td valign="top" width="50%">
-      <h4>💬 WhatsApp Enter Key</h4>
-      Shows the newline <b>Enter</b> key instead of the Send button in WhatsApp chats without affecting Search or other messaging apps.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top" width="50%">
-      <h4>🌍 Top 20 World Languages</h4>
-      Patches settings automatically match your device language across <b>20 major world languages</b> (falling back to English if unlisted), backed by a lazy-loaded single-locale catalog and manual language picker.
-    </td>
-    <td valign="top" width="50%">
-      <h4>⌫ Samsung-Style Clipboard Backspace</h4>
-      Adaptive dark/light floating Backspace button in the bottom-right corner of the Clipboard panel with hold-to-repeat (toggleable in <b>Clipboard → General</b>).
-    </td>
-  </tr>
-  <tr>
-    <td valign="top" width="50%">
-      <h4>🖤 AMOLED Black Theme</h4>
-      Pure <code>#000000</code> keyboard, header, and bottom navigation bar with subtle charcoal keycaps (<code>#141414</code>) in Dark Mode — preserving vibrant <b>Material You</b> accents on action keys. Works seamlessly when Frosted Glass is off.
-    </td>
-    <td valign="top" width="50%">
-      <h4>🔇 Disable Rambler Microphone Beep</h4>
-      Completely silences the start/stop beep of the <b>Rambler</b> voice typing microphone regardless of system volume or ringer mode.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top" width="50%">
-      <h4>🗑️ One-Tap Clear Unpinned Clipboard</h4>
-      Native-styled trash button in the Clipboard header (synced with your top toolbar chip color &amp; toggle) that deletes all <b>unpinned</b> items in one tap while keeping every pinned item safe.
-    </td>
-    <td valign="top" width="50%">
-      <h4>🚫 Disable Long-Press Enter → One-Handed</h4>
-      Stops accidental one-handed mode triggers when holding the Enter key, while leaving normal Enter and the toolbar One-Handed button untouched.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top" width="50%">
-      <h4>⌨️ Samsung Spacebar Gestures &amp; 2D Cursor</h4>
-      Swipe spacebar to switch languages in <b>3 selectable modes</b> (Samsung One UI fixed cycle <code>1→2→3→4</code>, Gboard MRU, or Free direction with 5s rollback), long-press for hybrid <b>2D cursor control</b> (left/right/up/down), plus optional <code>&lt; Language &gt;</code> chevrons.
-    </td>
-    <td valign="top" width="50%">
-      <h4>⚪ Toolbar Round Chips</h4>
-      Adaptive circular backgrounds behind 3–8 top toolbar icons while keeping Google's original icons: matches Material You in Dynamic Color and crisp white/dark in standard themes. Includes an independent toggle for a fixed <code>38dp</code> circle behind <code>⊞</code>.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top" width="50%">
-      <h4>📋 Samsung Clipboard (Whole-Block Mode)</h4>
-      Saves copied text as one clean block like Samsung Keyboard — stopping Gboard from fragmenting a single copy into separate cards for URLs, phone numbers, dates, and addresses.
-    </td>
-    <td valign="top" width="50%">
-      <h4>🔵 New Settings Highlight &amp; What's New Sheet</h4>
-      Morphe-style teal indicator dot (<code>•</code>) on Gboard's top-level <b>Patches</b> row while any child option remains unread, paired with a rich color-coded <b>What's New</b> dialog with live animated previews and collapsible version history.
-    </td>
-  </tr>
-</table>
+**Compatibility:** Gboard `18.8.3.1022711984-release-arm64-v8a`, tested on Samsung Galaxy S22 / Android 16 / One UI 8. No root. Releases publish `.mpp` bundles and refresh `patches-bundle.json` for Morphe Manager.
 
 ---
 
-## 📸 Preview
+## Features
 
-### ✨ v4.22.0 - Autofill Toolbar Key, Full-Bottom Cursor Veil & Translate Cursor Fix
+SamBoard is **the GboardSamsung feature set plus a small layer of SamBoard work on top**. Everything in the first table is inherited; everything in the second is what this fork adds.
+
+### Inherited from GboardSamsung
+
+These come from [vortexnode/GboardSamsung](https://github.com/vortexnode/GboardSamsung) and are unchanged here except where noted:
+
+| Feature | What it does |
+| :--- | :--- |
+| **Keys Cafe Key Press Visual Effects** | 8 keyboard underlay effects + 6 keycap color effects, independent 4-color palettes, visual HSV picker, live-animated studio previews. |
+| **Custom Key Press Sounds** | `.zip` sound pack import (key / backspace / function roles), volume slider, stock sound auto-mute, Backup & Restore. |
+| **Smooth Suggestion Animations** | 6 Keys Cafe-style suggestion strip animations with a live visual studio. |
+| **Samsung Spacebar Gestures** | Swipe spacebar to switch languages in 3 modes, long-press 2D cursor, One UI «Cursor control» veil, optional `< Language >` chevrons. |
+| **Text Shortcuts** | Samsung Keyboard-style case-sensitive shortcuts with a top-bar suggestion pill, optional Space auto-replace, toolbar tile. |
+| **WhatsApp Enter Key** | Newline Enter instead of Send, in WhatsApp chats only. |
+| **Samsung Clipboard** | Whole-block copy mode, one-tap clear of unpinned items, floating Backspace with hold-to-repeat. |
+| **AMOLED Black Theme** | Pure `#000000` keyboard and nav bar with `#141414` keycaps, Material You accents preserved. |
+| **Toolbar Round Chips** | Adaptive circular backgrounds behind 3–8 toolbar icons + a fixed circle behind `⊞`. |
+| **Key Press Effects, Sounds & Theme Studio** | Unified in-app studios for effects, sound packs, and theme imports (Rboard PackRepoBeta). |
+| **Frosted Glass** | Live background blur, custom-theme opacity, seamless nav bar. |
+| **Custom Theme** | Import ZIP themes and Rboard repository themes. |
+| **Floating Web Search** | Open a floating web page straight from the keyboard. |
+| **Clipboard Enhancements** | Retention time, item limit, preview lines, timestamps, clear button. |
+| **Long-Press Editing Shortcuts** | Select all / Undo / Copy / Cut / Paste / Redo on long-press. |
+| **Editing Toolbar Buttons** | Select All, Copy, Cut, Paste in the toolbar menu. |
+| **Quick Insert** | Quick Insert panel and toolbar access point. |
+| **Dictionaries & Predictions** | Resource version selection for dictionaries, predictions, and correction. |
+| **AI Writing Tools, Grammar Checker, Inline Suggestions** | Flag-gated Gboard features unlocked across languages. |
+| **Advanced Voice Typing** | Auto-punctuation plus a silenced Rambler start/stop beep. |
+| **Top 20 World Languages** | Settings localized across 20 locales with a lazy single-locale catalog. |
+| **Backup & Restore** | Settings, sound packs, shortcuts, personal dictionary, pinned clipboard, stock Gboard flags. |
+| **New Settings Highlight & What's New Sheet** | Teal unread dot on the Patches row plus a color-coded What's New dialog. |
+
+### Added by SamBoard
+
+Built on top of the set above:
+
+| Feature | What it does |
+| :--- | :--- |
+| **Scientific Simple Calculator** | The suggestion-row calculator now evaluates `sqrt`, `sin`, `log`, powers, factorials, percentages, constants, and DEG/RAD — not just four operators. |
+| **Readable equation rendering** | Token-aware display pass that spaces operators and `=`: results read `16 + 12 = 28` and `sqrt(2) = 1.414`. |
+| **Text Shortcuts bulk import & regex triggers** | Paste/export whole shortcut sets via a plain-text `=== trigger ===` format, plus `regex:` and `!immediate` rules. |
+| **Unified feature sheet** | One bottom-sheet builder (`GboardPatchesSheet`) behind every feature dialog, so dialogs, drag handles, switches, and actions match the main settings screen. |
+| **Backup & search fixes** | Restore merge preserves case-sensitive shortcut keys; the packaged settings search index is regenerated against the current feature tree. |
+| **SamBoard identity** | Renamed bundle, app display name, spell-checker label, launcher icon, and default package ID (`dev.drnx64.com.google.android.inputmethod.latin`); English-only patch descriptions and settings copy. |
+| **Smart Suggestions** | On-chip suggestions above the suggestion strip: expand relative dates and weekdays (`tomorrow`, `next Monday`, `15:30`), convert units and temperature (`5 km` → `3.11 mi`, `100 c` → `212 °F`), tidy typed contacts (strip URL tracking params, lowercase emails, compact phone numbers), plus a full snippet engine: type a trigger word to insert a saved body with `{date}`, `{time}`, `{clipboard}`, `{app}`, `{typed}`, or custom `{name}` variables — every detector has its own toggle and runs on-device only. |
+
+---
+
+## Preview
+
+### v4.22.0 - Autofill Toolbar Key, Full-Bottom Cursor Veil & Translate Cursor Fix
 
 <table>
   <tr>
@@ -165,7 +120,7 @@ Built as a focused downstream fork of [vortexnode/GboardSamsung](https://github.
   </tr>
 </table>
 
-### ✨ v4.20.0 — Keys Cafe-Style Visual Effects, Custom Sounds & Suggestion Studio
+### v4.20.0 — Keys Cafe-Style Visual Effects, Custom Sounds & Suggestion Studio
 
 <p align="center">
   <img src="docs/assets/preview-key-effects-en.gif" alt="Keys Cafe-style Key Press Visual Effects" width="380"/>
@@ -192,7 +147,7 @@ Built as a focused downstream fork of [vortexnode/GboardSamsung](https://github.
   </tr>
 </table>
 
-### ⚡ Text Shortcuts, Clipboard Backspace & Full Backup (Light / Dark)
+### Text Shortcuts, Clipboard Backspace & Full Backup (Light / Dark)
 
 <table>
   <tr>
@@ -221,7 +176,7 @@ Built as a focused downstream fork of [vortexnode/GboardSamsung](https://github.
   </tr>
 </table>
 
-### 🖤 AMOLED Black, Clear Clipboard & Adaptive Toolbar Round Chips
+### AMOLED Black, Clear Clipboard & Adaptive Toolbar Round Chips
 
 <table>
   <tr>
@@ -256,7 +211,7 @@ Built as a focused downstream fork of [vortexnode/GboardSamsung](https://github.
   </tr>
 </table>
 
-### 📋 Samsung Clipboard vs. Stock Gboard
+### Samsung Clipboard vs. Stock Gboard
 
 <table>
   <tr>
@@ -273,67 +228,41 @@ Built as a focused downstream fork of [vortexnode/GboardSamsung](https://github.
 
 ---
 
-## ⚖️ SamBoard vs. Stock Gboard
+## SamBoard vs. Stock Gboard
 
 | Capability | **SamBoard** | Stock Gboard |
 | :--- | :---: | :---: |
-| **Keys Cafe-Style Visual Effects (8 Underlay + 6 Key Color + HSV Picker)** | ✅ | ❌ |
-| **Custom Key Press Sounds (.zip Packs, Volume, Auto-Mute, Backup)** | ✅ | ❌ |
-| **6 Suggestion Strip Animation Styles with Live Visual Studio** | ✅ | ❌ |
-| **Samsung Spacebar Swipe (3 modes) + 2D Cursor + Cursor Control Veil** | ✅ | ❌ |
-| **Case-Sensitive Text Shortcuts (Suggestion Pill + Space Auto-Expand)** | ✅ | ❌ |
-| **WhatsApp Enter Key (Newline instead of Send)** | ✅ | ❌ |
-| **AMOLED Pure `#000000` Theme (incl. Nav Bar & Material You accents)** | ✅ | ❌ |
-| **Samsung Clipboard (Whole-Block + Clear Unpinned + Floating Backspace)** | ✅ | ❌ |
-| **Disable Rambler Microphone Start/Stop Beep** | ✅ | ❌ |
-| **Disable Long-Press Enter → One-Handed Mode** | ✅ | ❌ |
-| **Adaptive Toolbar Round Chips + `⊞` Circle** | ✅ | ❌ |
-| **Top 20 World Languages + Live Animated What's New Sheet** | ✅ | ❌ |
-| **Disable Play Store Updates Patch & APKM-First Auto-Selection** | ✅ | ❌ |
-| **Curated Power Features (AI, Frosted Glass, Calculator, Custom Themes, etc.)** | ✅ *(33 curated)* | ❌ |
+| **Keys Cafe-Style Visual Effects (8 Underlay + 6 Key Color + HSV Picker)** |  |  |
+| **Custom Key Press Sounds (.zip Packs, Volume, Auto-Mute, Backup)** |  |  |
+| **6 Suggestion Strip Animation Styles with Live Visual Studio** |  |  |
+| **Samsung Spacebar Swipe (3 modes) + 2D Cursor + Cursor Control Veil** |  |  |
+| **Case-Sensitive Text Shortcuts (Suggestion Pill + Space Auto-Expand)** |  |  |
+| **Scientific Calculator in the Suggestion Row** |  |  |
+| **WhatsApp Enter Key (Newline instead of Send)** |  |  |
+| **AMOLED Pure `#000000` Theme (incl. Nav Bar & Material You accents)** |  |  |
+| **Samsung Clipboard (Whole-Block + Clear Unpinned + Floating Backspace)** |  |  |
+| **Disable Rambler Microphone Start/Stop Beep** |  |  |
+| **Disable Long-Press Enter → One-Handed Mode** |  |  |
+| **Adaptive Toolbar Round Chips + `⊞` Circle** |  |  |
+| **Top 20 World Languages + Live Animated What's New Sheet** |  |  |
+| **Disable Play Store Updates Patch & APKM-First Auto-Selection** |  |  |
+| **Curated Power Features (AI, Frosted Glass, Custom Themes, etc.)** |  *(33 curated)* |  |
 
 ---
 
-## 🔢 Versioning
+## Active Patch Catalog (42 patches)
 
-SamBoard versions are produced automatically by `semantic-release` from conventional commits pushed to `main`:
-
-- **`feat:`** commits bump the minor version; **`fix:`**, **`bump:`**, and **`perf:`** commits bump the patch version (`4.23.0` → `4.23.1` → `4.24.0`).
-- The base lineage follows the upstream GboardSamsung bundle version (currently `4.23.0`); upstream's version-bump commits carry the base forward on sync.
-- Every release ships generated changelog notes, a git tag, and a published `.mpp` — no manual release steps.
-- The **target Gboard version** (`18.8.3`) is tracked separately from the bundle version and appears in the badge above.
-
----
-
-## ⚡ Quick Install (Morphe Manager)
-
-1. **[Tap here to add SamBoard to Morphe in 1 tap](https://morphe.software/add-source?github=drnx64/SamBoard)** — or open [Morphe Manager](https://github.com/MorpheApp/morphe-manager) → **Sources** → **Add source** and paste:
-   ```text
-   https://github.com/drnx64/SamBoard
-   ```
-2. Select the recommended stock **Gboard `18.8.3` APKM Bundle** (`18.8.3.1022711984-release-arm64-v8a`). **Important:** Morphe Helper's APKPure fallback downloads a stripped single `.apk` without `libdictation_jni.so`, so for **Advanced Voice Typing** download the `.apkm` bundle manually from APKMirror (standalone `.apk` still patches fine without Advanced Voice Typing).
-3. Pick your desired patches (keep **Package Rename** enabled to install alongside stock Gboard) and tap **Patch**.
-4. Install the patched APK and enable **SamBoard** in Android **Settings → System → Keyboard**.
-
-When updating, install the new patched APK as an update over your existing app instead of uninstalling first. Your learned dictionary, slang, sound packs, and personal preferences stay intact.
-
-Compatibility: tested on the **Gboard `18.8.3` APKM Bundle (`18.8.3.1022711984-release-arm64-v8a`)** on Samsung Galaxy S22 / Android 16 / One UI 8. No root required. Releases publish `.mpp` bundles and update `patches-bundle.json` for Morphe Manager.
-
----
-
-## 🧩 Active Patch Catalog (44 patches)
-
-**44 patches** — SamBoard-exclusive upgrades plus curated upstream patches (enhanced with our exclusive options). Expand any category below:
+**42 patches** — the GboardSamsung feature set plus SamBoard's additions. Categories below:
 
 <details>
-<summary><b>✨ Samsung One UI &amp; Keys Cafe Experience (9 exclusive patches)</b></summary>
+<summary><b> Samsung One UI &amp; Keys Cafe Experience (10 patches)</b></summary>
 
-- **Key Press Visual Effects** *(NEW in v4.20.0)* — Inspired by Samsung Keys Cafe: 8 underlay effects rendered beneath the key grid & suggestion strip + 6 keycap color effects behind crisp letters, with independent 4-color palettes, visual HSV color picker, and live-animated studio previews.
-- **Custom Key Press Sounds** *(NEW in v4.20.0)* — Inspired by Samsung Keys Cafe: `.zip` sound pack import (key, backspace, function roles), dedicated volume slider, automatic muting of stock Gboard keypress sound, and full Backup & Restore support.
-- **Smooth Suggestion Animations** *(Upgraded in v4.20.0)* — 6 selectable Keys Cafe-style animations (Soft wave, Bounce, Shrink pop, Zoom pop, Wobble, Slide wave) with a live visual studio for predicted words in the top bar.
-- **Samsung Spacebar Gestures** *(Upgraded in v4.20.0)* — Swipe spacebar to switch languages in 3 selectable modes, long-press for **2D cursor control** with the new **Samsung-style «Cursor control» dimmed veil** (auto-matching active keyboard layout across 20 locales), and optional `< Language >` chevrons.
-- **Simple Calculator** — Scrollable equation plus answer in the suggestion row, now with **scientific functions** (`sqrt`, `sin`, `log`, …) and readable spacing in results (`16 + 12 = 28`).
-- **Text Shortcuts** — Samsung Keyboard-style case-sensitive Text Shortcuts with top-bar suggestion pill, optional Space auto-replace, and quick-access toolbar tile.
+- **Key Press Visual Effects** — Inspired by Samsung Keys Cafe: 8 underlay effects rendered beneath the key grid & suggestion strip + 6 keycap color effects behind crisp letters, with independent 4-color palettes, visual HSV color picker, and live-animated studio previews.
+- **Custom Key Press Sounds** — Inspired by Samsung Keys Cafe: `.zip` sound pack import (key, backspace, function roles), dedicated volume slider, automatic muting of stock Gboard keypress sound, and full Backup & Restore support.
+- **Smooth Suggestion Animations** — 6 selectable Keys Cafe-style animations (Soft wave, Bounce, Shrink pop, Zoom pop, Wobble, Slide wave) with a live visual studio for predicted words in the top bar.
+- **Samsung Spacebar Gestures** — Swipe spacebar to switch languages in 3 selectable modes, long-press for **2D cursor control** with the **Samsung-style «Cursor control» dimmed veil** (auto-matching active keyboard layout across 20 locales), and optional `< Language >` chevrons.
+- **Simple Calculator** — Scrollable equation plus answer in the suggestion row, with **scientific functions** (`sqrt`, `sin`, `log`, …) and readable spacing in results (`16 + 12 = 28`).
+- **Text Shortcuts** — Samsung Keyboard-style case-sensitive Text Shortcuts with top-bar suggestion pill, optional Space auto-replace, bulk import, `regex:` triggers, and quick-access toolbar tile.
 - **WhatsApp Enter Key** — Shows the newline Enter key instead of the Send button in WhatsApp chats without affecting Search in other apps.
 - **Toolbar Round Chips** — Adaptive circular backgrounds for 3–8 toolbar icons (Dynamic Material You & standard themes) + separate toggle for the `⊞` menu button (synced with Clipboard trash button).
 - **Custom App Icon** — Adaptive Light/Dark SamBoard launcher icon fitted inside One UI's squircle safe zone.
@@ -342,7 +271,7 @@ Compatibility: tested on the **Gboard `18.8.3` APKM Bundle (`18.8.3.1022711984-r
 </details>
 
 <details>
-<summary><b>🎨 Themes, Appearance &amp; Layout (12 patches)</b></summary>
+<summary><b> Themes, Appearance &amp; Layout (12 patches)</b></summary>
 
 - **Access Points menu style** — Switch between new and legacy Access Points menu styles.
 - **Change emoji size** — Adjust emoji size on the keyboard.
@@ -360,7 +289,7 @@ Compatibility: tested on the **Gboard `18.8.3` APKM Bundle (`18.8.3.1022711984-r
 </details>
 
 <details>
-<summary><b>⌨️ Typing, Editing &amp; Keyboard Tools (9 patches)</b></summary>
+<summary><b> Typing, Editing &amp; Keyboard Tools (9 patches)</b></summary>
 
 - **Clipboard Custom Character Limit** — Customize max character count per clipboard item.
 - **Clipboard Enhancements** — Includes **Samsung Clipboard** (whole-block copy mode without entity splitting), **Clear unpinned clipboard button** (synced with toolbar chip style), **floating Samsung Clipboard Backspace**, plus extended retention time, item limit, preview lines, and timestamps.
@@ -375,7 +304,7 @@ Compatibility: tested on the **Gboard `18.8.3` APKM Bundle (`18.8.3.1022711984-r
 </details>
 
 <details>
-<summary><b>🎙️ Language, AI, Suggestions &amp; Voice (7 patches)</b></summary>
+<summary><b> Language, AI, Suggestions &amp; Voice (8 patches)</b></summary>
 
 - **AI Writing Tools** — Enable AI writing tools across all languages.
 - **Advanced Voice Typing** — Enable Advanced Voice Typing with auto-punctuation and **Disable Rambler microphone beep** (silences the Rambler voice start/stop beep regardless of volume).
@@ -383,23 +312,24 @@ Compatibility: tested on the **Gboard `18.8.3` APKM Bundle (`18.8.3.1022711984-r
 - **Enable Inline Autofill Suggestions** — Enable inline autofill suggestions.
 - **Grammar Checker** — Enable Text correction → Grammar check.
 - **Inline Suggestions** — Enable Text correction → Smart Compose.
+- **Smart Suggestions** — Chips above the suggestion strip for date/time expansion, unit and temperature conversion, URL/email/phone tidy-up, and trigger-word snippets with variables; per-detector toggles, on-device only.
 - **`Use Bluetooth Microphone`** — Enable Voice typing → Use Bluetooth microphone.
 
 </details>
 
 <details>
-<summary><b>🛡️ Packaging, Security &amp; Utilities (5 patches)</b></summary>
+<summary><b> Packaging, Security &amp; Utilities (5 patches)</b></summary>
 
 - **Add Gboard Signature Bypass** — Bypass Gboard signature whitelist checks.
 - **Backup &amp; Restore** — Export/restore Patches settings, imported custom sound packs, Text Shortcuts, personal dictionary, pinned clipboard, and stock Gboard settings.
 - **Developer options** — Unlock localized Developer options and Flag Editor.
 - **Incognito Mode Toggle** — Toolbar Incognito toggle with clipboard privacy controls.
-- **Package Rename** — Custom Android package name (default: `gboardsamsung.com.google.android.inputmethod.latin`).
+- **Package Rename** — Custom Android package name (default: `dev.drnx64.com.google.android.inputmethod.latin`).
 
 </details>
 
 <details>
-<summary><b>🧹 Excluded Upstream Patches (13 removed from upstream)</b></summary>
+<summary><b> Excluded Upstream Patches (13 removed from upstream)</b></summary>
 
 To keep the project focused, clean, and free of unused dependencies or conflicting gestures, the following 13 upstream patches from `jasonwu1994/Gboard-patches` are intentionally **not included**:
 
@@ -421,22 +351,37 @@ To keep the project focused, clean, and free of unused dependencies or conflicti
 
 ---
 
-## 🤝 Credits
+## Versioning
 
-**SamBoard** is maintained by **Shinn** ([@drnx64](https://github.com/drnx64)) as *Shinn's Menudo Patches*. Bugs, patch requests, and build issues belong in [SamBoard issues](https://github.com/drnx64/SamBoard/issues).
+Versions are produced automatically by `semantic-release` from conventional commits pushed to `main`:
+
+- **`feat:`** bumps the minor version; **`fix:`**, **`bump:`**, and **`perf:`** bump the patch version (`4.23.0` → `4.23.1` → `4.24.0`).
+- Every release ships generated changelog notes, a git tag, and a published `.mpp` — no manual release steps.
+- The **target Gboard version** (`18.8.3`) is tracked separately from the bundle version and appears in the badge above.
+
+---
+
+## Build & Verification
+
+```bash
+./gradlew :patches:test :extensions:extension:testDebugUnitTest :extensions:calculator:testDebugUnitTest
+./gradlew :patches:buildAndroid
+```
+
+Building requires Morphe GitHub Packages credentials — see `AGENTS.md` for the exact setup.
+
+---
+
+## Credits
+
+SamBoard is maintained by **Shinn** ([@drnx64](https://github.com/drnx64)). Bugs, patch requests, and build issues belong in [SamBoard issues](https://github.com/drnx64/SamBoard/issues).
 
 This project would not exist without the people who built the layers below it:
 
 - [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches) — original Morphe patch suite by Jason Wu.
 - [vortexnode/GboardSamsung](https://github.com/vortexnode/GboardSamsung) — Samsung One UI adaptation, Keys Cafe-style effects, and most runtime features.
 
-## 🛠️ Build & Verification
-
-```bash
-./gradlew :patches:test :extensions:extension:testDebugUnitTest :extensions:calculator:testDebugUnitTest
-```
-
-## 📜 Provenance & License
+## Provenance & License
 
 - **Lineage:** [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches) → [vortexnode/GboardSamsung](https://github.com/vortexnode/GboardSamsung) → **SamBoard**.
 - **Original author:** Jason Wu (`jasonwu1994`).

@@ -4617,6 +4617,11 @@ public final class GboardPatchesSettingsActivity extends Activity
     }
 
     private View createCommandRow(GboardPatchesSettingsContract.CommandRow rowModel) {
+        return createCommandRow(rowModel, false);
+    }
+
+    private View createCommandRow(GboardPatchesSettingsContract.CommandRow rowModel,
+            boolean danger) {
         LinearLayout row = buildBaseRow();
         addLeadingIcon(row, rowModel);
         LinearLayout textColumn = buildRowTextColumn(true);
@@ -4627,6 +4632,11 @@ public final class GboardPatchesSettingsActivity extends Activity
         addPreviewBelowSummary(textColumn, rowModel);
         row.addView(textColumn);
         bindActionRowState(row, titleView, summaryView, null, rowModel.isEnabled());
+        if (danger) {
+            titleView.setTextColor(rowModel.isEnabled()
+                    ? palette.danger
+                    : blendAlpha(palette.danger, DISABLED_CONTENT_ALPHA));
+        }
         row.setOnClickListener(view -> {
             if (row.isEnabled()) {
                 runSafely("handle command row", rowModel.getAction());
@@ -4636,7 +4646,7 @@ public final class GboardPatchesSettingsActivity extends Activity
     }
 
     private View createDangerRow(GboardPatchesSettingsContract.DangerRow rowModel) {
-        View row = createCommandRow(rowModel);
+        View row = createCommandRow(rowModel, true);
         row.setOnClickListener(view -> {
             if (row.isEnabled()) {
                 showConfirmDialog(
@@ -4706,7 +4716,9 @@ public final class GboardPatchesSettingsActivity extends Activity
             if (item instanceof GboardPatchesSettingsContract.CustomViewRow) {
                 applySegmentGap(rowView, index);
             } else {
-                applySegmentPosition(rowView, index, count, advanced);
+                applySegmentPosition(
+                        rowView, index, count, advanced,
+                        item instanceof GboardPatchesSettingsContract.DangerRow);
             }
             if (item instanceof GboardPatchesSettingsContract.SearchRow) applySearchFieldStyle(rowView);
             list.addView(rowView);
@@ -5012,7 +5024,12 @@ public final class GboardPatchesSettingsActivity extends Activity
     }
 
     private void applySegmentPosition(View rowView, int index, int count, boolean advanced) {
-        rowView.setBackground(buildSegmentBackground(index, count, advanced));
+        applySegmentPosition(rowView, index, count, advanced, false);
+    }
+
+    private void applySegmentPosition(View rowView, int index, int count, boolean advanced,
+            boolean danger) {
+        rowView.setBackground(buildSegmentBackground(index, count, advanced, danger));
         applySegmentGap(rowView, index);
     }
 
@@ -5037,15 +5054,31 @@ public final class GboardPatchesSettingsActivity extends Activity
     }
 
     private Drawable buildSegmentBackground(int index, int count, boolean advanced) {
-        int baseColor = advanced ? palette.advancedContainer : palette.surface;
+        return buildSegmentBackground(index, count, advanced, false);
+    }
+
+    private Drawable buildSegmentBackground(int index, int count, boolean advanced,
+            boolean danger) {
+        int baseColor;
+        int pressedColor;
+        int rippleColor;
+        if (danger) {
+            baseColor = palette.dangerContainer;
+            pressedColor = blendColors(baseColor, palette.danger, PRESSED_ACCENT_FRACTION);
+            rippleColor = blendAlpha(palette.danger, RIPPLE_ACCENT_ALPHA);
+        } else {
+            baseColor = advanced ? palette.advancedContainer : palette.surface;
+            pressedColor = blendColors(baseColor, palette.accent, PRESSED_ACCENT_FRACTION);
+            rippleColor = blendAlpha(palette.accent, RIPPLE_ACCENT_ALPHA);
+        }
         SegmentShapeDrawable shape = new SegmentShapeDrawable(
                 baseColor,
-                blendColors(baseColor, palette.accent, PRESSED_ACCENT_FRACTION),
+                pressedColor,
                 segmentRadii(index, count),
                 dp(SEGMENT_OUTER_RADIUS_DP),
                 SEGMENT_PRESS_ANIMATION_MS);
         return new RippleDrawable(
-                ColorStateList.valueOf(blendAlpha(palette.accent, RIPPLE_ACCENT_ALPHA)),
+                ColorStateList.valueOf(rippleColor),
                 shape,
                 null);
     }
@@ -5531,6 +5564,7 @@ public final class GboardPatchesSettingsActivity extends Activity
         final int warningContainer;
         final int advancedContainer;
         final int danger;
+        final int dangerContainer;
         final int textPrimary;
         final int textSecondary;
         final int textTertiary;
@@ -5572,6 +5606,7 @@ public final class GboardPatchesSettingsActivity extends Activity
             warning = pick("#FF8C5000", "#FFFFB95C");
             warningContainer = pick("#FFFFDDB3", "#FF4A2800");
             danger = pick("#FFB3261E", "#FFF2B8B5");
+            dangerContainer = pick("#FFF9DEDC", "#FF4A1F1C");
             mediaBackground = pick("#FF101114", "#FF050506");
             advancedContainer = pick("#FFF7F8FB", "#FF191D22");
             masterSwitchContainer = pick("#FFB6CCFE", "#FF435174");

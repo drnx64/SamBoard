@@ -35,6 +35,9 @@ public final class GboardTextShortcutsSettingsFeature
 
     private final Context context;
 
+    /** Current inline search query; empty means show every shortcut. */
+    private String query = "";
+
     public GboardTextShortcutsSettingsFeature(Context context) {
         this.context = context;
     }
@@ -131,7 +134,7 @@ public final class GboardTextShortcutsSettingsFeature
                 true,
                 () -> showBulkEditorDialog(host)));
         if (GboardTextShortcutsSettings.hasBulkSnapshot(ctx)) {
-            controlRows.add(new GboardPatchesSettingsContract.CommandRow(
+            controlRows.add(new GboardPatchesSettingsContract.DangerRow(
                     text(ctx, R.string.gboard_text_shortcuts_bulk_undo),
                     text(ctx, R.string.gboard_text_shortcuts_bulk_undo_summary),
                     true,
@@ -141,10 +144,33 @@ public final class GboardTextShortcutsSettingsFeature
                                     text(ctx, R.string.gboard_text_shortcuts_bulk_restored));
                             GboardPatchesSettingsContract.refresh(host);
                         }
-                    }));
+                    },
+                    text(ctx, R.string.gboard_text_shortcuts_bulk_undo_confirm_title),
+                    text(ctx, R.string.gboard_text_shortcuts_bulk_undo_confirm_message)));
         }
 
         List<GboardPatchesSettingsContract.Row> entryRows = new ArrayList<>();
+        GboardPatchesSettingsContract.SearchRow searchRow =
+                new GboardPatchesSettingsContract.SearchRow(
+                        text(ctx, R.string.gboard_text_shortcuts_search_title),
+                        query.isEmpty()
+                                ? text(ctx, R.string.gboard_text_shortcuts_search_hint)
+                                : query,
+                        () -> GboardPatchesSettingsContract.showTextInputDialog(
+                                host,
+                                text(ctx, R.string.gboard_text_shortcuts_search_title),
+                                text(ctx, R.string.gboard_text_shortcuts_search_hint),
+                                query,
+                                value -> {
+                                    query = value == null ? "" : value.trim();
+                                    GboardPatchesSettingsContract.refresh(host);
+                                }));
+        searchRow.setDecoration(new GboardPatchesSettingsContract.RowDecoration()
+                .leadingIcon(GboardPatchesIcons.SEARCH, "teal"));
+        entryRows.add(searchRow);
+
+        String needle = query.toLowerCase(java.util.Locale.ROOT);
+        int matched = 0;
         if (entries.isEmpty()) {
             entryRows.add(new GboardPatchesSettingsContract.InfoRow(
                     text(ctx, R.string.gboard_text_shortcuts_empty_title),
@@ -152,12 +178,22 @@ public final class GboardTextShortcutsSettingsFeature
                     false));
         } else {
             for (GboardTextShortcutsSettings.Entry entry : entries) {
+                if (!needle.isEmpty() && !matchesQuery(entry, needle)) {
+                    continue;
+                }
+                matched++;
                 String preview = formatPhrasePreview(entry.phrase);
                 entryRows.add(new GboardPatchesSettingsContract.CommandRow(
                         entryLabel(entry),
                         preview,
                         true,
                         () -> showEditorDialog(host, entry)));
+            }
+            if (matched == 0) {
+                entryRows.add(new GboardPatchesSettingsContract.InfoRow(
+                        text(ctx, R.string.gboard_text_shortcuts_search_no_results) + " \"" + query + "\"",
+                        null,
+                        false));
             }
         }
 
@@ -168,7 +204,9 @@ public final class GboardTextShortcutsSettingsFeature
                 GboardPatchesSettingsContract.SectionStyle.DEFAULT,
                 controlRows));
         String listHeader = text(ctx, R.string.gboard_text_shortcuts_list_section)
-                + (entries.isEmpty() ? "" : " (" + entries.size() + ")");
+                + (entries.isEmpty() ? "" : needle.isEmpty()
+                        ? " (" + entries.size() + ")"
+                        : " (" + matched + "/" + entries.size() + ")");
         sections.add(new GboardPatchesSettingsContract.Section(
                 listHeader,
                 null,
@@ -182,6 +220,16 @@ public final class GboardTextShortcutsSettingsFeature
                 text(ctx, R.string.gboard_text_shortcuts_summary),
                 Collections.emptyList(),
                 sections);
+    }
+
+    /** Case-insensitive substring match over the trigger and the replacement phrase. */
+    private static boolean matchesQuery(GboardTextShortcutsSettings.Entry entry, String needle) {
+        if (needle == null || needle.isEmpty()) {
+            return true;
+        }
+        String shortcut = entry.shortcut == null ? "" : entry.shortcut.toLowerCase(java.util.Locale.ROOT);
+        String phrase = entry.phrase == null ? "" : entry.phrase.toLowerCase(java.util.Locale.ROOT);
+        return shortcut.contains(needle) || phrase.contains(needle);
     }
 
     private static void showModeDialog(GboardPatchesSettingsContract.FeatureHost host, int currentMode) {

@@ -49,7 +49,8 @@ final class ConversionDetector implements SuggestionDetector {
     }
 
     @Override
-    public List<GboardSmartSuggestionChip> detect(GboardSmartSuggestionsInput input) {
+    public List<GboardSmartSuggestionChip> detect(Context context,
+            GboardSmartSuggestionsInput input) {
         Matcher matcher = TAIL_VALUE.matcher(input.getTextBeforeCursor());
         if (!matcher.find()) {
             return List.of();
@@ -68,7 +69,7 @@ final class ConversionDetector implements SuggestionDetector {
             }
             String target = conversion[1];
             String rendered = conversion[2] == null
-                    ? format(temperature(value, unit)) + target
+                    ? format(temperature(value, unit)) + " " + target
                     : format(value * Double.parseDouble(conversion[2])) + " " + target;
             String matched = matcher.group();
             if (rendered.replace(" ", "").equalsIgnoreCase(matched.replace(" ", ""))) {

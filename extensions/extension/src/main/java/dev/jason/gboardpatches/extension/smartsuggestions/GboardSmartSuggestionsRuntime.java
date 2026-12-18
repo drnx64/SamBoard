@@ -162,7 +162,7 @@ public final class GboardSmartSuggestionsRuntime {
                 if (detector == null || !detector.isEnabled(context)) {
                     continue;
                 }
-                List<GboardSmartSuggestionChip> found = detector.detect(input);
+                List<GboardSmartSuggestionChip> found = detector.detect(context, input);
                 if (found == null) {
                     continue;
                 }

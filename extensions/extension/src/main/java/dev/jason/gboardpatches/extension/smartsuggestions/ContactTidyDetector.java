@@ -19,7 +19,9 @@ final class ContactTidyDetector implements SuggestionDetector {
 
     private static final Set<String> TRACKING_PARAMS = Set.of(
             "fbclid", "gclid", "gclsrc", "dclid", "igshid", "mc_cid", "mc_eid",
-            "ref", "ref_src", "referrer", "spm", "si", "mkt_tok", "yclid");
+            "ref", "ref_src", "referrer", "spm", "si", "mkt_tok", "yclid",
+            "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
+            "utm_id", "utm_name");
 
     private static final Pattern TAIL_URL = Pattern.compile("https?://[^\\s<>\"']+\\z",
             Pattern.CASE_INSENSITIVE);
@@ -42,7 +44,8 @@ final class ContactTidyDetector implements SuggestionDetector {
     }
 
     @Override
-    public List<GboardSmartSuggestionChip> detect(GboardSmartSuggestionsInput input) {
+    public List<GboardSmartSuggestionChip> detect(Context context,
+            GboardSmartSuggestionsInput input) {
         String text = input.getTextBeforeCursor();
         List<GboardSmartSuggestionChip> chips = new ArrayList<>(2);
         Matcher url = TAIL_URL.matcher(text);

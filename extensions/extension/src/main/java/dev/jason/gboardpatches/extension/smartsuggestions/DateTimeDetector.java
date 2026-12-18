@@ -48,7 +48,8 @@ final class DateTimeDetector implements SuggestionDetector {
     }
 
     @Override
-    public List<GboardSmartSuggestionChip> detect(GboardSmartSuggestionsInput input) {
+    public List<GboardSmartSuggestionChip> detect(Context context,
+            GboardSmartSuggestionsInput input) {
         String text = input.getTextBeforeCursor();
         if (text.isEmpty()) {
             return List.of();

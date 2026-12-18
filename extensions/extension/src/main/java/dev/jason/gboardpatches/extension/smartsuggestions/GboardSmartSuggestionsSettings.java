@@ -7,6 +7,7 @@ import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
 
 /** Prefs backing the Smart Suggestions screen and the detector toggles. */
 public final class GboardSmartSuggestionsSettings {
+    public static final String PREF_FILE = "gboard_smart_suggestions";
     public static final String PREF_KEY_ENABLED = "pref_smart_suggestions_enabled";
     public static final boolean DEFAULT_ENABLED = false;
     public static final String DETECTOR_PREFIX = "pref_smart_suggestions_detector_";
@@ -19,7 +20,7 @@ public final class GboardSmartSuggestionsSettings {
         if (context == null) {
             return false;
         }
-        SharedPreferences preferences = GboardPatchesSettings.preferences(context);
+        SharedPreferences preferences = GboardPatchesSettings.openPreferences(context, PREF_FILE);
         ensureDefault(preferences);
         return readEnabled(preferences);
     }
@@ -53,7 +54,11 @@ public final class GboardSmartSuggestionsSettings {
         if (context == null) {
             return false;
         }
-        return GboardPatchesSettings.preferences(context).edit()
+        SharedPreferences preferences = GboardPatchesSettings.openPreferences(context, PREF_FILE);
+        if (preferences == null) {
+            return false;
+        }
+        return preferences.edit()
                 .putBoolean(PREF_KEY_ENABLED, enabled)
                 .commit();
     }
@@ -64,7 +69,10 @@ public final class GboardSmartSuggestionsSettings {
         if (context == null || !isDetectorId(detectorId)) {
             return fallback;
         }
-        SharedPreferences preferences = GboardPatchesSettings.preferences(context);
+        SharedPreferences preferences = GboardPatchesSettings.openPreferences(context, PREF_FILE);
+        if (preferences == null) {
+            return fallback;
+        }
         Object raw = preferences.getAll().get(DETECTOR_PREFIX + detectorId);
         if (raw instanceof Boolean value) {
             return value.booleanValue();
@@ -85,7 +93,11 @@ public final class GboardSmartSuggestionsSettings {
         if (context == null || !isDetectorId(detectorId)) {
             return false;
         }
-        return GboardPatchesSettings.preferences(context).edit()
+        SharedPreferences preferences = GboardPatchesSettings.openPreferences(context, PREF_FILE);
+        if (preferences == null) {
+            return false;
+        }
+        return preferences.edit()
                 .putBoolean(DETECTOR_PREFIX + detectorId, enabled)
                 .commit();
     }

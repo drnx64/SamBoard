@@ -20,5 +20,5 @@ public interface SuggestionDetector {
     boolean isEnabled(Context context);
 
     /** Chips for the current input, or an empty list. Must never return null. */
-    List<GboardSmartSuggestionChip> detect(GboardSmartSuggestionsInput input);
+    List<GboardSmartSuggestionChip> detect(Context context, GboardSmartSuggestionsInput input);
 }

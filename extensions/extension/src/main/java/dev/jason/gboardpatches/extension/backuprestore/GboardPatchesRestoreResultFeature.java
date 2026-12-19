@@ -65,13 +65,15 @@ final class GboardPatchesRestoreResultFeature
                     summaryRows));
         }
 
-        // Action section: Restart Gboard + Toggle technical key-by-key details (unified accented cards)
-        List<GboardPatchesSettingsContract.Row> actionRows = new ArrayList<>();
-        actionRows.add(GboardBackupActionCardFactory.create(
+        // Sticky footer keeps Restart Gboard reachable while the report scrolls.
+        GboardPatchesSettingsContract.Row footerAction = GboardBackupActionCardFactory.create(
                 text(R.string.gboard_patches_backup_restart_gboard_title),
                 text(R.string.gboard_patches_backup_restart_gboard_summary),
                 true,
-                () -> GboardPatchesSettingsContract.requestTargetRestart(host)));
+                () -> GboardPatchesSettingsContract.requestTargetRestart(host));
+
+        // Action section: Toggle technical key-by-key details (accented card)
+        List<GboardPatchesSettingsContract.Row> actionRows = new ArrayList<>();
         if (!result.getModules().isEmpty()) {
             actionRows.add(GboardBackupActionCardFactory.create(
                     text(showTechnicalDetails
@@ -84,11 +86,13 @@ final class GboardPatchesRestoreResultFeature
                         GboardPatchesSettingsContract.refresh(host);
                     }));
         }
-        sections.add(new GboardPatchesSettingsContract.Section(
-                text(R.string.gboard_patches_backup_restore_result_title),
-                null,
-                GboardPatchesSettingsContract.SectionStyle.DEFAULT,
-                actionRows));
+        if (!actionRows.isEmpty()) {
+            sections.add(new GboardPatchesSettingsContract.Section(
+                    text(R.string.gboard_patches_backup_restore_result_title),
+                    null,
+                    GboardPatchesSettingsContract.SectionStyle.DEFAULT,
+                    actionRows));
+        }
 
         // Expand technical key-by-key details when requested OR automatically for failed modules
         for (GboardPatchesBackupManager.ModuleResult module : result.getModules()) {
@@ -119,7 +123,8 @@ final class GboardPatchesRestoreResultFeature
 
         return new GboardPatchesSettingsContract.Screen(
                 getEntryTitle(), "Gboard", getEntryTitle(), null,
-                status, sections);
+                status, sections)
+                .setFooterAction(footerAction);
     }
 
     private String overallSummary() {

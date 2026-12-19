@@ -3771,13 +3771,16 @@ public final class GboardPatchesSettingsActivity extends Activity
         }
 
         screenActionContainer.removeAllViews();
-        GboardPatchesSettingsContract.CommandRow primaryAction = screen.getPrimaryAction();
-        if (primaryAction == null) {
+        GboardPatchesSettingsContract.Row pinnedAction = screen.getFooterAction();
+        if (pinnedAction == null) {
+            pinnedAction = screen.getPrimaryAction();
+        }
+        if (pinnedAction == null) {
             screenActionContainer.setVisibility(View.GONE);
         } else {
             View primaryActionView = createSectionView(
                     new GboardPatchesSettingsContract.Section(
-                            null, Collections.singletonList(primaryAction)));
+                            null, Collections.singletonList(pinnedAction)));
             if (primaryActionView.getLayoutParams() instanceof ViewGroup.MarginLayoutParams margins) {
                 margins.topMargin = 0;
             }

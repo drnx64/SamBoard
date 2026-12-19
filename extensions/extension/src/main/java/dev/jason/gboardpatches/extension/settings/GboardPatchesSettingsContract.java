@@ -688,6 +688,7 @@ public final class GboardPatchesSettingsContract {
         private final RefreshPolicy refreshPolicy;
         private final PanelStyle panelStyle;
         private final CommandRow primaryAction;
+        private Row footerAction;
         private boolean masterToggleFirst;
         private final List<ToolbarAction> toolbarActions;
         private final boolean fullBleed;
@@ -808,6 +809,16 @@ public final class GboardPatchesSettingsContract {
 
         public CommandRow getPrimaryAction() {
             return primaryAction;
+        }
+
+        /** Pins one row to the sticky footer below the scrollable content. */
+        public Screen setFooterAction(Row footerAction) {
+            this.footerAction = footerAction;
+            return this;
+        }
+
+        public Row getFooterAction() {
+            return footerAction;
         }
 
         public List<ToolbarAction> getToolbarActions() { return toolbarActions; }

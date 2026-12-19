@@ -3,6 +3,8 @@ package dev.jason.gboardpatches.extension.smartsuggestions;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import java.util.Map;
+
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
 
 /** Prefs backing the Smart Suggestions screen and the detector toggles. */
@@ -13,7 +15,18 @@ public final class GboardSmartSuggestionsSettings {
     public static final String DETECTOR_PREFIX = "pref_smart_suggestions_detector_";
     public static final boolean DEFAULT_DETECTOR_ENABLED = true;
 
+    /** Detectors that stay off until the user opts in; every other one defaults on. */
+    private static final Map<String, Boolean> DETECTOR_DEFAULT_OVERRIDES = Map.of("otp", false);
+
     private GboardSmartSuggestionsSettings() {
+    }
+
+    /** Built-in default for a detector switch, before the user ever changes it. */
+    public static boolean defaultDetectorEnabled(String detectorId) {
+        Boolean override = detectorId != null
+                ? DETECTOR_DEFAULT_OVERRIDES.get(detectorId)
+                : null;
+        return override != null ? override.booleanValue() : DEFAULT_DETECTOR_ENABLED;
     }
 
     public static boolean readEnabled(Context context) {

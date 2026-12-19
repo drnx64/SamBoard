@@ -57,6 +57,7 @@ public final class GboardSmartSuggestionsRuntime {
             selectionActive = false;
             lastAppliedInsertText = null;
         }
+        GboardSmartSuggestionsRegistry.resetTransientState();
         hideOverlay();
     }
 
@@ -90,6 +91,7 @@ public final class GboardSmartSuggestionsRuntime {
             selectionActive = false;
             lastAppliedInsertText = null;
         }
+        GboardSmartSuggestionsRegistry.resetTransientState();
     }
 
     /** True while the text we just inserted still sits at the cursor, so no chip re-offers it. */
@@ -243,6 +245,7 @@ public final class GboardSmartSuggestionsRuntime {
             }
             commitChip(connection, fresh);
             lastAppliedInsertText = nextAppliedText(fresh);
+            GboardSmartSuggestionsRegistry.onChipApplied(fresh);
             hideOverlayNow();
         } catch (Throwable ignored) {
             hideOverlayNow();

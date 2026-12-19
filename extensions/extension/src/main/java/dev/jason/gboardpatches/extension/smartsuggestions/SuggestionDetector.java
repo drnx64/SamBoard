@@ -30,4 +30,15 @@ public interface SuggestionDetector {
 
     /** Chips for the current input, or an empty list. Must never return null. */
     List<GboardSmartSuggestionChip> detect(Context context, GboardSmartSuggestionsInput input);
+
+    /**
+     * Tells the detector that one of its chips was written to the editor, so it can
+     * suppress the suggestion the chip came from. Default: nothing to remember.
+     */
+    default void onChipApplied(GboardSmartSuggestionChip chip) {
+    }
+
+    /** Drops memory-only suppression state when the input window goes away. */
+    default void resetTransientState() {
+    }
 }

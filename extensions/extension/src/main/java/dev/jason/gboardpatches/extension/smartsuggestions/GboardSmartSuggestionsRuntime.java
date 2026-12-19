@@ -83,6 +83,13 @@ public final class GboardSmartSuggestionsRuntime {
         }
     }
 
+    /** True while the text we just inserted still sits at the cursor, so no chip re-offers it. */
+    static boolean suppressForAppliedText(String appliedInsertText, String textBeforeCursor) {
+        return appliedInsertText != null
+                && textBeforeCursor != null
+                && textBeforeCursor.endsWith(appliedInsertText);
+    }
+
     static void refresh(InputMethodService service, View inputView) {
         try {
             synchronized (LOCK) {
@@ -100,8 +107,7 @@ public final class GboardSmartSuggestionsRuntime {
                 return;
             }
             // Detection stays quiet until the user edits the text we just inserted.
-            if (lastAppliedInsertText != null
-                    && input.getTextBeforeCursor().endsWith(lastAppliedInsertText)) {
+            if (suppressForAppliedText(lastAppliedInsertText, input.getTextBeforeCursor())) {
                 hideOverlayNow();
                 return;
             }

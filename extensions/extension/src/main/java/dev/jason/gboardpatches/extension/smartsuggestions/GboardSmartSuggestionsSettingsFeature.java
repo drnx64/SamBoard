@@ -473,6 +473,9 @@ public final class GboardSmartSuggestionsSettingsFeature
         textIds.put("contact_tidy", new int[]{
                 R.string.gboard_patches_smart_suggestions_detector_contact_tidy_title,
                 R.string.gboard_patches_smart_suggestions_detector_contact_tidy_summary});
+        textIds.put("selection_transform", new int[]{
+                R.string.gboard_patches_smart_suggestions_detector_selection_transform_title,
+                R.string.gboard_patches_smart_suggestions_detector_selection_transform_summary});
         return Collections.unmodifiableMap(textIds);
     }
 

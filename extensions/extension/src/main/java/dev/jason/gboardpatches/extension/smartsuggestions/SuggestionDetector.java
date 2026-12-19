@@ -19,6 +19,15 @@ public interface SuggestionDetector {
     /** Whether the user enabled this detector in Patches settings. */
     boolean isEnabled(Context context);
 
+    /**
+     * Whether this detector may run while the editor holds a non-collapsed selection.
+     * Tail detectors stay quiet then, so only detectors that work against the selection
+     * itself (like the selection transforms) get to see it.
+     */
+    default boolean runsWithSelection() {
+        return false;
+    }
+
     /** Chips for the current input, or an empty list. Must never return null. */
     List<GboardSmartSuggestionChip> detect(Context context, GboardSmartSuggestionsInput input);
 }

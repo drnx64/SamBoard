@@ -12,9 +12,19 @@ public final class GboardSmartSuggestionChip {
     private final String label;
     private final String insertText;
     private final int replaceLength;
+    private final boolean replaceSelection;
 
     public GboardSmartSuggestionChip(String id, String label, String insertText,
             int replaceLength) {
+        this(id, label, insertText, replaceLength, false);
+    }
+
+    /**
+     * @param replaceSelection when true the chip replaces the editor selection instead of
+     *     deleting text before the cursor; {@code replaceLength} is then unused.
+     */
+    public GboardSmartSuggestionChip(String id, String label, String insertText,
+            int replaceLength, boolean replaceSelection) {
         if (id == null || id.isEmpty()) {
             throw new IllegalArgumentException("Chip id is required");
         }
@@ -31,6 +41,7 @@ public final class GboardSmartSuggestionChip {
         this.label = label;
         this.insertText = insertText;
         this.replaceLength = replaceLength;
+        this.replaceSelection = replaceSelection;
     }
 
     /** Chip that only inserts text after the cursor. */
@@ -54,6 +65,11 @@ public final class GboardSmartSuggestionChip {
         return replaceLength;
     }
 
+    /** True when the chip replaces the current selection rather than text before the cursor. */
+    public boolean isReplaceSelection() {
+        return replaceSelection;
+    }
+
     @Override
     public boolean equals(Object other) {
         if (this == other) {
@@ -63,6 +79,7 @@ public final class GboardSmartSuggestionChip {
             return false;
         }
         return replaceLength == that.replaceLength
+                && replaceSelection == that.replaceSelection
                 && id.equals(that.id)
                 && label.equals(that.label)
                 && insertText.equals(that.insertText);
@@ -70,7 +87,7 @@ public final class GboardSmartSuggestionChip {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, label, insertText, replaceLength);
+        return Objects.hash(id, label, insertText, replaceLength, replaceSelection);
     }
 
     @Override

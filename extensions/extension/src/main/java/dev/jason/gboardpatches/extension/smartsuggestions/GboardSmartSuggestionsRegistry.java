@@ -8,7 +8,8 @@ public final class GboardSmartSuggestionsRegistry {
             new SnippetDetector(),
             new DateTimeDetector(),
             new ConversionDetector(),
-            new ContactTidyDetector());
+            new ContactTidyDetector(),
+            new SelectionTransformDetector());
 
     private GboardSmartSuggestionsRegistry() {
     }

@@ -149,6 +149,7 @@ final class GboardSettingsSearchIndexData {
             {13, R.string.gboard_patches_smart_suggestions_detector_date_time_title, R.string.gboard_patches_smart_suggestions_detector_date_time_summary, 0},
             {13, R.string.gboard_patches_smart_suggestions_detector_conversion_title, R.string.gboard_patches_smart_suggestions_detector_conversion_summary, 0},
             {13, R.string.gboard_patches_smart_suggestions_detector_contact_tidy_title, R.string.gboard_patches_smart_suggestions_detector_contact_tidy_summary, 0},
+            {13, R.string.gboard_patches_smart_suggestions_detector_selection_transform_title, R.string.gboard_patches_smart_suggestions_detector_selection_transform_summary, 0},
             {13, R.string.gboard_patches_smart_suggestions_snippet_add, 0, 0},
             {13, R.string.gboard_patches_smart_suggestions_snippet_variables, R.string.gboard_patches_smart_suggestions_snippet_variables_summary, 0},
             {14, R.string.gboard_patches_swipe_dismiss_title, R.string.gboard_patches_swipe_dismiss_summary, 1},

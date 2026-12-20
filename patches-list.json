@@ -110,6 +110,18 @@
       "options": []
     },
     {
+      "name": "Custom Emoji Font",
+      "description": "Import an emoji font file and render it in the Gboard emoji picker.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "Custom Key Press Sounds",
       "description": "Inspired by Samsung Keys Cafe: standalone custom key press sound engine with .zip sound pack import (separate key, backspace, and function key roles), a dedicated volume slider, automatic muting of stock Gboard keypress sound, and full Backup & Restore support for imported sound packs.",
       "use": true,

@@ -27,7 +27,7 @@ Maintained by **Shinn** ([@drnx64](https://github.com/drnx64)).
   <a href="LICENSE"><img src="https://img.shields.io/github/license/drnx64/SamBoard?style=flat-square&color=green" alt="GPL-3.0 License" /></a>
 </p>
 
-[Install](#install) · [Features](#features) · [Patch Catalog](#active-patch-catalog-42-patches) · [Preview](#preview) · [Versioning](#versioning) · [Build](#build--verification) · [Provenance](#provenance--license)
+[Install](#install) · [Features](#features) · [Patch Catalog](#active-patch-catalog-43-patches) · [Preview](#preview) · [Versioning](#versioning) · [Build](#build--verification) · [Provenance](#provenance--license)
 
 </div>
 
@@ -250,9 +250,9 @@ Built on top of the set above:
 
 ---
 
-## Active Patch Catalog (42 patches)
+## Active Patch Catalog (43 patches)
 
-**42 patches** — the GboardSamsung feature set plus SamBoard's additions. Categories below:
+**43 patches** — the GboardSamsung feature set plus SamBoard's additions. Categories below:
 
 <details>
 <summary><b> Samsung One UI &amp; Keys Cafe Experience (10 patches)</b></summary>
@@ -271,10 +271,11 @@ Built on top of the set above:
 </details>
 
 <details>
-<summary><b> Themes, Appearance &amp; Layout (12 patches)</b></summary>
+<summary><b> Themes, Appearance &amp; Layout (13 patches)</b></summary>
 
 - **Access Points menu style** — Switch between new and legacy Access Points menu styles.
 - **Change emoji size** — Adjust emoji size on the keyboard.
+- **Custom Emoji Font** — Import a TTF/OTF/TTC emoji font (up to 64 MB, stored on-device only) and render it in the Gboard emoji picker instead of the phone's system emoji font.
 - **Custom Theme** — Import custom ZIP themes and themes from the Rboard repository.
 - **Emojis, stickers &amp; GIFs Tab Order** — Reorder bottom tabs with drag-and-drop.
 - **Enable split keyboard** — Enable split keyboard layout.
@@ -312,7 +313,7 @@ Built on top of the set above:
 - **Enable Inline Autofill Suggestions** — Enable inline autofill suggestions.
 - **Grammar Checker** — Enable Text correction → Grammar check.
 - **Inline Suggestions** — Enable Text correction → Smart Compose.
-- **Smart Suggestions** — Chips above the suggestion strip for date/time expansion, unit and temperature conversion, URL/email/phone tidy-up, and trigger-word snippets with variables; per-detector toggles, on-device only.
+- **Smart Suggestions** — Chips above the suggestion strip for date/time expansion, unit and temperature conversion, URL/email/phone tidy-up, trigger-word snippets with variables, text transforms on the selection, timezone and date math, and a privacy-first OTP code chip; per-detector toggles, on-device only.
 - **`Use Bluetooth Microphone`** — Enable Voice typing → Use Bluetooth microphone.
 
 </details>

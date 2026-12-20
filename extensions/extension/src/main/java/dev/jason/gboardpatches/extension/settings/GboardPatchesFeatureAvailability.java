@@ -79,6 +79,8 @@ public final class GboardPatchesFeatureAvailability {
             "dev.jason.gboardpatches.feature.autofill_toolbar_button";
     public static final String FEATURE_CUSTOM_KEY_SOUNDS =
             "dev.jason.gboardpatches.feature.custom_key_sounds";
+    public static final String FEATURE_CUSTOM_EMOJI_FONT =
+            "dev.jason.gboardpatches.feature.custom_emoji_font";
     public static final String FEATURE_WHATSAPP_ENTER_KEY =
             "dev.jason.gboardpatches.feature.whatsapp_enter_key";
 

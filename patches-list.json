@@ -99,7 +99,19 @@
     },
     {
       "name": "Custom App Icon",
-      "description": "Replace Gboard's launcher icon with the SamBoard Light/Dark adaptive icon.",
+      "description": "Replace Gboard's launcher icon with the SamBoard Light/Dark adaptive icon (automatically switches via Android night-mode resources).",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Custom Emoji Font",
+      "description": "Import an emoji font file and render it in the Gboard emoji picker.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {

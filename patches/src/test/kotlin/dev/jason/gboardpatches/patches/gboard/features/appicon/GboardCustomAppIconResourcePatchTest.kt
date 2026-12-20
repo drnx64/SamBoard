@@ -3,25 +3,60 @@ package dev.jason.gboardpatches.patches.gboard.features.appicon
 import java.io.StringReader
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.xml.sax.InputSource
 
 class GboardCustomAppIconResourcePatchTest {
     @Test
-    fun bundledLightDarkAndLegacyIconsAreValidPngAssets() {
-        for (path in listOf(
-            "/gboard/appicon/ic_samboard_light.png",
-            "/gboard/appicon/ic_samboard_dark.png",
-            "/gboard/appicon/ic_samboard_legacy.png",
-        )) {
+    fun bundledIconLayersAreValidPngAssets() {
+        val expectedDimensions = mapOf(
+            "/gboard/appicon/ic_samboard_launcher_background.png" to (432 to 432),
+            "/gboard/appicon/ic_samboard_launcher_background_night.png" to (432 to 432),
+            "/gboard/appicon/ic_samboard_launcher_foreground.png" to (432 to 432),
+            "/gboard/appicon/ic_samboard_launcher_monochrome.png" to (432 to 432),
+            "/gboard/appicon/ic_samboard_legacy.png" to (192 to 192),
+        )
+        for ((path, dimensions) in expectedDimensions) {
             val bytes = loadBundledIconBytes(path)
             assertTrue("Expected non-empty PNG at $path", bytes.size > 1000)
-            assertEquals(0x89.toByte(), bytes[0])
-            assertEquals('P'.code.toByte(), bytes[1])
-            assertEquals('N'.code.toByte(), bytes[2])
-            assertEquals('G'.code.toByte(), bytes[3])
+            assertEquals("PNG signature at $path", 0x89.toByte(), bytes[0])
+            assertEquals("PNG signature at $path", 'P'.code.toByte(), bytes[1])
+            assertEquals("PNG signature at $path", 'N'.code.toByte(), bytes[2])
+            assertEquals("PNG signature at $path", 'G'.code.toByte(), bytes[3])
+            // IHDR width/height live at bytes 16..23, big-endian.
+            val width = ((bytes[16].toInt() and 0xFF) shl 24) or
+                ((bytes[17].toInt() and 0xFF) shl 16) or
+                ((bytes[18].toInt() and 0xFF) shl 8) or
+                (bytes[19].toInt() and 0xFF)
+            val height = ((bytes[20].toInt() and 0xFF) shl 24) or
+                ((bytes[21].toInt() and 0xFF) shl 16) or
+                ((bytes[22].toInt() and 0xFF) shl 8) or
+                (bytes[23].toInt() and 0xFF)
+            assertEquals("PNG width at $path", dimensions.first, width)
+            assertEquals("PNG height at $path", dimensions.second, height)
         }
+    }
+
+    @Test
+    fun adaptiveIconXmlReferencesBackgroundForegroundAndMonochrome() {
+        assertTrue(
+            "Adaptive icon must set background",
+            ADAPTIVE_ICON_XML.contains("<background android:drawable=\"@drawable/$CUSTOM_APP_ICON_LAYER_NAME\"/>"),
+        )
+        assertTrue(
+            "Adaptive icon must set foreground",
+            ADAPTIVE_ICON_XML.contains("<foreground android:drawable=\"@drawable/$CUSTOM_APP_ICON_FOREGROUND_NAME\"/>"),
+        )
+        assertTrue(
+            "Adaptive icon must set monochrome for Android 13+ themed icons",
+            ADAPTIVE_ICON_XML.contains("<monochrome android:drawable=\"@drawable/$CUSTOM_APP_ICON_MONOCHROME_NAME\"/>"),
+        )
+        assertFalse(
+            "Adaptive icon must not reference the removed empty shape",
+            ADAPTIVE_ICON_XML.contains("ic_samboard_launcher_empty"),
+        )
     }
 
     @Test

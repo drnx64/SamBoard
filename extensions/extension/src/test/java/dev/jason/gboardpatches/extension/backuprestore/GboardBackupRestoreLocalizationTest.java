@@ -135,6 +135,10 @@ public final class GboardBackupRestoreLocalizationTest {
             assertNoHan(screen.getPrimaryAction().getTitle());
             assertNoHan(screen.getPrimaryAction().getSummary());
         }
+        if (screen.getFooterAction() != null) {
+            assertNoHan(screen.getFooterAction().getTitle());
+            assertNoHan(screen.getFooterAction().getSummary());
+        }
     }
 
     private static void assertNoHan(CharSequence value) {

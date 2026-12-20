@@ -11,6 +11,8 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.FrameLayout;
 
+import dev.jason.gboardpatches.extension.manualincognito.GboardManualIncognitoRuntime;
+
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -26,6 +28,7 @@ import java.util.Set;
  */
 public final class GboardSmartSuggestionsRuntime {
     private static final int TEXT_LOOKBACK = 256;
+    private static final int MAX_SELECTION = 4000;
     private static final int MAX_CHIPS = 6;
     private static final Object LOCK = new Object();
     private static WeakReference<InputMethodService> activeService = new WeakReference<>(null);
@@ -36,6 +39,7 @@ public final class GboardSmartSuggestionsRuntime {
     private static String lastAppliedInsertText;
     private static boolean enabledForInputView;
     private static boolean sensitiveField;
+    private static boolean selectionActive;
 
     private GboardSmartSuggestionsRuntime() {
     }
@@ -50,8 +54,10 @@ public final class GboardSmartSuggestionsRuntime {
             activeInputView.clear();
             enabledForInputView = enabled;
             sensitiveField = enabled && isSensitiveField(service);
+            selectionActive = false;
             lastAppliedInsertText = null;
         }
+        GboardSmartSuggestionsRegistry.resetTransientState();
         hideOverlay();
     }
 
@@ -64,7 +70,10 @@ public final class GboardSmartSuggestionsRuntime {
         synchronized (LOCK) {
             activeService = new WeakReference<>(service);
             activeInputView = new WeakReference<>(inputView);
-            if (!enabledForInputView || sensitiveField || selectionStart != selectionEnd) {
+            // A live selection is a valid detection state now: the selection transform
+            // detector needs it, and clearing it must refresh back to tail detectors.
+            selectionActive = selectionStart != selectionEnd;
+            if (skipDetection(enabledForInputView, sensitiveField, incognitoActive())) {
                 hideOverlay();
                 return;
             }
@@ -79,14 +88,38 @@ public final class GboardSmartSuggestionsRuntime {
             activeInputView.clear();
             enabledForInputView = false;
             sensitiveField = false;
+            selectionActive = false;
             lastAppliedInsertText = null;
+        }
+        GboardSmartSuggestionsRegistry.resetTransientState();
+    }
+
+    /** True while the text we just inserted still sits at the cursor, so no chip re-offers it. */
+    static boolean suppressForAppliedText(String appliedInsertText, String textBeforeCursor) {
+        return appliedInsertText != null
+                && textBeforeCursor != null
+                && textBeforeCursor.endsWith(appliedInsertText);
+    }
+
+    /** Private fields and incognito sessions are never scanned. */
+    static boolean skipDetection(boolean enabled, boolean sensitiveField,
+            boolean incognitoActive) {
+        return !enabled || sensitiveField || incognitoActive;
+    }
+
+    /** Manual incognito state; an unreadable session fails closed as private. */
+    private static boolean incognitoActive() {
+        try {
+            return GboardManualIncognitoRuntime.applyIncognitoPredicate(false);
+        } catch (Throwable ignored) {
+            return true;
         }
     }
 
     static void refresh(InputMethodService service, View inputView) {
         try {
             synchronized (LOCK) {
-                if (!enabledForInputView || sensitiveField
+                if (skipDetection(enabledForInputView, sensitiveField, incognitoActive())
                         || activeService.get() != service
                         || activeInputView.get() != inputView) {
                     hideOverlayNow();
@@ -100,8 +133,7 @@ public final class GboardSmartSuggestionsRuntime {
                 return;
             }
             // Detection stays quiet until the user edits the text we just inserted.
-            if (lastAppliedInsertText != null
-                    && input.getTextBeforeCursor().endsWith(lastAppliedInsertText)) {
+            if (suppressForAppliedText(lastAppliedInsertText, input.getTextBeforeCursor())) {
                 hideOverlayNow();
                 return;
             }
@@ -162,6 +194,10 @@ public final class GboardSmartSuggestionsRuntime {
                 if (detector == null || !detector.isEnabled(context)) {
                     continue;
                 }
+                // With a selection active only selection-aware detectors may run.
+                if (input.hasSelection() && !detector.runsWithSelection()) {
+                    continue;
+                }
                 List<GboardSmartSuggestionChip> found = detector.detect(context, input);
                 if (found == null) {
                     continue;
@@ -207,19 +243,45 @@ public final class GboardSmartSuggestionsRuntime {
                 hideOverlayNow();
                 return;
             }
-            connection.beginBatchEdit();
-            try {
-                if (fresh.getReplaceLength() > 0) {
-                    connection.deleteSurroundingText(fresh.getReplaceLength(), 0);
-                }
-                connection.commitText(fresh.getInsertText(), 1);
-            } finally {
-                connection.endBatchEdit();
-            }
-            lastAppliedInsertText = fresh.getInsertText();
+            commitChip(connection, fresh);
+            lastAppliedInsertText = nextAppliedText(fresh);
+            GboardSmartSuggestionsRegistry.onChipApplied(fresh);
             hideOverlayNow();
         } catch (Throwable ignored) {
             hideOverlayNow();
+        }
+    }
+
+    /**
+     * Text the runtime must stay quiet about after a tap. A selection replacement leaves
+     * no text at the cursor, so nothing is remembered; kept static for unit testing.
+     */
+    static String nextAppliedText(GboardSmartSuggestionChip applied) {
+        if (applied == null || applied.isReplaceSelection()) {
+            return null;
+        }
+        return applied.getInsertText();
+    }
+
+    /**
+     * Writes one chip to the editor. Selection chips replace the selection through
+     * {@code commitText} alone; tail chips delete their matched text first. Kept static
+     * and side-effect free on purpose so the path can be unit tested with a fake
+     * {@link InputConnection}.
+     */
+    static void commitChip(InputConnection connection, GboardSmartSuggestionChip chip) {
+        connection.beginBatchEdit();
+        try {
+            if (chip.isReplaceSelection()) {
+                connection.commitText(chip.getInsertText(), 1);
+            } else {
+                if (chip.getReplaceLength() > 0) {
+                    connection.deleteSurroundingText(chip.getReplaceLength(), 0);
+                }
+                connection.commitText(chip.getInsertText(), 1);
+            }
+        } finally {
+            connection.endBatchEdit();
         }
     }
 
@@ -231,6 +293,25 @@ public final class GboardSmartSuggestionsRuntime {
         CharSequence beforeCursor = connection != null
                 ? connection.getTextBeforeCursor(TEXT_LOOKBACK, 0) : null;
         String text = beforeCursor != null ? beforeCursor.toString() : "";
+        String selectedText = "";
+        boolean hasSelection;
+        synchronized (LOCK) {
+            hasSelection = selectionActive;
+        }
+        if (hasSelection) {
+            CharSequence selected = null;
+            try {
+                selected = connection != null ? connection.getSelectedText(0) : null;
+            } catch (Throwable ignored) {
+                // Some editors refuse selection reads; detection then sees an empty one.
+            }
+            selectedText = selected != null ? selected.toString() : "";
+            if (selectedText.length() > MAX_SELECTION) {
+                // Too large to transform safely: committing a chip would replace the whole
+                // selection with a transform of only its head. Apply re-detects before writing.
+                selectedText = "";
+            }
+        }
         EditorInfo editorInfo = null;
         try {
             editorInfo = service.getCurrentInputEditorInfo();
@@ -240,7 +321,9 @@ public final class GboardSmartSuggestionsRuntime {
         return new GboardSmartSuggestionsInput(
                 text,
                 resolveLocale(service),
-                editorInfo != null ? editorInfo.packageName : null);
+                editorInfo != null ? editorInfo.packageName : null,
+                selectedText,
+                hasSelection);
     }
 
     /** Password, number-password, and filtered fields are never scanned. */

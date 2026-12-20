@@ -57,6 +57,7 @@ public final class GboardSmartSuggestionsSettingsFeature
     private final String usageSummary;
     private final String privacyTitle;
     private final String privacySummary;
+    private final String otpWarning;
     private final String errorTitle;
     private final String errorSummary;
 
@@ -93,6 +94,8 @@ public final class GboardSmartSuggestionsSettingsFeature
         usageSummary = text(context, R.string.gboard_patches_smart_suggestions_usage_summary);
         privacyTitle = text(context, R.string.gboard_patches_smart_suggestions_privacy_title);
         privacySummary = text(context, R.string.gboard_patches_smart_suggestions_privacy_summary);
+        otpWarning = text(context,
+                R.string.gboard_patches_smart_suggestions_detector_otp_warning);
         errorTitle = text(context, R.string.gboard_patches_smart_suggestions_error_title);
         errorSummary = text(context, R.string.gboard_patches_smart_suggestions_error_summary);
     }
@@ -187,7 +190,8 @@ public final class GboardSmartSuggestionsSettingsFeature
             String detectorTitle = text(context, textIds[0]);
             String detectorSummary = text(context, textIds[1]);
             boolean detectorEnabled = GboardSmartSuggestionsSettings.readDetectorEnabled(
-                    context, detectorId, GboardSmartSuggestionsSettings.DEFAULT_DETECTOR_ENABLED);
+                    context, detectorId,
+                    GboardSmartSuggestionsSettings.defaultDetectorEnabled(detectorId));
             rows.add(new GboardPatchesSettingsContract.ToggleRow(
                     detectorTitle,
                     detectorSummary,
@@ -195,6 +199,11 @@ public final class GboardSmartSuggestionsSettingsFeature
                     detectorEnabled,
                     value -> GboardSmartSuggestionsSettings.writeDetectorEnabled(
                             context, detectorId, value)));
+            if (OtpDetector.ID.equals(detectorId) && detectorEnabled) {
+                // The privacy warning only matters while the chip can actually run.
+                rows.add(new GboardPatchesSettingsContract.InfoRow(
+                        otpWarning, null, masterEnabled));
+            }
         }
         return rows;
     }
@@ -473,6 +482,12 @@ public final class GboardSmartSuggestionsSettingsFeature
         textIds.put("contact_tidy", new int[]{
                 R.string.gboard_patches_smart_suggestions_detector_contact_tidy_title,
                 R.string.gboard_patches_smart_suggestions_detector_contact_tidy_summary});
+        textIds.put("selection_transform", new int[]{
+                R.string.gboard_patches_smart_suggestions_detector_selection_transform_title,
+                R.string.gboard_patches_smart_suggestions_detector_selection_transform_summary});
+        textIds.put("otp", new int[]{
+                R.string.gboard_patches_smart_suggestions_detector_otp_title,
+                R.string.gboard_patches_smart_suggestions_detector_otp_summary});
         return Collections.unmodifiableMap(textIds);
     }
 

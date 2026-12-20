@@ -580,6 +580,7 @@ class GboardPortProductCatalogContractTest {
             "clipboard_enhancements" to "version-sensitive",
             "close_proactive_suggestions" to "version-sensitive",
             "custom_app_icon" to "generic",
+            "custom_emoji_font" to "version-sensitive",
             "custom_theme" to "version-sensitive",
             "custom_symbols" to "version-sensitive",
             "developer_options" to "version-sensitive",

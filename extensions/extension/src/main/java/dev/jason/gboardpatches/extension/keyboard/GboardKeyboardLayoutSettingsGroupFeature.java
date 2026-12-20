@@ -13,6 +13,7 @@ import dev.jason.gboardpatches.extension.toolbarroundchips.GboardSmoothSuggestio
 import dev.jason.gboardpatches.extension.toolbarroundchips.GboardToolbarRoundChipsSettingsFeature;
 import dev.jason.gboardpatches.extension.closeproactivesuggestions.GboardCloseProactiveSuggestionsSettingsFeature;
 import dev.jason.gboardpatches.extension.customtheme.GboardCustomThemeSettingsFeature;
+import dev.jason.gboardpatches.extension.emojifont.GboardEmojiFontSettingsFeature;
 import dev.jason.gboardpatches.extension.frostedglass.GboardFrostedGlassSettingsFeature;
 import dev.jason.gboardpatches.extension.roundedkeyboard.GboardRoundedKeyboardSettingsFeature;
 import dev.jason.gboardpatches.extension.settings.GboardFeatureGroup;
@@ -47,6 +48,7 @@ public final class GboardKeyboardLayoutSettingsGroupFeature
                         new GboardAccessPointCountSettingsFeature(context),
                         new GboardToolbarRoundChipsSettingsFeature(context),
                         new GboardCustomThemeSettingsFeature(context),
+                        new GboardEmojiFontSettingsFeature(context),
                         new GboardFrostedGlassSettingsFeature(context),
                         new GboardSmoothSuggestionsSettingsFeature(context),
                         new GboardKeyEffectsSettingsFeature(context),

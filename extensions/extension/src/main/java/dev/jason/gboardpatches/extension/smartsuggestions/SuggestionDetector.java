@@ -19,6 +19,26 @@ public interface SuggestionDetector {
     /** Whether the user enabled this detector in Patches settings. */
     boolean isEnabled(Context context);
 
+    /**
+     * Whether this detector may run while the editor holds a non-collapsed selection.
+     * Tail detectors stay quiet then, so only detectors that work against the selection
+     * itself (like the selection transforms) get to see it.
+     */
+    default boolean runsWithSelection() {
+        return false;
+    }
+
     /** Chips for the current input, or an empty list. Must never return null. */
     List<GboardSmartSuggestionChip> detect(Context context, GboardSmartSuggestionsInput input);
+
+    /**
+     * Tells the detector that one of its chips was written to the editor, so it can
+     * suppress the suggestion the chip came from. Default: nothing to remember.
+     */
+    default void onChipApplied(GboardSmartSuggestionChip chip) {
+    }
+
+    /** Drops memory-only suppression state when the input window goes away. */
+    default void resetTransientState() {
+    }
 }

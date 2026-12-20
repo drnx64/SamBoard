@@ -191,19 +191,14 @@ final class GboardPatchesRestorePreviewFeature
                             null,
                             false))));
         }
-        sections.add(new GboardPatchesSettingsContract.Section(
-                text(R.string.gboard_patches_backup_restore_action_title),
-                null,
-                GboardPatchesSettingsContract.SectionStyle.DEFAULT,
-                Collections.singletonList(
-                        GboardBackupActionCardFactory.create(
-                                text(R.string.gboard_patches_backup_restore_preview_action),
-                                null,
-                                preview.getDifferenceCount() > 0,
-                                () -> restore(host)))));
         return new GboardPatchesSettingsContract.Screen(
                 getEntryTitle(), "Gboard", getEntryTitle(), null,
-                status, sections);
+                status, sections)
+                .setFooterAction(GboardBackupActionCardFactory.create(
+                        text(R.string.gboard_patches_backup_restore_preview_action),
+                        null,
+                        preview.getDifferenceCount() > 0,
+                        () -> restore(host)));
     }
 
     private static boolean isTelemetryNoiseKey(String key) {

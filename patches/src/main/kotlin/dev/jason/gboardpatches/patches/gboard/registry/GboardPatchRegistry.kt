@@ -37,6 +37,8 @@ import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomT
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeManifestPatch
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeOfficialImportPatch
+import dev.jason.gboardpatches.patches.gboard.features.emojifont.gboardEmojiFontBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.emojifont.gboardEmojiFontFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.websearch.gboardFloatingWebSearchFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.websearch.gboardFloatingWebSearchManifestPatch
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardDeviceIntelligenceFeatureMarkerPatch
@@ -275,7 +277,9 @@ val gboardSamsungSpacebarGesturesPatch = gboardPublicResourcePatch(
 val gboardCustomAppIconPatch = gboardPublicResourcePatch(
     featureId = "custom_app_icon",
     name = "Custom App Icon",
-    description = "Replace Gboard's launcher icon with the SamBoard Light/Dark adaptive icon.",
+    description =
+        "Replace Gboard's launcher icon with the SamBoard Light/Dark adaptive icon " +
+            "(automatically switches via Android night-mode resources).",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -540,6 +544,21 @@ val gboardCustomThemePatch = gboardPublicResourcePatch(
         gboardCustomThemeAssetsPatch,
         gboardCustomThemeManifestPatch,
         gboardCustomThemeOfficialImportPatch,
+    )
+}
+
+@Suppress("unused")
+val gboardEmojiFontPatch = gboardPublicResourcePatch(
+    featureId = "custom_emoji_font",
+    name = "Custom Emoji Font",
+    description = "Import an emoji font file and render it in the Gboard emoji picker.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardEmojiFontFeatureMarkerPatch,
+        gboardEmojiFontBytecodePatch,
     )
 }
 
@@ -855,6 +874,7 @@ object GboardPublishedPatchCatalog {
         gboardAccessPointCountPatch,
         gboardCloseProactiveSuggestionsPatch,
         gboardCustomThemePatch,
+        gboardEmojiFontPatch,
         gboardCustomSymbolsPatch,
         gboardBackupRestorePatch,
         gboardDeveloperOptionsPatch,

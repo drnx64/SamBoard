@@ -12,12 +12,21 @@ public final class GboardSmartSuggestionsInput {
     private final String textBeforeCursor;
     private final Locale locale;
     private final String editorPackageName;
+    private final String selectedText;
+    private final boolean selectionActive;
 
     public GboardSmartSuggestionsInput(String textBeforeCursor, Locale locale,
             String editorPackageName) {
+        this(textBeforeCursor, locale, editorPackageName, "", false);
+    }
+
+    public GboardSmartSuggestionsInput(String textBeforeCursor, Locale locale,
+            String editorPackageName, String selectedText, boolean selectionActive) {
         this.textBeforeCursor = textBeforeCursor != null ? textBeforeCursor : "";
         this.locale = locale != null ? locale : Locale.getDefault();
         this.editorPackageName = editorPackageName;
+        this.selectedText = selectedText != null ? selectedText : "";
+        this.selectionActive = selectionActive;
     }
 
     public String getTextBeforeCursor() {
@@ -33,6 +42,16 @@ public final class GboardSmartSuggestionsInput {
         return editorPackageName;
     }
 
+    /** Text between the selection bounds, empty while nothing (or too much) is selected. */
+    public String getSelectedText() {
+        return selectedText;
+    }
+
+    /** True while the editor holds a non-collapsed selection. */
+    public boolean hasSelection() {
+        return selectionActive;
+    }
+
     @Override
     public boolean equals(Object other) {
         if (this == other) {
@@ -43,16 +62,20 @@ public final class GboardSmartSuggestionsInput {
         }
         return textBeforeCursor.equals(that.textBeforeCursor)
                 && locale.equals(that.locale)
-                && Objects.equals(editorPackageName, that.editorPackageName);
+                && Objects.equals(editorPackageName, that.editorPackageName)
+                && selectedText.equals(that.selectedText)
+                && selectionActive == that.selectionActive;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(textBeforeCursor, locale, editorPackageName);
+        return Objects.hash(textBeforeCursor, locale, editorPackageName,
+                selectedText, selectionActive);
     }
 
     @Override
     public String toString() {
-        return "GboardSmartSuggestionsInput{chars=" + textBeforeCursor.length() + "}";
+        return "GboardSmartSuggestionsInput{chars=" + textBeforeCursor.length()
+                + ", selected=" + selectedText.length() + "}";
     }
 }

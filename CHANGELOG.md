@@ -1,3 +1,19 @@
+## [5.1.0](https://github.com/drnx64/SamBoard/compare/v5.0.0...v5.1.0) (2026-12-20)
+
+### ✨ New Features
+
+* **emojifont:** import a custom emoji font for the Gboard picker ([96e1379](https://github.com/drnx64/SamBoard/commit/96e1379c4c5c3ae2b13a980515e003b43b37b40c))
+* **restore:** pin restore and restart actions as sticky footers ([ee9a85a](https://github.com/drnx64/SamBoard/commit/ee9a85aac33c7e8d5115bb5e1e7a3ee6ab0c097a))
+* **smartsuggestions:** add privacy-first OTP chip ([ccb27b1](https://github.com/drnx64/SamBoard/commit/ccb27b1ab51fca47d5df90cd7f329361f5ce37f6))
+* **smartsuggestions:** add timezone and date math chips ([5f544fc](https://github.com/drnx64/SamBoard/commit/5f544fc8b2431600f3d2939f3dcd1cfe7c7890b4))
+* **smartsuggestions:** expand unit conversion coverage ([b4068ad](https://github.com/drnx64/SamBoard/commit/b4068ad5d0f6c5febb7fd20e3c88ef80d5bf32b9))
+* **smartsuggestions:** transform selected text with chips ([d8841a7](https://github.com/drnx64/SamBoard/commit/d8841a78e13a8108af0674a82734bcdcdafdda5b))
+* **textshortcuts:** search saved shortcuts inline and confirm bulk undo ([aeaf99d](https://github.com/drnx64/SamBoard/commit/aeaf99db2305bd62bc8229a9fc49eb1b00e43054))
+
+### 🐛 Bug Fixes
+
+* **appicon:** render SamBoard adaptive icon layers from logo_sam ([52389e8](https://github.com/drnx64/SamBoard/commit/52389e8bc8291b82eee7bb630351e6efcf294af6))
+
 ## [5.0.0](https://github.com/drnx64/SamBoard/compare/v4.23.2...v5.0.0) (2026-12-18)
 
 ### ⚠ BREAKING CHANGES
